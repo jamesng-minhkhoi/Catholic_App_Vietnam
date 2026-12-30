@@ -14,6 +14,7 @@
     "expo-image": "~58.0.19",
     "expo-linear-gradient": "~58.0.4",
     "expo-linking": "~58.0.18",
+    "expo-localization": "~58.0.5",
     "expo-router": "~58.1.2",
     "expo-status-bar": "~58.0.6",
     "react": "19.3.0",
@@ -27,13 +28,37 @@
     "react-native-worklets": "0.13.3"
   },
   "devDependencies": {
+    "@testing-library/react-native": "^14.2.0",
+    "@types/jest": "30.0.0",
     "@types/react": "~19.3.0",
+    "dependency-cruiser": "^18.9.1",
+    "eslint": "^9.39.5",
+    "eslint-config-expo": "~58.0.4",
+    "jest": "~30.5.2",
+    "jest-expo": "~58.0.18",
+    "jscpd": "^5.5.0",
+    "knip": "^6.59.0",
     "typescript": "~6.0.3"
   },
   "scripts": {
     "start": "expo start",
     "ios": "expo start --ios",
-    "typecheck": "tsc --noEmit"
+    "tokens": "node scripts/build-tokens.mjs",
+    "check:tokens": "node scripts/build-tokens.mjs --check",
+    "typecheck": "tsc --noEmit",
+    "lint": "eslint . --max-warnings 0 --no-inline-config",
+    "check:layers": "depcruise src --config .dependency-cruiser.cjs",
+    "check:copies": "jscpd src",
+    "check:unused": "knip",
+    "test": "jest",
+    "check": "npm run check:tokens && npm run typecheck && npm run lint && npm run check:layers && npm run check:copies && npm run check:unused && npm test"
   },
-  "private": true
+  "private": true,
+  "jest": {
+    "preset": "jest-expo",
+    "moduleNameMapper": {
+      "^@/(.*)$": "<rootDir>/src/$1",
+      "^@assets/(.*)$": "<rootDir>/assets/$1"
+    }
+  }
 }
