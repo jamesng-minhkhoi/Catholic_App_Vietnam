@@ -283,7 +283,12 @@ Locked by James on 31 December 2026.
 16. Dark mode keeps the light red `#FF6A4D` everywhere: buttons, switches and red words.
 17. Liquid Glass details, with a solid red button on glass.
 18. Logo: D1, a stained glass window with a slanted morning sunbeam that colours the dark wall. The approved picture is `design/assets/app-icon/D1-approved-draft.png`. It still needs a clean redraw, small sizes, dark and one-colour versions, and a check against other apps' icons.
+19. Words on the light red are near-black `#1D1D1F`: filled red parts in dark mode only. In light mode words on red stay white.
+20. Lịch: tapping the month title, with a small chevron, opens Chọn ngày: the phone's own date wheel, a Hôm nay button, and a row to Tìm ngày lễ.
+21. "Nguồn bản văn" is a row at the end of every reading, chapter and prayer. Nothing is added at the top.
+22. Dark versions and small states (sending, field to fix, undo, calendar days, loading, pressed row): canvas board "3 Last gaps before building".
+23. Daytime Giờ Kinh uses the Kinh Tối layout in light colours.
+24. Choosing a province or ward opens from the church search page.
+25. The first release hides rows for later work: Mân Côi, Hàng ngày, Các Thánh, Giáo lý, Tin tức.
+26. Packages: `design/PACKAGES.md` is the full allowed list. Anything else needs James.
 
-## Proposed, waiting for James
-
-- Words on the light red in dark mode. White on `#FF6A4D` is 2.8:1, under our 4.5:1 rule. Proposed: `#1D1D1F` words, 6:1, only on filled buttons in dark mode.

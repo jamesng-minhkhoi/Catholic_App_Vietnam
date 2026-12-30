@@ -14,7 +14,7 @@ Rule used: DESIGN.md wins over the other files, and the other locked files win o
 - Đọc tiếp on Chọn chương is hidden until something is read, like Kinh Thánh.
 - Ghi chú saves by itself, as drawn, so it never asks. Báo giờ sai and Góp ý ask before losing unsent text.
 
-## Proposed, waiting for James
+## Approved by James, 31 December 2026
 - Words on the light red in dark mode: #1D1D1F.
 - Board "3 Last gaps before building": month title opens the date wheel, with Tìm ngày lễ inside; Nguồn bản văn row at the end of a text; dark versions; small states.
 - Text size: A | A buttons in the reader panel and a slider on first open, both as drawn.

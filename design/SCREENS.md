@@ -64,14 +64,14 @@ Route names are suggestions. "Drawn" gives the board name on the canvas.
 - Each tab remembers its own pages and scroll position.
 - Coming back returns to the same date, scroll position and search words.
 - A sheet never opens another sheet. Close the first, or go to a page.
-- Closing Báo giờ sai or Ghi chú with unsent text asks first. Nothing else asks.
+- Closing Báo giờ sai or Góp ý with unsent text asks first. Nothing else asks. Ghi chú saves by itself.
 - A broken link opens the parent page and says so. It never shows other content instead.
 
 ## Links between tabs
 
 - Hôm nay, Thánh lễ gần nhất → Một nhà thờ. Opens Nhà thờ instead when no church is saved.
 - Hôm nay, ngày lễ sắp tới → Một ngày. Same page the calendar uses.
-- Lịch, nút Đọc bài → Đọc bài. For the day of that row.
+- Lịch, a day row → Đọc bài. For the day of that row.
 - Đã lưu → Any saved verse, prayer or church. Back returns to Đã lưu.
 - Lời nhắc trên màn hình khoá → The exact page. Back goes to its tab, never out of the app.
 

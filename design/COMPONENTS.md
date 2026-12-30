@@ -143,9 +143,11 @@ One name per P0 part. `BeadRing` (S6) is P1 and omitted here.
 
 ### Primitives (wrap raw React Native)
 
+- `AppText`
 - `Avatar`
 - `Button`
 - `ChoiceChip`
+- `DateWheel`
 - `FactChip`
 - `FieldError`
 - `GlassSurface`
@@ -162,12 +164,17 @@ One name per P0 part. `BeadRing` (S6) is P1 and omitted here.
 - `ScrollList`
 - `SearchField`
 - `SectionHeading`
+- `Photo`
+- `Press`
+- `Sheet`
 - `Skeleton`
 - `Slider`
 - `SmallText`
 - `SoftEdge`
 - `Spinner`
-- `TextLinkButton`
+- `Stack`
+- `Switch`
+- `TabBar`
 - `Thumb`
 - `TodayMark`
 - `UserLocationDot`
@@ -211,3 +218,15 @@ One name per P0 part. `BeadRing` (S6) is P1 and omitted here.
 - `VerseResultRow`
 - `WhiteSheet`
 
+### Base primitives
+
+| Part | Job | Accepts | Never accepts |
+|---|---|---|---|
+| AppText | All words. Grows to 200% and beyond, never cut | `type` and `tone` token names, `align`, `lines` (only where a rule allows) | size, colour, style |
+| Stack | Rows and columns | `direction`, `gap`, `pad`, `align`, `justify`, `wrap` as token names | numbers, colour, style |
+| Press | Every tap: pressed look, 44 minimum, spoken name | `label`, `role`, `state`, `onPress`, `scale` token | style |
+| Photo | Pictures, with the missing-photo look | `source`, `shape` token, `label` | style |
+| Sheet | The phone's own sheet with corner and handle rules | `size` (short, tall), `material` (glass, solid) | style |
+| Switch, DateWheel, TabBar | The phone's own parts with our red | value, label, change | style |
+
+`TextLinkButton` is `Button` with the variant `text`.

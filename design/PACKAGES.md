@@ -1,5 +1,7 @@
 # Packages
 
+Approved by James on 31 December 2026. This is the full allowed list.
+
 Minimal package list for the first release (34 P0 screens, Expo SDK 58, iOS first, Android too). Prefer Expo first-party packages. Versions: `expo install picks it` for Expo-managed packages, `check` for all others.
 
 ## Already covered in `app/package.json`
