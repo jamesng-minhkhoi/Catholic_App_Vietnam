@@ -1,0 +1,41 @@
+{
+  "schema": "notes.v1",
+  "sample": true,
+  "note": "Private local user notes matching boards S15, S28, S29, plus a long-text note case. Never uploaded.",
+  "items": [
+    {
+      "id": "note-gio-an-3-16",
+      "sample": true,
+      "bookId": "gio-an",
+      "chapter": 3,
+      "verseRange": "16",
+      "referenceVi": "Gio-an 3,16",
+      "body": "Nội dung mẫu: Đây là ghi chú mẫu của người đọc, viết bằng lời của mình và chỉ lưu trên máy này.",
+      "createdAt": "2026-12-29T20:10:00+07:00",
+      "updatedAt": "2026-12-30T08:20:00+07:00"
+    },
+    {
+      "id": "note-mat-theu-5",
+      "sample": true,
+      "bookId": "mat-theu",
+      "chapter": 5,
+      "verseRange": "3-10",
+      "referenceVi": "Mát-thêu 5,3-10",
+      "body": "Nội dung mẫu: Ghi chú mẫu có từ yêu thương để kiểm tra hiển thị trong mục Ghi chú của bạn khi tìm kiếm.",
+      "createdAt": "2026-12-28T19:05:00+07:00",
+      "updatedAt": "2026-12-28T19:05:00+07:00"
+    },
+    {
+      "id": "note-sample-long",
+      "sample": true,
+      "testCase": "long_text",
+      "bookId": "ro-ma",
+      "chapter": 8,
+      "verseRange": "28",
+      "referenceVi": "Rô-ma 8,28",
+      "body": "Nội dung mẫu cho một ghi chú rất dài gồm nhiều câu liên tiếp để kiểm tra vùng nhập văn bản cuộn mượt phía trên bàn phím điện thoại, kiểm tra xuất tệp ghi chú thành công trong mục Dữ liệu của bạn và kiểm tra hiển thị ở cỡ chữ hai trăm phần trăm mà không bị cắt mất nội dung người dùng đã viết.",
+      "createdAt": "2026-12-27T21:30:00+07:00",
+      "updatedAt": "2026-12-27T21:30:00+07:00"
+    }
+  ]
+}

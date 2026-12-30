@@ -1,0 +1,106 @@
+{
+  "schema": "saved.v1",
+  "sample": true,
+  "note": "Local user saved items matching boards T3, S8, S15, S20, plus one pack-removed test record per SCREENS.md.",
+  "readingPosition": {
+    "sample": true,
+    "bookId": "gio-an",
+    "bookNameVi": "Gio-an",
+    "chapter": 3,
+    "verse": 16,
+    "labelVi": "Đọc tiếp từ câu 16",
+    "updatedAt": "2026-12-30T08:15:00+07:00"
+  },
+  "bible": [
+    {
+      "id": "saved-bible-1",
+      "sample": true,
+      "kind": "highlight",
+      "bookId": "gio-an",
+      "chapter": 3,
+      "verseRange": "16",
+      "referenceVi": "Gio-an 3,16",
+      "statusLabelVi": "Đã tô sáng",
+      "savedOn": "2026-12-29",
+      "removedFromPack": false
+    },
+    {
+      "id": "saved-bible-2",
+      "sample": true,
+      "kind": "note",
+      "noteId": "note-mat-theu-5",
+      "bookId": "mat-theu",
+      "chapter": 5,
+      "verseRange": "3-10",
+      "referenceVi": "Mát-thêu 5,3-10",
+      "statusLabelVi": "Có ghi chú",
+      "savedOn": "2026-12-29",
+      "removedFromPack": false
+    },
+    {
+      "id": "saved-bible-3",
+      "sample": true,
+      "kind": "bookmark",
+      "bookId": "ro-ma",
+      "chapter": 8,
+      "verseRange": "28",
+      "referenceVi": "Rô-ma 8,28",
+      "statusLabelVi": "Đã lưu",
+      "savedOn": "2026-12-28",
+      "removedFromPack": false
+    }
+  ],
+  "prayers": [
+    {
+      "id": "saved-prayer-1",
+      "sample": true,
+      "kind": "hour",
+      "targetId": "hour-kinh-toi",
+      "titleVi": "Kinh Tối",
+      "subtitleVi": "Lưu ngày 28.12",
+      "savedOn": "2026-12-28",
+      "removedFromPack": false
+    },
+    {
+      "id": "saved-prayer-removed",
+      "sample": true,
+      "testCase": "removed_by_pack_update",
+      "kind": "prayer",
+      "targetId": "prayer-old-sample",
+      "titleVi": "Nội dung mẫu đã gỡ khỏi gói mới",
+      "subtitleVi": "Mục này không còn trong bản dữ liệu mới",
+      "savedOn": "2026-12-20",
+      "removedFromPack": true
+    }
+  ],
+  "churches": [
+    {
+      "id": "saved-church-1",
+      "sample": true,
+      "churchId": "church-mau-a",
+      "nameVi": "Giáo xứ Mẫu A",
+      "addressVi": "Địa chỉ mẫu",
+      "patronAvatarAsset": "feasts/me-thien-chua-square.webp",
+      "savedOn": "2026-12-27",
+      "removedFromPack": false
+    }
+  ],
+  "recentHistory": [
+    {
+      "id": "hist-1",
+      "sample": true,
+      "kind": "bible",
+      "route": "/bible/gio-an/3",
+      "titleVi": "Gio-an 3",
+      "openedAt": "2026-12-30T08:15:00+07:00"
+    },
+    {
+      "id": "hist-2",
+      "sample": true,
+      "kind": "reading",
+      "route": "/readings/2026-12-30",
+      "titleVi": "Bài đọc 30.12",
+      "openedAt": "2026-12-30T07:00:00+07:00"
+    }
+  ]
+}

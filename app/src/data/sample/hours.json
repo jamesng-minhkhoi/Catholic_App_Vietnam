@@ -1,0 +1,99 @@
+{
+  "schema": "hours.v1",
+  "sample": true,
+  "date": "2026-12-30",
+  "weekdayVi": "Thứ Tư",
+  "note": "Five Liturgy of the Hours offices drawn on S22 and S4. All text is neutral 'Nội dung mẫu' filler. Never quotes or paraphrases real liturgical texts.",
+  "items": [
+    {
+      "id": "hour-kinh-sang",
+      "sample": true,
+      "office": "lauds",
+      "titleVi": "Kinh Sáng",
+      "timeLabelVi": "Bây giờ",
+      "featuredLabelVi": "Cho giờ này",
+      "isCurrent": true,
+      "alwaysDark": false,
+      "sourceId": "source-prayers-sample",
+      "textAvailable": true,
+      "testCase": "six_parts_stepbar",
+      "parts": [
+        { "index": 1, "sample": true, "titleVi": "Mở đầu", "text": "Nội dung mẫu phần mở đầu Kinh Sáng, dùng để kiểm tra thanh tiến trình sáu phần theo tài liệu COMPONENTS." },
+        { "index": 2, "sample": true, "titleVi": "Thánh thi", "text": "Nội dung mẫu cho phần thánh thi buổi sáng. Bản văn chính thức sẽ nạp khi có giấy phép." },
+        { "index": 3, "sample": true, "titleVi": "Thánh vịnh", "text": "Nội dung mẫu cho phần thánh vịnh buổi sáng, viết đủ dài để kiểm tra cuộn trang và nút Tiếp ở chân màn hình." },
+        { "index": 4, "sample": true, "titleVi": "Lời Chúa", "text": "Nội dung mẫu cho đoạn đọc ngắn buổi sáng." },
+        { "index": 5, "sample": true, "titleVi": "Ca vịnh", "text": "Nội dung mẫu cho phần ca vịnh buổi sáng." },
+        { "index": 6, "sample": true, "titleVi": "Lời nguyện", "text": "Nội dung mẫu phần lời nguyện kết thúc Kinh Sáng." }
+      ]
+    },
+    {
+      "id": "hour-kinh-giua-ngay",
+      "sample": true,
+      "office": "daytime",
+      "titleVi": "Kinh Giữa Ngày",
+      "timeLabelVi": "Buổi trưa",
+      "featuredLabelVi": null,
+      "isCurrent": false,
+      "alwaysDark": false,
+      "sourceId": "source-prayers-sample",
+      "textAvailable": true,
+      "parts": [
+        { "index": 1, "sample": true, "titleVi": "Mở đầu", "text": "Nội dung mẫu phần mở đầu Kinh Giữa Ngày." },
+        { "index": 2, "sample": true, "titleVi": "Thánh vịnh", "text": "Nội dung mẫu phần thánh vịnh Kinh Giữa Ngày." },
+        { "index": 3, "sample": true, "titleVi": "Lời nguyện", "text": "Nội dung mẫu phần lời nguyện kết thúc Kinh Giữa Ngày." }
+      ]
+    },
+    {
+      "id": "hour-kinh-chieu",
+      "sample": true,
+      "office": "vespers",
+      "titleVi": "Kinh Chiều",
+      "timeLabelVi": "Buổi chiều",
+      "featuredLabelVi": null,
+      "isCurrent": false,
+      "alwaysDark": false,
+      "sourceId": "source-prayers-sample",
+      "textAvailable": true,
+      "parts": [
+        { "index": 1, "sample": true, "titleVi": "Mở đầu", "text": "Nội dung mẫu phần mở đầu Kinh Chiều." },
+        { "index": 2, "sample": true, "titleVi": "Thánh vịnh", "text": "Nội dung mẫu phần thánh vịnh Kinh Chiều." },
+        { "index": 3, "sample": true, "titleVi": "Lời Chúa", "text": "Nội dung mẫu phần đọc ngắn Kinh Chiều." },
+        { "index": 4, "sample": true, "titleVi": "Lời nguyện", "text": "Nội dung mẫu phần lời nguyện kết thúc Kinh Chiều." }
+      ]
+    },
+    {
+      "id": "hour-kinh-toi",
+      "sample": true,
+      "office": "compline",
+      "titleVi": "Kinh Tối",
+      "timeLabelVi": "Trước khi ngủ",
+      "featuredLabelVi": null,
+      "isCurrent": false,
+      "alwaysDark": true,
+      "sourceId": "source-prayers-sample",
+      "textAvailable": true,
+      "parts": [
+        { "index": 1, "sample": true, "titleVi": "Mở đầu", "text": "Nội dung mẫu phần mở đầu Kinh Tối trên nền đen. Bản kinh được phép dùng sẽ hiện ở đây để đọc chậm trước khi ngủ." },
+        { "index": 2, "sample": true, "titleVi": "Xét mình", "text": "Nội dung mẫu phần xét mình cuối ngày, có khoảng trống yên tĩnh để người dùng đọc chậm và chuyển bước khi sẵn sàng." },
+        { "index": 3, "sample": true, "titleVi": "Thánh vịnh", "text": "Nội dung mẫu phần thánh vịnh Kinh Tối kéo dài nhiều dòng để kiểm tra cuộn văn bản trên nền đen phía trên thanh chân trang." },
+        { "index": 4, "sample": true, "titleVi": "Phó dâng", "text": "Nội dung mẫu phần phó dâng kết thúc Kinh Tối. Chạm Xong sẽ hiện dấu hoàn thành và đóng màn hình." }
+      ]
+    },
+    {
+      "id": "hour-kinh-sach",
+      "sample": true,
+      "office": "readings",
+      "titleVi": "Kinh Sách",
+      "timeLabelVi": "Lúc nào cũng được",
+      "featuredLabelVi": null,
+      "isCurrent": false,
+      "alwaysDark": false,
+      "sourceId": "source-prayers-sample",
+      "textAvailable": false,
+      "testCase": "data_missing",
+      "missingReasonVi": "Nội dung mẫu: Chưa có bản văn Kinh Sách được cấp phép cho ngày này.",
+      "missingReasonEn": "Sample content: Licensed Office of Readings text is not available for this date yet.",
+      "parts": []
+    }
+  ]
+}

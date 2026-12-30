@@ -1,0 +1,51 @@
+{
+  "schema": "dioceses.v1",
+  "sample": true,
+  "note": "Four diocese choices drawn on S17. Full 27-diocese Vietnam list must be verified against official HDGMVN sources before release.",
+  "items": [
+    {
+      "id": "diocese-vietnam-general",
+      "sample": true,
+      "nameVi": "Lịch chung Việt Nam",
+      "nameEn": "Vietnam General Calendar",
+      "subtitleVi": "Dùng được ở mọi nơi",
+      "kind": "national",
+      "isDefault": true,
+      "searchAliases": ["lich chung", "viet nam", "toan quoc"],
+      "sourceId": "source-calendar-sample"
+    },
+    {
+      "id": "diocese-ha-noi",
+      "sample": true,
+      "nameVi": "Hà Nội",
+      "nameEn": "Hanoi",
+      "subtitleVi": "Tổng giáo phận",
+      "kind": "archdiocese",
+      "isDefault": false,
+      "searchAliases": ["ha noi", "tgp ha noi"],
+      "sourceId": "source-calendar-sample"
+    },
+    {
+      "id": "diocese-hue",
+      "sample": true,
+      "nameVi": "Huế",
+      "nameEn": "Hue",
+      "subtitleVi": "Tổng giáo phận",
+      "kind": "archdiocese",
+      "isDefault": false,
+      "searchAliases": ["hue", "tgp hue"],
+      "sourceId": "source-calendar-sample"
+    },
+    {
+      "id": "diocese-hcm",
+      "sample": true,
+      "nameVi": "Thành phố Hồ Chí Minh",
+      "nameEn": "Ho Chi Minh City",
+      "subtitleVi": "Tổng giáo phận",
+      "kind": "archdiocese",
+      "isDefault": false,
+      "searchAliases": ["ho chi minh", "sai gon", "tgp sai gon", "tphcm"],
+      "sourceId": "source-calendar-sample"
+    }
+  ]
+}
