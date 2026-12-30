@@ -1,0 +1,114 @@
+{
+  "schema": "prayers.v1",
+  "sample": true,
+  "note": "P0 everyday prayers drawn on S3 and S21 (Mân Côi skipped as P1). All text is neutral 'Nội dung mẫu' filler. Never quotes or paraphrases real prayers.",
+  "items": [
+    {
+      "id": "prayer-dang-ngay",
+      "sample": true,
+      "titleVi": "Kinh dâng ngày",
+      "collectionVi": "Kinh hằng ngày",
+      "timeOfDay": "morning",
+      "featuredLabelVi": "Cho giờ này",
+      "sourceId": "source-prayers-sample",
+      "textAvailable": true,
+      "blocks": [
+        {
+          "speaker": "Xướng",
+          "text": "Nội dung mẫu cho lời xướng mở đầu kinh buổi sáng, dùng để kiểm tra chữ nhãn xám phía trên đoạn văn đọc."
+        },
+        {
+          "speaker": "Đáp",
+          "text": "Nội dung mẫu cho lời đáp ngắn của mọi người khi đọc kinh chung."
+        },
+        {
+          "speaker": "Chung",
+          "text": "Nội dung mẫu cho phần đọc chung dài hơn một chút để xem cỡ chữ hai mươi mốt trên ba mươi lăm điểm ảnh, dấu tiếng Việt và nhịp thở giữa các đoạn. Bản kinh chính thức sẽ hiện tại đây khi có quyền sử dụng."
+        },
+        {
+          "speaker": "Xướng",
+          "text": "Nội dung mẫu cho lời xướng kết thúc."
+        },
+        {
+          "speaker": "Đáp",
+          "text": "Nội dung mẫu cho lời đáp cuối cùng."
+        }
+      ],
+      "check": "check"
+    },
+    {
+      "id": "prayer-ban-toi",
+      "sample": true,
+      "titleVi": "Kinh ban tối",
+      "collectionVi": "Kinh hằng ngày",
+      "timeOfDay": "evening",
+      "featuredLabelVi": "Cho giờ này",
+      "sourceId": "source-prayers-sample",
+      "textAvailable": true,
+      "blocks": [
+        {
+          "speaker": null,
+          "text": "Nội dung mẫu cho kinh ban tối đọc một mình không có nhãn Xướng hay Đáp. Văn bản mẫu này kiểm tra bố cục đoạn văn thuần túy trong trang Đọc kinh."
+        },
+        {
+          "speaker": null,
+          "text": "Nội dung mẫu đoạn thứ hai của kinh ban tối. Bản kinh được phép dùng sẽ thay thế đoạn giữ chỗ này trước khi phát hành."
+        }
+      ],
+      "check": "check"
+    },
+    {
+      "id": "prayer-duc-me",
+      "sample": true,
+      "testCase": "long_text",
+      "titleVi": "Kinh Đức Mẹ",
+      "collectionVi": "Kinh truyền thống",
+      "timeOfDay": "any",
+      "featuredLabelVi": null,
+      "sourceId": "source-prayers-sample",
+      "textAvailable": true,
+      "blocks": [
+        {
+          "speaker": "Xướng",
+          "text": "Nội dung mẫu cho lời xướng mở đầu trong một bài kinh dài nhiều khổ, giúp kiểm tra việc cuộn mượt qua vùng mờ dần cuối màn hình."
+        },
+        {
+          "speaker": "Đáp",
+          "text": "Nội dung mẫu cho lời đáp thứ nhất."
+        },
+        {
+          "speaker": "Chung",
+          "text": "Nội dung mẫu khổ dài thứ nhất được viết đủ dài để kéo qua nhiều dòng ở cỡ chữ mặc định và gấp đôi chiều cao ở cỡ chữ hai trăm phần trăm, bảo đảm không cắt chữ hay đè lên nút đầu trang."
+        },
+        {
+          "speaker": "Chung",
+          "text": "Nội dung mẫu khổ dài thứ hai tiếp tục kiểm tra đọc lâu trong chế độ sáng và chế độ tối. Toàn bộ chữ ở đây chỉ là chữ giữ chỗ trung lập."
+        },
+        {
+          "speaker": "Xướng",
+          "text": "Nội dung mẫu lời xướng kết thúc phần kinh dài."
+        },
+        {
+          "speaker": "Đáp",
+          "text": "Nội dung mẫu lời đáp kết thúc."
+        }
+      ],
+      "check": "check"
+    },
+    {
+      "id": "prayer-truoc-bua-an",
+      "sample": true,
+      "testCase": "data_missing",
+      "titleVi": "Kinh trước bữa ăn",
+      "collectionVi": "Kinh hằng ngày",
+      "timeOfDay": "any",
+      "featuredLabelVi": null,
+      "sourceId": "source-prayers-sample",
+      "textAvailable": false,
+      "missingReasonVi": "Nội dung mẫu: Chưa có bản kinh được cấp phép. Mở trang nguồn để xem thêm.",
+      "missingReasonEn": "Sample content: Licensed prayer text is not available yet. Open the source page to learn more.",
+      "blocks": [],
+      "check": "check"
+    }
+  ]
+}

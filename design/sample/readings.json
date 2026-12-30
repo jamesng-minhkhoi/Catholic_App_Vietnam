@@ -1,0 +1,319 @@
+{
+  "schema": "readings.v1",
+  "sample": true,
+  "note": "All reading text is neutral placeholder text ('Nội dung mẫu'). No Scripture is quoted or paraphrased. Includes standard, long-text, and missing-text cases.",
+  "sets": [
+    {
+      "id": "reading-2026-12-30",
+      "sample": true,
+      "date": "2026-12-30",
+      "sourceId": "source-lectionary-sample",
+      "copyAllowed": false,
+      "items": [
+        {
+          "id": "r-2026-12-30-1",
+          "sample": true,
+          "order": 1,
+          "kind": "first_reading",
+          "labelVi": "Bài đọc I",
+          "reference": "1 Ga 2,12-17",
+          "chapterDropCap": "2",
+          "textAvailable": true,
+          "paragraphs": [
+            {
+              "verses": [
+                {
+                  "number": "12",
+                  "text": "Nội dung mẫu cho câu mười hai, dùng để kiểm tra cỡ chữ, dấu thanh tiếng Việt và khoảng cách giữa số câu nâng cao với chữ đầu dòng."
+                },
+                {
+                  "number": "13",
+                  "text": "Nội dung mẫu cho câu mười ba. Bản văn bài đọc chính thức sẽ hiện tại đây sau khi có giấy phép sử dụng bằng văn bản."
+                }
+              ]
+            },
+            {
+              "verses": [
+                {
+                  "number": "14",
+                  "text": "Nội dung mẫu cho câu mười bốn, đang được tô sáng để kiểm tra độ tương phản trên nền sáng và nền tối khi người đọc chạm giữ một câu.",
+                  "highlighted": true
+                },
+                {
+                  "number": "15",
+                  "text": "Nội dung mẫu cho câu mười lăm, giúp kiểm tra nhịp đọc và khoảng cách dòng khi đọc liên tục nhiều đoạn văn dài trên màn hình điện thoại."
+                }
+              ]
+            },
+            {
+              "verses": [
+                {
+                  "number": "16",
+                  "text": "Nội dung mẫu cho câu mười sáu, giữ độ dài tương đương một đoạn bài đọc ngày thường để đo độ cao cuộn và vùng mờ dần ở cạnh dưới màn hình."
+                },
+                {
+                  "number": "17",
+                  "text": "Nội dung mẫu cho câu mười bảy, kết thúc bài đọc mẫu thứ nhất với đủ dấu tiếng Việt như ướ, ể, ỗ, ạ, ợ, ự để kiểm tra không dính dòng."
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "r-2026-12-30-psalm",
+          "sample": true,
+          "order": 2,
+          "kind": "responsorial_psalm",
+          "labelVi": "Đáp ca",
+          "reference": "Tv 95 (mẫu)",
+          "chapterDropCap": null,
+          "textAvailable": true,
+          "paragraphs": [
+            {
+              "verses": [
+                {
+                  "number": "Đ",
+                  "text": "Nội dung mẫu cho câu đáp ca ngắn gọn lặp lại giữa các khổ."
+                }
+              ]
+            },
+            {
+              "verses": [
+                {
+                  "number": "1",
+                  "text": "Nội dung mẫu cho khổ đáp ca thứ nhất. Bản văn phụng vụ chính thức sẽ thay thế đoạn giữ chỗ này khi được cấp phép."
+                }
+              ]
+            },
+            {
+              "verses": [
+                {
+                  "number": "2",
+                  "text": "Nội dung mẫu cho khổ đáp ca thứ hai, dùng để kiểm tra khoảng cách giữa các đoạn và cỡ chữ ở mức hai trăm phần trăm."
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "r-2026-12-30-gospel",
+          "sample": true,
+          "order": 3,
+          "kind": "gospel",
+          "labelVi": "Tin Mừng",
+          "reference": "Lc 2,36-40 (mẫu)",
+          "chapterDropCap": "2",
+          "textAvailable": true,
+          "paragraphs": [
+            {
+              "verses": [
+                {
+                  "number": "36",
+                  "text": "Nội dung mẫu cho đoạn Tin Mừng ngày thường. Đoạn văn này hoàn toàn là chữ giữ chỗ để thử nghiệm bố cục đọc dài."
+                },
+                {
+                  "number": "37",
+                  "text": "Nội dung mẫu cho câu ba mươi bảy, viết đủ dài để kiểm tra cách xuống dòng và giữ vị trí cuộn khi đổi cỡ chữ hoặc xoay màn hình."
+                }
+              ]
+            },
+            {
+              "verses": [
+                {
+                  "number": "38",
+                  "text": "Nội dung mẫu cho câu ba mươi tám. Người dùng có thể chạm giữ vào bất kỳ câu nào để mở bảng thao tác câu đã chọn."
+                },
+                {
+                  "number": "39",
+                  "text": "Nội dung mẫu cho câu ba mươi chín, bảo đảm văn bản mẫu dài bằng một bài Tin Mừng thực tế khoảng một trăm hai mươi chữ."
+                },
+                {
+                  "number": "40",
+                  "text": "Nội dung mẫu cho câu bốn mươi, khép lại bài đọc mẫu mà không trích dẫn hay diễn giải bất kỳ đoạn Kinh Thánh nào."
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "reading-2027-01-01",
+      "sample": true,
+      "date": "2027-01-01",
+      "sourceId": "source-lectionary-sample",
+      "copyAllowed": false,
+      "items": [
+        {
+          "id": "r-2027-01-01-1",
+          "sample": true,
+          "order": 1,
+          "kind": "first_reading",
+          "labelVi": "Bài đọc I",
+          "reference": "Ds 6,22-27",
+          "chapterDropCap": "6",
+          "textAvailable": true,
+          "paragraphs": [
+            {
+              "verses": [
+                {
+                  "number": "22",
+                  "text": "Nội dung mẫu cho Bài đọc I ngày lễ trọng. Tham chiếu Ds 6,22-27 khớp với bảng thiết kế S7."
+                },
+                {
+                  "number": "23",
+                  "text": "Nội dung mẫu cho các câu tiếp theo. Văn bản thật sẽ chỉ nạp vào ứng dụng khi có quyền phát hành hợp lệ."
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "r-2027-01-01-psalm",
+          "sample": true,
+          "order": 2,
+          "kind": "responsorial_psalm",
+          "labelVi": "Đáp ca",
+          "reference": "Tv 66",
+          "chapterDropCap": null,
+          "textAvailable": true,
+          "paragraphs": [
+            {
+              "verses": [
+                {
+                  "number": "Đ",
+                  "text": "Nội dung mẫu cho câu đáp của Đáp ca Tv 66."
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "r-2027-01-01-2",
+          "sample": true,
+          "order": 3,
+          "kind": "second_reading",
+          "labelVi": "Bài đọc II",
+          "reference": "Gl 4,4-7",
+          "chapterDropCap": "4",
+          "textAvailable": true,
+          "paragraphs": [
+            {
+              "verses": [
+                {
+                  "number": "4",
+                  "text": "Nội dung mẫu cho Bài đọc II ngày lễ trọng để kiểm tra trường hợp hàng thẻ chọn có bốn thẻ bài đọc nằm ngang."
+                },
+                {
+                  "number": "5",
+                  "text": "Nội dung mẫu bổ sung giúp kiểm tra độ rộng thanh chọn và vùng mờ cạnh phải năm mươi sáu điểm ảnh."
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "r-2027-01-01-gospel",
+          "sample": true,
+          "order": 4,
+          "kind": "gospel",
+          "labelVi": "Tin Mừng",
+          "reference": "Lc 2,16-21",
+          "chapterDropCap": "2",
+          "textAvailable": true,
+          "paragraphs": [
+            {
+              "verses": [
+                {
+                  "number": "16",
+                  "text": "Nội dung mẫu cho Tin Mừng Lc 2,16-21 theo bảng S7. Chữ giữ chỗ có độ dài thực tế để thử cuộn mượt."
+                },
+                {
+                  "number": "17",
+                  "text": "Nội dung mẫu cho phần tiếp theo, hoàn toàn trung lập và không trích dẫn Kinh Thánh."
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "reading-sample-long",
+      "sample": true,
+      "testCase": "long_text",
+      "date": "2027-01-10",
+      "sourceId": "source-lectionary-sample",
+      "copyAllowed": false,
+      "items": [
+        {
+          "id": "r-sample-long-1",
+          "sample": true,
+          "order": 1,
+          "kind": "first_reading",
+          "labelVi": "Bài đọc I (bản dài mẫu)",
+          "reference": "Nội dung mẫu 1,1-12",
+          "chapterDropCap": "1",
+          "textAvailable": true,
+          "paragraphs": [
+            {
+              "verses": [
+                {
+                  "number": "1",
+                  "text": "Nội dung mẫu đoạn một dành cho trường hợp bài đọc rất dài như trong các lễ trọng lớn. Đoạn văn cố ý kéo dài nhiều câu liên tiếp để kiểm tra tốc độ cuộn, vùng mờ dần cuối trang một trăm năm mươi điểm ảnh và khả năng giữ đúng vị trí đọc khi người dùng tăng cỡ chữ lên mức lớn nhất."
+                },
+                {
+                  "number": "2",
+                  "text": "Nội dung mẫu đoạn hai tiếp nối để bảo đảm chiều cao vượt xa hai màn hình điện thoại ngay cả ở cỡ chữ mặc định hai mươi mốt trên ba mươi lăm điểm ảnh."
+                },
+                {
+                  "number": "3",
+                  "text": "Nội dung mẫu đoạn ba chứa nhiều tổ hợp dấu tiếng Việt như Phụng Vụ, Thánh Lễ, Đấng, Phục Sinh, ướ, ể, ỗ, ợ, ự, ặ để kiểm tra khoảng cách dòng không bị chồng dấu."
+                }
+              ]
+            },
+            {
+              "verses": [
+                {
+                  "number": "4",
+                  "text": "Nội dung mẫu đoạn bốn mô phỏng phần giữa của một bài đọc dài khoảng bốn trăm chữ, dùng cho bài kiểm tra đọc liên tục không bị giật khung hình trên máy Android cấu hình thấp."
+                },
+                {
+                  "number": "5",
+                  "text": "Nội dung mẫu đoạn năm tiếp tục nối dài văn bản mẫu để thử nghiệm VoiceOver và TalkBack đọc theo từng đoạn mà không nhảy về đầu trang."
+                },
+                {
+                  "number": "6",
+                  "text": "Nội dung mẫu đoạn sáu kết thúc phần văn bản dài mẫu và khẳng định đây chỉ là dữ liệu kiểm thử trước khi có bản quyền."
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "reading-2026-12-31-missing",
+      "sample": true,
+      "testCase": "data_missing",
+      "date": "2026-12-31",
+      "sourceId": "source-lectionary-sample",
+      "copyAllowed": false,
+      "items": [
+        {
+          "id": "r-2026-12-31-missing-1",
+          "sample": true,
+          "order": 1,
+          "kind": "first_reading",
+          "labelVi": "Bài đọc I",
+          "reference": "1 Ga 2,18-21",
+          "chapterDropCap": null,
+          "textAvailable": false,
+          "missingReasonVi": "Nội dung mẫu: Chưa có bản văn được cấp phép cho bài đọc này. Xem tham chiếu và mở trang nguồn.",
+          "missingReasonEn": "Sample content: Licensed text is not available for this reading yet. See the reference and open the source page.",
+          "paragraphs": []
+        }
+      ]
+    }
+  ]
+}

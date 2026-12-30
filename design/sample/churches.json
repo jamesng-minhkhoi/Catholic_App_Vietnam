@@ -1,0 +1,152 @@
+{
+  "schema": "churches.v1",
+  "sample": true,
+  "note": "Only church names drawn on boards T4, S5, S11, S13, S14, S15, S18, E4. All addresses, phone numbers, coordinates, and Mass times are neutral sample placeholders (never real parish schedules).",
+  "coverage": {
+    "sample": true,
+    "coveredAreasVi": ["Hà Nội", "Thành phố Hồ Chí Minh"],
+    "noticeVi": "Hiện mới có hai nơi này. Nơi khác sẽ thêm khi có nguồn đáng tin."
+  },
+  "places": [
+    {
+      "id": "place-phuong-mau-hn",
+      "sample": true,
+      "nameVi": "Phường Mẫu",
+      "parentVi": "Hà Nội",
+      "legacyAliases": ["Quận Mẫu cũ"],
+      "recent": true
+    },
+    {
+      "id": "place-ha-noi",
+      "sample": true,
+      "nameVi": "Hà Nội",
+      "parentVi": null,
+      "legacyAliases": ["Ha Noi", "HN"],
+      "recent": false
+    },
+    {
+      "id": "place-hcm",
+      "sample": true,
+      "nameVi": "Thành phố Hồ Chí Minh",
+      "parentVi": null,
+      "legacyAliases": ["TP HCM", "Sai Gon", "Sài Gòn"],
+      "recent": false
+    }
+  ],
+  "items": [
+    {
+      "id": "church-mau-a",
+      "sample": true,
+      "timesAreSample": true,
+      "nameVi": "Giáo xứ Mẫu A",
+      "patronVi": "Bổn mạng mẫu",
+      "addressVi": "Địa chỉ mẫu",
+      "wardVi": "Phường Mẫu",
+      "provinceVi": "Hà Nội",
+      "dioceseId": "diocese-ha-noi",
+      "phone": "Số điện thoại mẫu",
+      "photoAsset": "places/church-standin",
+      "patronAvatarAsset": "feasts/me-thien-chua-square.webp",
+      "distanceKm": 1.2,
+      "distanceLabelVi": "1,2 km",
+      "coords": { "lat": 21.0285, "lng": 105.8542, "sample": true },
+      "timezone": "Asia/Ho_Chi_Minh",
+      "scheduleStatus": "verified",
+      "verifiedOn": "2026-12-12",
+      "verifiedLabelVi": "Xác minh 12.12",
+      "nextMassTime": "17:30",
+      "nextMassIsUrgent": true,
+      "schedules": [
+        { "id": "sch-a-weekday", "sample": true, "groupVi": "Ngày thường", "times": ["17:30", "19:00"] },
+        { "id": "sch-a-sat", "sample": true, "groupVi": "Thứ Bảy", "times": ["18:00"] },
+        { "id": "sch-a-sun", "sample": true, "groupVi": "Chúa Nhật", "times": ["06:00", "08:00", "17:30"] }
+      ],
+      "sourceId": "source-churches-sample"
+    },
+    {
+      "id": "church-mau-b",
+      "sample": true,
+      "timesAreSample": true,
+      "testCase": "missing_patron_avatar_and_long_address",
+      "nameVi": "Giáo xứ Mẫu B",
+      "patronVi": null,
+      "addressVi": "Địa chỉ mẫu dài để kiểm tra xuống dòng sạch trên thẻ nhà thờ và trang chi tiết",
+      "wardVi": "Phường Mẫu",
+      "provinceVi": "Hà Nội",
+      "dioceseId": "diocese-ha-noi",
+      "phone": null,
+      "photoAsset": "seasons/giang-sinh-standin",
+      "patronAvatarAsset": null,
+      "distanceKm": 2.4,
+      "distanceLabelVi": "2,4 km",
+      "coords": { "lat": 21.0332, "lng": 105.8471, "sample": true },
+      "timezone": "Asia/Ho_Chi_Minh",
+      "scheduleStatus": "verified",
+      "verifiedOn": "2026-12-12",
+      "verifiedLabelVi": "Xác minh 12.12",
+      "nextMassTime": "18:00",
+      "nextMassIsUrgent": false,
+      "schedules": [
+        { "id": "sch-b-weekday", "sample": true, "groupVi": "Ngày thường", "times": ["18:00"] },
+        { "id": "sch-b-sat", "sample": true, "groupVi": "Thứ Bảy", "times": ["18:30"] },
+        { "id": "sch-b-sun", "sample": true, "groupVi": "Chúa Nhật", "times": ["06:00", "08:00", "18:00", "19:00"] }
+      ],
+      "sourceId": "source-churches-sample"
+    },
+    {
+      "id": "church-mau-c",
+      "sample": true,
+      "timesAreSample": true,
+      "testCase": "missing_schedule_and_missing_photo",
+      "nameVi": "Giáo xứ Mẫu C",
+      "patronVi": null,
+      "addressVi": "Địa chỉ mẫu",
+      "wardVi": "Phường Mẫu",
+      "provinceVi": "Hà Nội",
+      "dioceseId": "diocese-ha-noi",
+      "phone": null,
+      "photoAsset": null,
+      "patronAvatarAsset": null,
+      "distanceKm": 3.1,
+      "distanceLabelVi": "3,1 km",
+      "coords": { "lat": 21.0214, "lng": 105.8419, "sample": true },
+      "timezone": "Asia/Ho_Chi_Minh",
+      "scheduleStatus": "missing",
+      "verifiedOn": null,
+      "verifiedLabelVi": "Chưa có giờ lễ",
+      "nextMassTime": null,
+      "nextMassIsUrgent": false,
+      "schedules": [],
+      "sourceId": "source-churches-sample"
+    },
+    {
+      "id": "church-mau-e",
+      "sample": true,
+      "timesAreSample": true,
+      "testCase": "far_distance_E4_and_stale_schedule",
+      "nameVi": "Giáo xứ Mẫu E",
+      "patronVi": "Bổn mạng mẫu",
+      "addressVi": "Địa chỉ mẫu",
+      "wardVi": "Phường Mẫu",
+      "provinceVi": "Thành phố Hồ Chí Minh",
+      "dioceseId": "diocese-hcm",
+      "phone": "Số điện thoại mẫu",
+      "photoAsset": "places/church-standin",
+      "patronAvatarAsset": "feasts/me-thien-chua-square.webp",
+      "distanceKm": 38.0,
+      "distanceLabelVi": "38 km",
+      "coords": { "lat": 10.7798, "lng": 106.6990, "sample": true },
+      "timezone": "Asia/Ho_Chi_Minh",
+      "scheduleStatus": "stale",
+      "verifiedOn": "2026-10-01",
+      "verifiedLabelVi": "Cập nhật 01.10 (cần kiểm tra lại)",
+      "nextMassTime": "18:00",
+      "nextMassIsUrgent": false,
+      "schedules": [
+        { "id": "sch-e-weekday", "sample": true, "groupVi": "Ngày thường", "times": ["18:00"] },
+        { "id": "sch-e-sun", "sample": true, "groupVi": "Chúa Nhật", "times": ["06:00", "18:00"] }
+      ],
+      "sourceId": "source-churches-sample"
+    }
+  ]
+}

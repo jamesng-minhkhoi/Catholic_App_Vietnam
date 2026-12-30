@@ -1,0 +1,103 @@
+{
+  "schema": "downloads.v1",
+  "sample": true,
+  "totalInstalledMb": 96,
+  "wifiOnly": true,
+  "note": "Offline content packs drawn on S19 plus all DownloadRow states from COMPONENTS.md (done, downloading, waiting_wifi, failed, out_of_date).",
+  "items": [
+    {
+      "id": "pack-calendar-readings",
+      "sample": true,
+      "titleVi": "Lịch và bài đọc",
+      "subtitleVi": "Dùng được đến 27.11.2027",
+      "sizeMb": 14,
+      "status": "done",
+      "progress": 100,
+      "version": "2026.12.29-sample",
+      "coverageEnd": "2027-11-27",
+      "updatedOn": "2026-12-29",
+      "sha256": "sample-check-hash-calendar"
+    },
+    {
+      "id": "pack-prayers",
+      "sample": true,
+      "titleVi": "Kinh nguyện",
+      "subtitleVi": "Cập nhật 28.12",
+      "sizeMb": 6,
+      "status": "done",
+      "progress": 100,
+      "version": "2026.12.28-sample",
+      "coverageEnd": null,
+      "updatedOn": "2026-12-28",
+      "sha256": "sample-check-hash-prayers"
+    },
+    {
+      "id": "pack-bible-73",
+      "sample": true,
+      "titleVi": "Kinh Thánh, 73 sách",
+      "subtitleVi": "Đã tải 60%",
+      "sizeMb": 58,
+      "status": "downloading",
+      "progress": 60,
+      "version": "2026.12.28-sample",
+      "coverageEnd": null,
+      "updatedOn": null,
+      "sha256": "sample-check-hash-bible"
+    },
+    {
+      "id": "pack-churches-ha-noi",
+      "sample": true,
+      "titleVi": "Nhà thờ ở Hà Nội",
+      "subtitleVi": "Giờ lễ lưu ngày 28.12",
+      "sizeMb": 18,
+      "status": "done",
+      "progress": 100,
+      "version": "2026.12.28-sample",
+      "coverageEnd": null,
+      "updatedOn": "2026-12-28",
+      "sha256": "sample-check-hash-churches-hn"
+    },
+    {
+      "id": "pack-churches-hcm-waiting",
+      "sample": true,
+      "testCase": "waiting_wifi",
+      "titleVi": "Nhà thờ ở Thành phố Hồ Chí Minh",
+      "subtitleVi": "Đang chờ Wi-Fi",
+      "sizeMb": 24,
+      "status": "waiting_wifi",
+      "progress": 0,
+      "version": "2026.12.28-sample",
+      "coverageEnd": null,
+      "updatedOn": null,
+      "sha256": "sample-check-hash-churches-hcm"
+    },
+    {
+      "id": "pack-sample-failed",
+      "sample": true,
+      "testCase": "failed",
+      "titleVi": "Nội dung mẫu bị lỗi tải",
+      "subtitleVi": "Tải không thành công",
+      "sizeMb": 12,
+      "status": "failed",
+      "progress": 32,
+      "version": "2026.12.28-sample",
+      "coverageEnd": null,
+      "updatedOn": null,
+      "sha256": "sample-check-hash-failed"
+    },
+    {
+      "id": "pack-sample-out-of-date",
+      "sample": true,
+      "testCase": "out_of_date",
+      "titleVi": "Lịch mẫu bản cũ",
+      "subtitleVi": "Đã có bản mới",
+      "sizeMb": 14,
+      "status": "out_of_date",
+      "progress": 100,
+      "version": "2025.11.30-sample",
+      "coverageEnd": "2026-11-28",
+      "updatedOn": "2025-11-30",
+      "sha256": "sample-check-hash-old"
+    }
+  ]
+}

@@ -1,0 +1,198 @@
+{
+  "schema": "bible-chapters.v1",
+  "sample": true,
+  "editionId": "edition-sample-vi",
+  "copyAllowed": true,
+  "note": "All verses are neutral 'Nội dung mẫu' filler at realistic length. Includes search matches for 'yeu thuong' (S29), highlighted verse (S9/S9d), long verse, and missing-text / undownloaded chapter.",
+  "items": [
+    {
+      "id": "gio-an-3",
+      "sample": true,
+      "bookId": "gio-an",
+      "bookNameVi": "Gio-an",
+      "chapter": 3,
+      "subtitleVi": "Câu 14 đến 21",
+      "sourceId": "source-bible-sample",
+      "textAvailable": true,
+      "verses": [
+        {
+          "id": "gio-an-3-14",
+          "sample": true,
+          "number": 14,
+          "text": "Nội dung mẫu cho câu mười bốn, dùng để xem số câu nâng cao và khoảng cách chữ trong trang đọc Kinh Thánh."
+        },
+        {
+          "id": "gio-an-3-15",
+          "sample": true,
+          "number": 15,
+          "text": "Nội dung mẫu cho câu mười lăm. Bản dịch Kinh Thánh được cấp phép sẽ thay thế toàn bộ đoạn giữ chỗ này."
+        },
+        {
+          "id": "gio-an-3-16",
+          "sample": true,
+          "number": 16,
+          "text": "Nội dung mẫu cho câu mười sáu, đang được tô sáng hoặc chọn để mở bảng thao tác trên nền sáng và nền tối.",
+          "highlighted": true
+        },
+        {
+          "id": "gio-an-3-17",
+          "sample": true,
+          "number": 17,
+          "text": "Nội dung mẫu cho câu mười bảy, giữ độ dài thực tế để đánh giá khoảng cách dòng ba mươi lăm điểm ảnh khi đọc lâu."
+        },
+        {
+          "id": "gio-an-3-18",
+          "sample": true,
+          "number": 18,
+          "text": "Nội dung mẫu cho câu mười tám với đầy đủ thanh điệu tiếng Việt để kiểm tra phông chữ Hanken Grotesk ở cỡ chữ thường và cỡ hai trăm phần trăm."
+        },
+        {
+          "id": "gio-an-3-19",
+          "sample": true,
+          "number": 19,
+          "text": "Nội dung mẫu cho câu mười chín, bảo đảm trang đọc có thể cuộn qua vùng mờ dần ở phía trên thanh chuyển chương."
+        },
+        {
+          "id": "gio-an-3-20",
+          "sample": true,
+          "number": 20,
+          "text": "Nội dung mẫu cho câu hai mươi. Không trích dẫn hay diễn giải Kinh Thánh thật ở bất kỳ câu mẫu nào."
+        },
+        {
+          "id": "gio-an-3-21",
+          "sample": true,
+          "number": 21,
+          "text": "Nội dung mẫu cho câu hai mươi mốt, khép lại đoạn đọc mẫu của chương ba."
+        }
+      ]
+    },
+    {
+      "id": "gio-an-15",
+      "sample": true,
+      "bookId": "gio-an",
+      "bookNameVi": "Gio-an",
+      "chapter": 15,
+      "subtitleVi": "Nội dung mẫu tìm kiếm",
+      "sourceId": "source-bible-sample",
+      "textAvailable": true,
+      "verses": [
+        {
+          "id": "gio-an-15-12",
+          "sample": true,
+          "number": 12,
+          "text": "Nội dung mẫu có từ khóa yêu thương để kiểm tra tìm kiếm không dấu và tô sáng từ khớp trên màn hình kết quả."
+        }
+      ]
+    },
+    {
+      "id": "1-gio-an-4",
+      "sample": true,
+      "bookId": "1-gio-an",
+      "bookNameVi": "1 Gio-an",
+      "chapter": 4,
+      "subtitleVi": "Nội dung mẫu tìm kiếm",
+      "sourceId": "source-bible-sample",
+      "textAvailable": true,
+      "verses": [
+        {
+          "id": "1-gio-an-4-7",
+          "sample": true,
+          "number": 7,
+          "text": "Nội dung mẫu khác có cụm từ yêu thương nằm ở giữa câu giữ chỗ để kiểm tra hiển thị trích đoạn tìm kiếm."
+        }
+      ]
+    },
+    {
+      "id": "ro-ma-8",
+      "sample": true,
+      "bookId": "ro-ma",
+      "bookNameVi": "Rô-ma",
+      "chapter": 8,
+      "subtitleVi": "Nội dung mẫu đã lưu",
+      "sourceId": "source-bible-sample",
+      "textAvailable": true,
+      "verses": [
+        {
+          "id": "ro-ma-8-28",
+          "sample": true,
+          "number": 28,
+          "text": "Nội dung mẫu cho câu đã đánh dấu lưu để kiểm tra mở trực tiếp từ màn hình Đã lưu rồi quay lại đúng vị trí."
+        }
+      ]
+    },
+    {
+      "id": "ro-ma-13",
+      "sample": true,
+      "bookId": "ro-ma",
+      "bookNameVi": "Rô-ma",
+      "chapter": 13,
+      "subtitleVi": "Nội dung mẫu tìm kiếm",
+      "sourceId": "source-bible-sample",
+      "textAvailable": true,
+      "verses": [
+        {
+          "id": "ro-ma-13-8",
+          "sample": true,
+          "number": 8,
+          "text": "Nội dung mẫu: yêu thương đứng gần đầu câu giữ chỗ này để kiểm tra tô sáng kết quả tìm."
+        }
+      ]
+    },
+    {
+      "id": "1-co-rin-to-13",
+      "sample": true,
+      "bookId": "1-co-rin-to",
+      "bookNameVi": "1 Cô-rin-tô",
+      "chapter": 13,
+      "subtitleVi": "Nội dung mẫu tìm kiếm và câu dài",
+      "sourceId": "source-bible-sample",
+      "textAvailable": true,
+      "verses": [
+        {
+          "id": "1-co-rin-to-13-4",
+          "sample": true,
+          "number": 4,
+          "text": "Nội dung mẫu rất dài có từ khóa yêu thương nhằm kiểm tra một câu kéo dài nhiều dòng liên tiếp, bao gồm cách gạch chấm dưới chân khi chọn câu, tô sáng nền vàng hoặc nền vàng đậm ở chế độ tối và giữ khoảng cách dòng đều trên cả iPhone lẫn Android."
+        }
+      ]
+    },
+    {
+      "id": "mat-theu-5",
+      "sample": true,
+      "bookId": "mat-theu",
+      "bookNameVi": "Mát-thêu",
+      "chapter": 5,
+      "subtitleVi": "Câu 3 đến 10 (mẫu)",
+      "sourceId": "source-bible-sample",
+      "textAvailable": true,
+      "verses": [
+        {
+          "id": "mat-theu-5-3",
+          "sample": true,
+          "number": 3,
+          "text": "Nội dung mẫu cho dãy câu có ghi chú cá nhân kèm theo."
+        },
+        {
+          "id": "mat-theu-5-4",
+          "sample": true,
+          "number": 4,
+          "text": "Nội dung mẫu cho câu thứ tư trong dãy câu chọn nhiều câu liên tiếp."
+        }
+      ]
+    },
+    {
+      "id": "khai-huyen-1-missing",
+      "sample": true,
+      "testCase": "data_missing",
+      "bookId": "khai-huyen",
+      "bookNameVi": "Khải-huyền",
+      "chapter": 1,
+      "subtitleVi": "Nội dung mẫu chưa tải",
+      "sourceId": "source-bible-sample",
+      "textAvailable": false,
+      "missingReasonVi": "Nội dung mẫu: Sách này chưa được tải về máy hoặc chưa có giấy phép bản văn.",
+      "missingReasonEn": "Sample content: This book is not downloaded yet or licensed text is unavailable.",
+      "verses": []
+    }
+  ]
+}
