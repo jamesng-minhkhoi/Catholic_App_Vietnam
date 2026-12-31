@@ -1,5 +1,6 @@
 import { renderHook } from '@testing-library/react-native';
 import { describe, expect, it } from '@jest/globals';
+import { fr } from './fr';
 import { en } from './en';
 import { useWords, languages, wordsFor } from './use-words';
 import { vi } from './vi';
@@ -20,6 +21,7 @@ function shape(value: unknown): unknown {
 describe('words', () => {
   it('keeps matching keys and value kinds across languages', () => {
     expect(shape(en)).toEqual(shape(vi));
+    expect(shape(fr)).toEqual(shape(vi));
   });
 
   it('formats dates and counts in each language', () => {
@@ -34,6 +36,20 @@ describe('words', () => {
     expect(vi.today.usingSaved(29, 12)).toBe('Đang dùng bản lưu ngày 29.12');
     expect(en.yourData.itemsCount(4)).toBe('4 items');
     expect(vi.bible.chaptersVoice(27)).toBe('27 chương');
+  });
+
+  it('formats French dates, accessible labels and counts', () => {
+    expect(fr.common.shortDate(3, 1)).toBe('03/01');
+    expect(fr.common.monthYear('janvier', 2027)).toBe('janvier 2027');
+    expect(fr.common.monthTitle(8)).toBe('août');
+    expect(fr.common.weekdayShort(6)).toBe('dim.');
+    expect(fr.common.timelineAria(4, 1, 1, true)).toBe('vendredi 1er janvier, aujourd’hui');
+    expect(fr.common.dayAria(19, 3, false, true)).toBe('19 mars, solennité');
+    expect(fr.today.usingSaved(29, 2)).toBe('Version enregistrée le 29 février');
+    expect(fr.datePicker.viewDate(1, 5)).toBe('Voir le 1er mai');
+    expect(fr.yourData.itemsCount(0)).toBe('0 élément');
+    expect(fr.bible.chaptersVoice(1)).toBe('1 chapitre');
+    expect(fr.settings.remindersOn(2)).toBe('2 rappels activés');
   });
 
   it('keeps missing-state and screen-reader copy', () => {
@@ -54,8 +70,9 @@ describe('words', () => {
 });
 
 describe('language selection', () => {
-  it('exposes the two supported languages', () => {
-    expect(languages).toEqual(['vi', 'en']);
+  it('exposes the supported languages', () => {
+    expect(languages).toEqual(['vi', 'en', 'fr']);
+    expect(wordsFor('fr')).toBe(fr);
     expect(wordsFor('vi')).toBe(vi);
     expect(wordsFor('en')).toBe(en);
   });

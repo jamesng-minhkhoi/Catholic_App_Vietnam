@@ -5,7 +5,6 @@ import ts from 'typescript';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const VI_PATH = path.join(ROOT, 'src/i18n/vi.ts');
-const EN_PATH = path.join(ROOT, 'src/i18n/en.ts');
 
 const unwrap = (node) => {
   let current = node;
@@ -75,30 +74,26 @@ const readFile = (file) => {
   return { keys, empties };
 };
 
-const fail = (message) => {
-  console.error(message);
-  return false;
-};
-
 const main = () => {
-  if (!existsSync(VI_PATH)) return fail('Missing src/i18n/vi.ts');
-  if (!existsSync(EN_PATH)) return fail('Missing src/i18n/en.ts');
+  if (!existsSync(VI_PATH)) throw new Error('Missing src/i18n/vi.ts');
   const vi = readFile(VI_PATH);
-  const en = readFile(EN_PATH);
   const errors = [];
   for (const key of vi.empties) errors.push(`vi.ts has an empty value for "${key}"`);
-  for (const key of en.empties) errors.push(`en.ts has an empty value for "${key}"`);
-  for (const key of vi.keys) {
-    if (!en.keys.has(key)) errors.push(`en.ts is missing key "${key}"`);
-  }
-  for (const key of en.keys) {
-    if (!vi.keys.has(key)) errors.push(`vi.ts is missing key "${key}"`);
+  for (const file of ['en.ts', 'fr.ts']) {
+    const translation = readFile(path.join(ROOT, 'src/i18n', file));
+    for (const key of translation.empties) errors.push(`${file} has an empty value for "${key}"`);
+    for (const key of vi.keys) {
+      if (!translation.keys.has(key)) errors.push(`${file} is missing key "${key}"`);
+    }
+    for (const key of translation.keys) {
+      if (!vi.keys.has(key)) errors.push(`${file} has an extra key "${key}"`);
+    }
   }
   if (errors.length) {
     for (const error of errors) console.error(error);
     process.exit(1);
   }
-  console.log(`Words check passed: ${vi.keys.size} keys in vi.ts and en.ts.`);
+  console.log(`Words check passed: ${vi.keys.size} keys in vi.ts, en.ts and fr.ts.`);
 };
 
 main();

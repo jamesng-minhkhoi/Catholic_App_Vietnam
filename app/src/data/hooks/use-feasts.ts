@@ -1,6 +1,7 @@
 import { matchesSearch } from '../../logic/search';
 import { picture } from './pictures';
 import { useToday } from './use-today';
+import { weekdayIndex } from '../../logic/date';
 import { useCallback, useState } from 'react';
 import type { Feast } from '../contracts/feasts';
 import { useRepositories, useSelection } from '../provider';
@@ -30,7 +31,8 @@ export function useFeastSearch(draftYear?: string) {
   const filtered = items.filter(item => (all || item.isGreatFeast) && (!query.trim() ||
     [item.nameVi, item.nameEn, ...item.searchAliases].some(name => matchesSearch(name, query))));
   const rows = filtered.map((item, index) => ({
-    ...item, key: item.date, thumb: picture(item.thumbAsset) ?? picture(item.wideAsset),
+    ...item, weekday: weekdayIndex({ year, month: item.month, day: item.dayOfMonth }),
+    key: item.date, thumb: picture(item.thumbAsset) ?? picture(item.wideAsset),
     first: item.month !== filtered[index - 1]?.month, last: item.month !== filtered[index + 1]?.month,
   }));
   return { rows, year, query, search, all, showAll, loading: status === 'loading', missing: !items.length };

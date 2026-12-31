@@ -22,7 +22,7 @@ function back() {
 export default function Day() {
   const { date } = useLocalSearchParams<{ date: string }>();
   const info = useDayDetails(date);
-  const { title, dateLabel, items, meta, source } = info;
+  const { title, civil, items, meta, source } = info;
   const { common, day, calendar, sources } = useWords();
   const bookmark = useReadingBookmark(date, 'dayIds');
   if (info.invalid) return <Redirect href={{ pathname: '/calendar', params: { invalidDay: date } }} />;
@@ -44,7 +44,7 @@ export default function Day() {
             <Stack gap="s16">
               <Stack padX="s4">
                 <AppText role="header" type="name">{title ?? calendar.noDayData}</AppText>
-                {dateLabel && <AppText type="name" tone="textLargeGrey">{dateLabel}</AppText>}
+                {civil && <AppText type="name" tone="textLargeGrey">{common.timelineAria(civil.weekday, civil.day, civil.month, false)}</AppText>}
                 {meta && <AppText type="label" tone="textQuiet">{meta}</AppText>}
               </Stack>
               {bookmark.failed && <AppText>{common.actionFailed}</AppText>}

@@ -32,3 +32,13 @@ test('missing photo and write failure still allow skipping', async () => {
   expect(save).toHaveBeenLastCalledWith({ ...defaults, welcomeSeen: true });
   expect(screen.getByText('Hôm nay')).toBeOnTheScreen();
 });
+
+test('French previews immediately and Continue saves the choice', async () => {
+  const repositories = createSampleRepositories();
+  await render(<DataProvider repositories={repositories}><WelcomeTest /></DataProvider>);
+  await fireEvent.press(screen.getByRole('radio', { name: 'Français (bản xem trước)' }));
+  expect(screen.getByText(/La Bible, les lectures et les prières restent en vietnamien/)).toBeOnTheScreen();
+  expect(screen.getByRole('radio', { name: 'Français (aperçu)', checked: true })).toBeOnTheScreen();
+  await press('Continuer');
+  expect(await repositories.preferences.load()).toMatchObject({ language: 'fr', welcomeSeen: true });
+});

@@ -1,4 +1,4 @@
-import { fromIsoDate } from '../../logic/date';
+import { fromIsoDate, weekdayIndex } from '../../logic/date';
 import { useFeastByDate } from './use-feasts';
 import { useReading } from './use-reading';
 import { picture, dayFocal } from './pictures';
@@ -38,7 +38,9 @@ export function useDayDetails(date: string) {
   const record = day.data;
   const header = dayHeader(record, feast.data);
   return {
-    ...header, source: header.source ?? days.sourceFor(date), dateLabel: record?.civilDateLabelVi,
+    ...header, source: header.source ?? days.sourceFor(date),
+    civil: record && { day: record.dayOfMonth, month: record.month,
+      weekday: weekdayIndex({ year: record.year, month: record.month, day: record.dayOfMonth }) },
     meta: [record?.subtitleVi, record?.lunarDateLabelVi].filter(Boolean).join(', '),
     items: reading.data?.items ?? [],
     loading: day.status === 'loading' || feast.status === 'loading' || reading.status === 'loading',
