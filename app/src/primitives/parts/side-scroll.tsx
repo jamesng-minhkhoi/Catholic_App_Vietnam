@@ -12,6 +12,7 @@ export type SideScrollProps = {
   gap?: GapName;
   inset?: boolean;
   fade?: boolean;
+  shadowGutter?: boolean;
 };
 
 function gapValue(theme: Theme, gap: GapName): number {
@@ -19,17 +20,33 @@ function gapValue(theme: Theme, gap: GapName): number {
   return theme.gap[gap as keyof Theme['gap']];
 }
 
-export function SideScroll({ inset, children, gap = 'groupTight', fade }: SideScrollProps) {
+function shadowInsets(theme: Theme) {
+  const { s12, s16, s20 } = theme.space;
+  return {
+    viewport: { marginHorizontal: -s16, marginTop: -s12, marginBottom: -s20 },
+    padding: { paddingHorizontal: s16, paddingTop: s12, paddingBottom: s20 },
+  };
+}
+
+function scrollLayout(theme: Theme, inset?: boolean, shadowGutter?: boolean) {
+  if (!inset) return shadowGutter ? shadowInsets(theme) : { viewport: undefined, padding: undefined };
+  const gutter = theme.size.sideMargin + theme.space.s2;
+  return {
+    viewport: { marginHorizontal: theme.space.s2 - gutter },
+    padding: {
+      paddingHorizontal: gutter,
+      paddingTop: theme.space.s16,
+      paddingBottom: theme.space.s16 + theme.space.s12,
+    },
+  };
+}
+
+export function SideScroll({ inset, children, gap = 'groupTight', fade, shadowGutter }: SideScrollProps) {
   const theme = useTheme();
   const [offset, setOffset] = useState(0);
   const [contentWidth, setContentWidth] = useState(0);
   const [layoutWidth, setLayoutWidth] = useState(0);
-  const gutter = inset ? theme.size.sideMargin + theme.space.s2 : 0;
-  const padding = inset ? {
-    paddingHorizontal: gutter,
-    paddingTop: theme.space.s16,
-    paddingBottom: theme.space.s16 + theme.space.s12,
-  } : undefined;
+  const { viewport, padding } = scrollLayout(theme, inset, shadowGutter);
   const remaining = contentWidth - offset - layoutWidth;
   const showFade = Boolean(fade) && layoutWidth > 0 && remaining > 0;
 
@@ -37,7 +54,7 @@ export function SideScroll({ inset, children, gap = 'groupTight', fade }: SideSc
     <View style={styles.wrap}>
       <ScrollView
         horizontal
-        style={inset ? { marginHorizontal: theme.space.s2 - gutter } : undefined}
+        style={viewport}
         showsHorizontalScrollIndicator={false}
         scrollEventThrottle={16}
         onScroll={fade ? (event) => setOffset(Math.max(0, event.nativeEvent.contentOffset.x)) : undefined}
@@ -55,6 +72,7 @@ export function SideScroll({ inset, children, gap = 'groupTight', fade }: SideSc
 const styles = StyleSheet.create({
   wrap: {
     width: '100%',
+    overflow: 'visible',
   },
 });
 

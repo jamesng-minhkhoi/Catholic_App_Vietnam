@@ -1,3 +1,4 @@
+import { StyleSheet } from 'react-native';
 import { expect, jest, test } from '@jest/globals';
 import { fireEvent, render, renderHook, screen } from '@testing-library/react-native';
 
@@ -36,4 +37,16 @@ test('shows the right fade only while the row overflows to the right', async () 
   expect(screen.getByTestId('fade').props).toMatchObject({ placement: 'right', variant: 'rowFade' });
   await fireEvent.scroll(scroll, { nativeEvent: { contentOffset: { x: width, y: 0 } } });
   expect(screen.queryByTestId('fade')).toBeNull();
+});
+
+test('raised-chip rows reserve shadow space without shifting the control edges', async () => {
+  const { result } = await renderHook(useTheme);
+  const { s12, s16, s20 } = result.current.space;
+  await render(<SideScroll fade shadowGutter />);
+  const scroll = screen.root?.children[0];
+  if (!scroll || typeof scroll === 'string') throw new Error('Missing scroll view');
+  const viewport = StyleSheet.flatten(scroll.props.style);
+  const content = StyleSheet.flatten(scroll.props.contentContainerStyle);
+  expect(viewport).toMatchObject({ marginHorizontal: -s16, marginTop: -s12, marginBottom: -s20 });
+  expect(content).toMatchObject({ paddingHorizontal: s16, paddingTop: s12, paddingBottom: s20 });
 });

@@ -47,7 +47,7 @@ export function ChipRow({
   if (reading) return <SideScroll fade={fade} inset>{chips}</SideScroll>;
   return (
     <Stack padY="s2">
-      {fade || large ? <SideScroll fade>{chips}</SideScroll> : <Stack direction="row" gap="groupTight">{chips}</Stack>}
+      {fade || large ? <SideScroll fade shadowGutter>{chips}</SideScroll> : <Stack direction="row" gap="groupTight">{chips}</Stack>}
     </Stack>
   );
 }

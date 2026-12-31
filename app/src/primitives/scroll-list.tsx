@@ -45,7 +45,7 @@ function contentStyle(variant: ScrollListVariant, isEmpty: boolean, bottom: numb
   return [
     styles.content,
     variant === 'timeline' && { paddingTop: theme.space.s2 },
-    { paddingHorizontal: variant === 'photo' || variant === 'reading' ? 0 : theme.size.sideMargin, paddingBottom: bottom, gap },
+    { paddingHorizontal: variant === 'photo' ? 0 : theme.size.sideMargin, paddingBottom: bottom, gap },
     isEmpty ? styles.grow : null,
   ];
 }
@@ -85,8 +85,9 @@ export function ScrollList<ItemT>({
   const fade = useAnimatedStyle(() => ({ opacity: Math.min(1, Math.max(0, scrollOffset.get() / barHeight)) }));
   const events = scrollEvents(variant, fixedBar, scrollOffset);
   const margin = theme.size.sideMargin;
+  const bleed = variant === 'reading' || Boolean(fixedBar);
   const list = (
-    <View style={[styles.wrap, fixedBar && { marginHorizontal: -margin }]}>
+    <View style={[styles.wrap, bleed && { marginHorizontal: -margin }]}>
       <FlatList<ItemT>
         data={data}
         {...events}

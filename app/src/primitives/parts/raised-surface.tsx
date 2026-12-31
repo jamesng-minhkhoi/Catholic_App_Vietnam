@@ -36,7 +36,7 @@ export function RaisedSurface({
   pressableProps,
 }: RaisedSurfaceInput) {
   return (
-    <Animated.View style={[shadow ? { boxShadow: shadow } : null, { borderRadius: radius, width: side, height, flexGrow: grow ? 1 : undefined }, focusOutline, animated as StyleProp<ViewStyle>]}>
+    <Animated.View style={[styles.shadowHost, shadow ? { boxShadow: shadow } : null, { borderRadius: radius, width: side, height, flexGrow: grow ? 1 : undefined }, focusOutline, animated as StyleProp<ViewStyle>]}>
       <Pressable {...pressableProps} style={[styles.pressable, pressableStyle, { borderRadius: radius, backgroundColor }]}>
         {gradient ? (
           <LinearGradient
@@ -54,5 +54,6 @@ export function RaisedSurface({
 }
 
 const styles = StyleSheet.create({
+  shadowHost: { overflow: 'visible' },
   pressable: { flexGrow: 1, overflow: 'hidden' },
 });

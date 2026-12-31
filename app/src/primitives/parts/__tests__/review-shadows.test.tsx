@@ -66,6 +66,7 @@ describe('review shadow and photo fixes', () => {
     const style = shadowStyle(screen.getByRole('button', { name: 'Gui' }));
     expect(style?.boxShadow).toBeDefined();
     expect(style?.borderRadius).toBeGreaterThan(0);
+    expect(style?.overflow).toBe('visible');
   });
 
   test('ChoiceChip shadow wrapper carries its radius', async () => {
@@ -73,6 +74,7 @@ describe('review shadow and photo fixes', () => {
     const style = shadowStyle(screen.getByRole('radio', { name: 'Tan Uoc' }));
     expect(style?.boxShadow).toBeDefined();
     expect(style?.borderRadius).toBeGreaterThan(0);
+    expect(style?.overflow).toBe('visible');
   });
 
   test('RoundButton shadow wrapper carries its radius', async () => {
@@ -80,6 +82,7 @@ describe('review shadow and photo fixes', () => {
     const style = shadowStyle(screen.getByRole('button', { name: 'Quay lai' }));
     expect(style?.boxShadow).toBeDefined();
     expect(style?.borderRadius).toBeGreaterThan(0);
+    expect(style?.overflow).toBe('visible');
   });
 
   test('RoundButton onPhoto uses the raised second gradient and shadow', async () => {
