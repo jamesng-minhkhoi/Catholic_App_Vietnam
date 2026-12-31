@@ -1,22 +1,26 @@
+import { TimelineSubtitle, type VestmentVariant } from '@/primitives/parts/timeline-subtitle';
 import type { PictureSource } from '@/primitives/avatar';
 import { AppText } from '@/primitives/app-text';
 import { RaisedSurface } from '@/primitives/parts/raised-surface';
 import { useTappable } from '@/primitives/parts/use-tappable';
 import { SoftEdge } from '@/primitives/soft-edge';
-import { Stack } from '@/primitives/stack';
+import { Box } from '@/primitives/parts/box';
+import { useLargeText } from '@/primitives/parts/use-large-text';
 import { PhotoFill } from '@/primitives/parts/photo-fill';
 import { useTheme } from '@/theme/use-theme';
 
 export type FeastCardProps = {
   title: string;
   subtitle?: string;
+  vestmentVariant?: VestmentVariant;
   source?: PictureSource;
   label: string;
   onPress?: () => void;
 };
 
-export function FeastCard({ title, subtitle, source, label, onPress }: FeastCardProps) {
+export function FeastCard({ title, subtitle, vestmentVariant, source, label, onPress }: FeastCardProps) {
   const theme = useTheme();
+  const large = useLargeText();
   const { animatedStyle, focusStyle, pressableProps } = useTappable({ label, onPress });
 
   return (
@@ -35,10 +39,10 @@ export function FeastCard({ title, subtitle, source, label, onPress }: FeastCard
     >
       <PhotoFill source={source} />
       <SoftEdge variant="feastCard" placement="bottom" />
-      <Stack pad="s16" gap="pairTight">
+      <Box padX="s16" padY="s16" gap="pairTight" background={large ? 'factChipBg' : undefined}>
         <AppText type="cardTitle" tone="onPhoto">{title}</AppText>
-        {subtitle ? <AppText type="label" tone="onPhotoSubtitle">{subtitle}</AppText> : null}
-      </Stack>
+        {subtitle ? <TimelineSubtitle text={subtitle} vestmentVariant={vestmentVariant} onPhoto /> : null}
+      </Box>
     </RaisedSurface>
   );
 }
