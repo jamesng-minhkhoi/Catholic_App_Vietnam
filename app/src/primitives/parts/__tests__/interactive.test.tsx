@@ -55,7 +55,7 @@ describe('buttons and chips', () => {
   test('ChoiceChip exposes radio selection', async () => {
     const onPress = jest.fn();
     await render(<ChoiceChip label="Tan Uoc" selected onPress={onPress} count="27" />);
-    const chip = screen.getByRole('radio', { name: 'Tan Uoc' });
+    const chip = screen.getByRole('radio', { name: 'Tan Uoc, 27' });
     expect(chip.props.accessibilityState.checked).toBe(true);
     await fireEvent.press(chip);
     expect(onPress).toHaveBeenCalledTimes(1);

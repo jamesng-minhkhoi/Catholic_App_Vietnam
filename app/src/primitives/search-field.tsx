@@ -49,7 +49,7 @@ export function SearchField({
         {
           minHeight: theme.size.search,
           borderRadius: radius,
-          backgroundColor: theme.color.page,
+          backgroundColor: theme.color.searchFieldBg,
           boxShadow: theme.shadow.searchField,
           paddingLeft: theme.padding.buttonHorizontal,
           gap: theme.gap.searchIcon,

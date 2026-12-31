@@ -17,8 +17,7 @@ export type GlassSurfaceProps = {
 
 function radiusFor(variant: GlassSurfaceVariant, theme: Theme): number {
   if (variant === 'tabBar') return theme.radius.pill;
-  if (variant === 'shortSheet') return theme.radius.sheet;
-  if (variant === 'panel') return theme.radius.floatingSheet;
+  if (variant === 'shortSheet' || variant === 'panel') return theme.radius.floatingSheet;
   return theme.radius.group;
 }
 

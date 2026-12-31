@@ -32,7 +32,7 @@ function lookFor(variant: RoundButtonVariant, disabled: boolean, theme: Theme): 
     return { backgroundColor: unavailableBackground(theme), gradient: null, shadow: null, tone: 'textQuiet' };
   }
   if (variant === 'onBlack') {
-    return { gradient: theme.gradient.buttonRoundOnBlack, shadow: theme.shadow.buttonRoundOnBlack, tone: 'buttonOnBlackText' };
+    return { gradient: theme.gradient.buttonRoundOnBlack, shadow: theme.shadow.buttonRoundOnBlack, tone: 'onPhoto' };
   }
   if (variant === 'onPhoto') {
     return { gradient: theme.gradient.buttonSecond, shadow: theme.shadow.buttonSecond, tone: 'text' };
@@ -66,6 +66,7 @@ export function RoundButton({
 
   return (
     <RaisedSurface
+      side={dimension}
       radius={theme.radius.circle}
       backgroundColor={look.backgroundColor}
       gradient={look.gradient}

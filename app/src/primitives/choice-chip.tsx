@@ -62,8 +62,8 @@ function spacingFor(emoji: string | undefined, theme: Theme) {
   };
 }
 
-function labelFor(spokenLabel: string | undefined, label: string): string {
-  return spokenLabel ?? label;
+function labelFor(spokenLabel: string | undefined, label: string, count?: string): string {
+  return spokenLabel ?? (count ? `${label}, ${count}` : label);
 }
 
 export function ChoiceChip({
@@ -78,7 +78,7 @@ export function ChoiceChip({
 }: ChoiceChipProps) {
   const theme = useTheme();
   const { pressed, animatedStyle, focusStyle, pressableProps } = useTappable({
-    label: labelFor(spokenLabel, label),
+    label: labelFor(spokenLabel, label, count),
     role,
     disabled,
     ...selectionFor(role, selected),

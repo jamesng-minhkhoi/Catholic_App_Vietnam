@@ -55,7 +55,7 @@ function shapeStrokeWidth(shape: { strokeWidth?: string }, name: IconName, scale
   return width * scale;
 }
 
-export function Icon({ name, size = 'icon', tone = 'text', cutoutTone = 'onPhoto', label }: IconProps) {
+export function Icon({ name, size = 'icon', tone = 'text', cutoutTone = 'page', label }: IconProps) {
   const theme = useTheme();
   const rendered = theme.size[size];
   const color = theme.color[tone];

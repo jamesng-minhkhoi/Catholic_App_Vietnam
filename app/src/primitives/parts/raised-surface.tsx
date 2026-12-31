@@ -8,6 +8,8 @@ import type { GradientValue, ShadowValue } from '@/theme/use-theme';
 export type RaisedSurfaceInput = {
   children?: ReactNode;
   radius: number;
+  /** Fixed width and height, for round controls. */
+  side?: number;
   backgroundColor?: string;
   gradient?: GradientValue | null;
   shadow?: ShadowValue | null;
@@ -20,6 +22,7 @@ export type RaisedSurfaceInput = {
 export function RaisedSurface({
   children,
   radius,
+  side,
   backgroundColor,
   gradient,
   shadow,
@@ -29,7 +32,7 @@ export function RaisedSurface({
   pressableProps,
 }: RaisedSurfaceInput) {
   return (
-    <Animated.View style={[shadow ? { boxShadow: shadow } : null, { borderRadius: radius }, focusOutline, animated as StyleProp<ViewStyle>]}>
+    <Animated.View style={[shadow ? { boxShadow: shadow } : null, { borderRadius: radius, width: side, height: side }, focusOutline, animated as StyleProp<ViewStyle>]}>
       <Pressable {...pressableProps} style={[styles.pressable, pressableStyle, { borderRadius: radius, backgroundColor }]}>
         {gradient ? (
           <LinearGradient
@@ -47,5 +50,5 @@ export function RaisedSurface({
 }
 
 const styles = StyleSheet.create({
-  pressable: { overflow: 'hidden' },
+  pressable: { flexGrow: 1, overflow: 'hidden' },
 });

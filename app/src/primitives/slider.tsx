@@ -54,7 +54,7 @@ export function Slider({ value, min, max, step, onChange, label, valueLabel, dis
               width: thumbWidth,
               height: thumbHeight,
               borderRadius: theme.radius.pill,
-              backgroundColor: theme.color.page,
+              backgroundColor: theme.color.onPhoto,
               boxShadow: theme.shadow.sliderThumb,
               left: thumbLeft,
               top: (trackHeight - thumbHeight) / 2,
