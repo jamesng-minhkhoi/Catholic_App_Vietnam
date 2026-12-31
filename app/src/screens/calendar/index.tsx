@@ -69,7 +69,7 @@ export default function CalendarScreen() {
     <PageFrame variant="calendar">
       {invalidDay && <AppText>{words.day.dayNotFound}</AppText>}
       <Stack padX="s16">
-        <MonthGrid monthLabel={common.monthTitle(date.month)} yearLabel={String(date.year)}
+        <MonthGrid windowPhoto monthLabel={common.monthTitle(date.month)} yearLabel={String(date.year)}
           pickLabel={datePicker.chooseDate} onPick={() => router.push('/pick-date')}
           weekdays={grid.weekdays.map(common.weekdayShort)} weeks={grid.weeks} onChooseDay={grid.select}
           previousLabel={datePicker.previousMonth} nextLabel={datePicker.nextMonth}

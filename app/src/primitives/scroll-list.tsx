@@ -1,5 +1,6 @@
+import { StainedGlass, type WindowPhoto } from './parts/stained-glass';
 import Animated, { useAnimatedStyle, useSharedValue, type SharedValue } from 'react-native-reanimated';
-import type { ReactElement, ReactNode } from 'react';
+import { useState, type ReactElement, type ReactNode } from 'react';
 import { FlatList, StyleSheet, View } from 'react-native';
 
 import { ThemeScope, useTheme, type Theme } from '@/theme/use-theme';
@@ -20,6 +21,7 @@ export type ScrollListProps<ItemT> = {
   empty?: ReactNode;
   fixedBar?: ReactElement;
   header?: ReactNode;
+  windowPhoto?: WindowPhoto;
   footer?: ReactNode;
   bottomInset?: ScrollBottomInset;
   stickyHeaderIndices?: number[];
@@ -50,6 +52,20 @@ function contentStyle(variant: ScrollListVariant, isEmpty: boolean, bottom: numb
   ];
 }
 
+function useListFooter(footer: ReactNode, photo: WindowPhoto | undefined, theme: Theme, inset: ScrollBottomInset) {
+  const [pulled, setPulled] = useState(false);
+  if (!photo || !theme.dark) return { ListFooterComponent: wrapNode(footer) };
+  return {
+    ...(inset === 'cta' && {
+      scrollEventThrottle: 16,
+      onScroll: (event: import('react-native').NativeSyntheticEvent<import('react-native').NativeScrollEvent>) =>
+        setPulled(event.nativeEvent.contentOffset.y < 0),
+    }),
+    ListFooterComponentStyle: styles.grow,
+    ListFooterComponent: <>{wrapNode(footer)}{!pulled && <StainedGlass photo={photo} />}</>,
+  };
+}
+
 function topEdge(variant: ScrollListVariant): ReactElement | undefined {
   return variant === 'sticky' ? <SoftEdge variant="statusBar" placement="top" /> : undefined;
 }
@@ -72,12 +88,13 @@ export function ScrollList<ItemT>({
   onRefresh,
   empty,
   fixedBar, header,
-  footer,
+  footer, windowPhoto,
   bottomInset = 'tabBar',
   stickyHeaderIndices,
 }: ScrollListProps<ItemT>) {
   const theme = useTheme();
   const scrollOffset = useSharedValue(0);
+  const footerProps = useListFooter(footer, windowPhoto, theme, bottomInset);
   const bottom = insetFor(bottomInset, theme);
   const isEmpty = Boolean(empty) && data.length === 0;
 
@@ -97,7 +114,7 @@ export function ScrollList<ItemT>({
         onRefresh={onRefresh}
         keyboardShouldPersistTaps="handled"
         ListHeaderComponent={wrapNode(header)}
-        ListFooterComponent={wrapNode(footer)}
+        {...footerProps}
         ListEmptyComponent={emptyNode(empty, theme)}
         stickyHeaderIndices={stickyHeaderIndices}
         contentContainerStyle={[contentStyle(variant, isEmpty, bottom, theme),

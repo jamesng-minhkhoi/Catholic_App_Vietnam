@@ -19,10 +19,14 @@ export default function SavedScreen() {
   const result = useSaved();
   const back = () => router.canGoBack() ? router.back() : router.replace('/more');
   const data = result.data;
+  const empty = data && notes.data && ![data.bible, data.prayers, data.churches, data.readingIds, data.dayIds, notes.data]
+    .some(items => items?.length);
   return <PageFrame>
     <TopBar insetByParent backLabel={common.back} onBack={back} />
     <AppText type="title" role="header">{saved.title}</AppText>
-    {result.status === 'loading' ? <Spinner /> : !data ? <Empty icon="bookmark" title={saved.empty} detail={saved.emptyHint} /> :
+    {result.status === 'loading' ? <Spinner /> : !data || empty ?
+      <ScrollList windowPhoto="rose" variant="reading" bottomInset="none" data={[saved.empty]}
+        renderItem={title => <Empty icon="bookmark" title={title} detail={saved.emptyHint} />} /> :
       <ScrollList variant="reading" bottomInset="none" data={[data]} renderItem={item => <Stack gap="s20">
         <SectionHeading title={saved.sectionBible} /><Group>{item.bible.map(entry => <Row key={entry.id}
           icon={entry.kind === 'note' ? 'note' : entry.kind === 'highlight' ? 'highlight' : 'bookmark'}

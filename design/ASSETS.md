@@ -20,6 +20,11 @@ Status: locked by James on 31 December 2026. `../DESIGN.md` wins over this file.
 | `assets/app-icon/` | App icon, Android layers, launch mark, reminder icon | `D1-approved-draft.png` is the approved look. The other files are the old church mark, to be replaced. Do not ship them |
 | `ref/` | Pictures of the designed screens, to compare the build with | For building only |
 
+## Decorative stained-glass photographs (dark mode)
+
+- `app/assets/photos/chartres-rose.webp` and `chartres-lancets.webp`: photographic crops of the north transept rose and five lancets, Chartres Cathedral (bay 121, c. 1230). Photo: Urban, 18 June 2006; dedicated to the public domain by its author. [Original file and licence](https://commons.wikimedia.org/wiki/File:Chartres2006_030.jpg); [historic monument record](https://pop.culture.gouv.fr/notice/palissy/IM28000460). Checked 1 January 2027. Decorative only, hidden from assistive technology. Vietnamese descriptions for reference: “Cửa sổ hoa hồng kính màu Nhà thờ Đức Bà Chartres”; “Năm ô cửa kính màu Nhà thờ Đức Bà Chartres”.
+- Approval scope: dark mode only, restrained opacity, no decorative overlap with content. Exclude under increased contrast/transparency settings or enlarged reading text.
+
 ## Still needed
 
 - Paintings: Chúa Ba Ngôi, Các Thánh, Các Thánh Tử Đạo Việt Nam. No AI for the martyrs.

@@ -1,3 +1,4 @@
+import { StainedGlass } from '@/primitives/parts/stained-glass';
 import { AppText } from '@/primitives/app-text';
 import { Button } from '@/primitives/button';
 import type { IconName } from '@/primitives/icon';
@@ -42,6 +43,7 @@ function readerActions(reader: ReaderControls): TopBarAction[] {
 }
 
 export type TopBarProps = {
+  windowPhoto?: boolean;
   reader?: ReaderControls;
   insetByParent?: boolean;
   backLabel?: string;
@@ -125,7 +127,7 @@ export function TopBar(props: TopBarProps) {
       {props.scrolled ? <SoftEdge variant="statusBar" placement="top" /> : null}
       <Stack direction="row" align="center" gap="groupTight" padX={props.insetByParent ? undefined : 's16'} padY="s4">
         {renderBack(props.backLabel, props.onBack, props.onPhoto)}
-        {renderCompactTitle(props.title, props.scrolled)}
+        {props.windowPhoto ? <Stack fill><StainedGlass photo="lancets" small /></Stack> : renderCompactTitle(props.title, props.scrolled)}
         {props.skipLabel ? (
           <Button
             label={props.skipLabel}

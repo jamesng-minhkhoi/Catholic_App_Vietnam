@@ -21,6 +21,7 @@ export default function ChurchesScreen() {
   const [filter, setFilter] = useState('');
   const { rows, place, coverage, status } = useChurchDirectory(id, filter);
   const chips = [{ key: 'nearby', label: churches.nearYou }, { key: 'evening', label: churches.eveningMass }, { key: 'sunday', label: churches.sundayChip }];
+  const emptyDirectory = status === 'ready' && !rows.length;
   return <PageFrame floatingTabAction={<FloatingMapButton label={common.map} onPress={() => router.push('/churches/map')} />}>
     <AppText type="title" role="header">{tabs.churches}</AppText>
     <TopBar insetByParent search={{ value: '', placeholder: churches.searchPlaceholder, clearLabel: common.clearSearch,
@@ -28,6 +29,7 @@ export default function ChurchesScreen() {
     <ChipRow items={chips} selectedKey={filter} onChoose={key => setFilter(previous => previous === key ? '' : key)} disabledKey="nearby" fade />
     {place && <Row icon="pin" label={place.nameVi} onPress={() => router.push('/churches/place')} />}
     {status === 'loading' ? <Spinner /> : <ScrollList variant="reading" bottomInset="cta" data={rows} keyExtractor={item => item.id}
+      windowPhoto={emptyDirectory ? 'lancets' : undefined}
       empty={<Empty icon="church" title={churches.noNearbyChurch} detail={churches.stillFindByPlace} actionLabel={churches.chooseProvince} onAction={() => router.push('/churches/place')} />}
       footer={coverage && <AppText tone="textQuiet">{coverage.noticeVi}</AppText>}
       renderItem={item => <Stack padY="s8"><ChurchCard name={item.nameVi} address={item.addressVi}
