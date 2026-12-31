@@ -10,6 +10,7 @@ export type RaisedSurfaceInput = {
   radius: number;
   /** Fixed width and height, for round controls. */
   side?: number;
+  height?: number;
   backgroundColor?: string;
   gradient?: GradientValue | null;
   shadow?: ShadowValue | null;
@@ -23,6 +24,7 @@ export function RaisedSurface({
   children,
   radius,
   side,
+  height = side,
   backgroundColor,
   gradient,
   shadow,
@@ -32,7 +34,7 @@ export function RaisedSurface({
   pressableProps,
 }: RaisedSurfaceInput) {
   return (
-    <Animated.View style={[shadow ? { boxShadow: shadow } : null, { borderRadius: radius, width: side, height: side }, focusOutline, animated as StyleProp<ViewStyle>]}>
+    <Animated.View style={[shadow ? { boxShadow: shadow } : null, { borderRadius: radius, width: side, height }, focusOutline, animated as StyleProp<ViewStyle>]}>
       <Pressable {...pressableProps} style={[styles.pressable, pressableStyle, { borderRadius: radius, backgroundColor }]}>
         {gradient ? (
           <LinearGradient

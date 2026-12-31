@@ -18,6 +18,11 @@ createTester().run('scalable-text', rule, {
   ],
   invalid: [
     {
+      code: 'const scaling = false; export const A = () => <Text allowFontScaling={scaling} />;',
+      filename: 'src/primitives/app-text.tsx',
+      errors: 1,
+    },
+    {
       code: 'export const A = () => <Text allowFontScaling={false} />;',
       filename: 'src/primitives/app-text.tsx',
       errors: 1,

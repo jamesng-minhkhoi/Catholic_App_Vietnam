@@ -5,6 +5,17 @@ import { render, screen } from '@testing-library/react-native';
 import { MapCard } from '@/components/map-card';
 import { tokens } from '@/theme/tokens.generated';
 
+import { Row } from '@/components/row';
+import { HourRow } from '@/components/hour-row';
+import { ChurchCard } from '@/components/church-card';
+import { ResultRow } from '@/components/result-row';
+import { TimelineRow } from '@/components/timeline-row';
+import { MonthGrid } from '@/components/month-grid';
+import { ChapterGrid } from '@/components/chapter-grid';
+import { ReadingText } from '@/components/reading-text';
+import { StatTile } from '@/components/stat-tile';
+import { useWindowDimensions } from 'react-native';
+
 jest.mock('react-native-reanimated', () => {
   const { View, Text } = jest.requireActual<typeof import('react-native')>('react-native');
   const Animated = { View, Text, createAnimatedComponent: (component: unknown) => component };
@@ -38,17 +49,6 @@ jest.mock('expo-blur', () => ({
 jest.mock('@/primitives/parts/use-reduced-transparency', () => ({
   useReducedTransparency: () => false,
 }));
-
-import { Row } from '@/components/row';
-import { HourRow } from '@/components/hour-row';
-import { ChurchCard } from '@/components/church-card';
-import { ResultRow } from '@/components/result-row';
-import { TimelineRow } from '@/components/timeline-row';
-import { MonthGrid } from '@/components/month-grid';
-import { ChapterGrid } from '@/components/chapter-grid';
-import { ReadingText } from '@/components/reading-text';
-import { StatTile } from '@/components/stat-tile';
-import { useWindowDimensions } from 'react-native';
 
 jest.mock('react-native/Libraries/Utilities/useWindowDimensions', () => ({ __esModule: true, default: jest.fn() }));
 

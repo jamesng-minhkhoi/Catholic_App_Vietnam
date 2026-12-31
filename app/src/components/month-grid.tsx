@@ -1,3 +1,4 @@
+import { FoldCalendar, type DragGuard } from '@/primitives/parts/fold-calendar';
 import { useLargeText } from '@/primitives/parts/use-large-text';
 import { AppText } from '@/primitives/app-text';
 import { DayCell } from '@/components/day-cell';
@@ -51,7 +52,7 @@ function renderWeek(days: readonly (MonthGridDay | null)[], onChooseDay: (key: s
   return (
     <Stack key={index} direction="row" align="center" justify="space-between">
       {days.map((day, dayIndex) => (
-        <Stack key={day ? day.key : dayIndex} fill align="center">
+        <Stack key={day ? day.key : `empty-${dayIndex}`} fill align="center">
           {renderDay(day, onChooseDay)}
         </Stack>
       ))}
@@ -81,10 +82,19 @@ function foldedWeek(weeks: MonthGridProps['weeks']) {
 
 export function MonthGrid(props: MonthGridProps) {
   const large = useLargeText();
-  const visibleWeeks = props.folded ? foldedWeek(props.weeks) : props.weeks;
+  const kept = foldedWeek(props.weeks)[0];
+  const { onToggleFold, foldLabel } = props;
+  const handle = onToggleFold || foldLabel ? (guard: DragGuard) => (
+    <Stack align="center">
+      <GrabHandle variant="calendar" label={foldLabel} onPress={onToggleFold && (() => guard(onToggleFold))} />
+    </Stack>
+  ) : undefined;
+  const chooseWith = (guard: DragGuard) => (key: string) => guard(() => props.onChooseDay(key));
 
   return (
-    <Stack direction="column" gap="s12">
+    <FoldCalendar folded={props.folded} toggle={onToggleFold} handle={handle} count={props.weeks.length}
+      kept={kept ? props.weeks.indexOf(kept) : -1}
+      weeks={(guard) => props.weeks.map((week, index) => renderWeek(week, chooseWith(guard), index))}>
       <Stack direction={large ? "column" : "row"} align={large ? "stretch" : "center"} justify="space-between" gap="item">
         <Stack direction="row" align="flex-end" gap="s8" fill={!large} wrap>
           <AppText type="title">{props.monthLabel}</AppText>
@@ -106,14 +116,6 @@ export function MonthGrid(props: MonthGridProps) {
         </Stack>
       </Stack>
       {renderWeekdays(props.weekdays, large)}
-      <Stack direction="column" gap="s4">
-        {visibleWeeks.map((week, index) => renderWeek(week, props.onChooseDay, index))}
-      </Stack>
-      {props.onToggleFold || props.foldLabel ? (
-        <Stack align="center">
-          <GrabHandle variant="calendar" label={props.foldLabel} onPress={props.onToggleFold} />
-        </Stack>
-      ) : null}
-    </Stack>
+    </FoldCalendar>
   );
 }

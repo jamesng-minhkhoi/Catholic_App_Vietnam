@@ -2,7 +2,7 @@ import { describe, expect, jest, test } from '@jest/globals';
 import type { ReactNode } from 'react';
 import { fireEvent, render, screen } from '@testing-library/react-native';
 
-import { DownloadRow } from '@/components/download-row';
+import { DownloadRow, type DownloadRowProps } from '@/components/download-row';
 
 jest.mock('react-native-reanimated', () => {
   const { View, Text } = jest.requireActual<typeof import('react-native')>('react-native');
@@ -11,6 +11,7 @@ jest.mock('react-native-reanimated', () => {
     __esModule: true,
     default: Animated,
     ...Animated,
+    ReduceMotion: { Never: 'never' },
     Easing: { bezier: () => (value: number) => value, inOut: () => (value: number) => value },
     cancelAnimation: jest.fn(),
     useAnimatedStyle: () => ({}),
@@ -58,4 +59,16 @@ describe('DownloadRow', () => {
     expect(screen.getByText('Kinh Thanh')).toBeOnTheScreen();
     expect(screen.getByLabelText('Da tai')).toBeOnTheScreen();
   });
+});
+
+test.each(['waiting', 'outdated'] as const)('speaks the %s status', async state => {
+  await render(<DownloadRow title="Book" state={state} statusLabel="Status" />);
+  expect(screen.getByLabelText('Status')).toBeOnTheScreen();
+});
+
+test('each actionable or pending download requires its own label', () => {
+  type MissingLabel<S> = { title: string; state: S } extends DownloadRowProps ? true : false;
+  const acceptsMissing: [MissingLabel<'downloading'>, MissingLabel<'waiting'>, MissingLabel<'outdated'>] =
+    [false, false, false];
+  expect(acceptsMissing).toEqual([false, false, false]);
 });

@@ -9,6 +9,10 @@ const timetable: MassTimetable = {
 };
 
 describe('nextMass', () => {
+  it('keeps the countdown at zero throughout the Mass minute', () => {
+    expect(nextMass(timetable, new Date('2026-12-30T10:30:45Z'))?.minutesUntil).toBe(0);
+  });
+
   it('finds the next Mass later today', () => {
     const now = new Date('2026-12-30T09:00:00Z');
     expect(nextMass(timetable, now)).toEqual({

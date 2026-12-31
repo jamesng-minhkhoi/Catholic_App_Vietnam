@@ -1,3 +1,5 @@
+import Animated, { useAnimatedStyle, useSharedValue, withTiming, runOnJS } from 'react-native-reanimated';
+import { timingConfig, useReducedMotionSafe } from '@/theme/motion';
 import { useState } from 'react';
 import { StyleSheet, TextInput, View } from 'react-native';
 
@@ -21,23 +23,38 @@ export type SearchFieldProps = {
   autoFocus?: boolean;
 };
 
+function useClearMotion(value: string) {
+  const theme = useTheme();
+  const reduced = useReducedMotionSafe();
+  const [leaving, setLeaving] = useState('');
+  const fade = useSharedValue(0);
+  const exitStyle = useAnimatedStyle(() => ({
+    opacity: fade.get(),
+    transform: [{ translateX: (fade.get() - 1) * theme.gap.searchIcon }],
+  }));
+  const leave = () => {
+    if (!reduced) {
+      setLeaving(value);
+      fade.set(1);
+      fade.set(withTiming(0, timingConfig('slow'), finished => {
+        if (finished) runOnJS(setLeaving)('');
+      }));
+    }
+  };
+  return { leaving, exitStyle, leave };
+}
+
 export function SearchField({
-  value,
-  onChangeText,
-  placeholder,
-  label,
-  clearLabel,
-  variant = 'bible',
-  onClear,
-  editable = true,
-  autoFocus,
+  value, onChangeText, placeholder, label, clearLabel, variant = 'bible', onClear, editable = true, autoFocus,
 }: SearchFieldProps) {
   const theme = useTheme();
   const [focused, setFocused] = useState(false);
   const radius = theme.radius.pill;
   const focusStyle = focusRingStyle(focused, theme.dark);
 
+  const { leaving, exitStyle, leave } = useClearMotion(value);
   const clear = () => {
+    leave();
     onChangeText('');
     onClear?.();
   };
@@ -58,10 +75,15 @@ export function SearchField({
       ]}
     >
       <Icon name="search" size="iconSmall" tone="text" />
+      {leaving && !value ? (
+        <Animated.Text numberOfLines={1} accessible={false} pointerEvents="none"
+          style={[styles.ghost, theme.type.body, { color: theme.color.text,
+            left: theme.padding.buttonHorizontal + theme.size.iconSmall + theme.gap.searchIcon }, exitStyle]}>{leaving}</Animated.Text>
+      ) : null}
       <TextInput
         value={value}
         onChangeText={onChangeText}
-        placeholder={placeholder}
+        placeholder={leaving ? undefined : placeholder}
         placeholderTextColor={theme.color.textQuiet}
         accessibilityLabel={label ?? placeholder}
         editable={editable}
@@ -73,7 +95,7 @@ export function SearchField({
         onBlur={() => setFocused(false)}
         style={[styles.input, { ...theme.type.body, color: theme.color.text }]}
       />
-      {value.length > 0 ? (
+      {editable && value.length > 0 ? (
         <Press label={clearLabel} onPress={clear} scale="round" square>
           <Icon name="close" size="iconClear" tone="iconMuted" />
         </Press>
@@ -88,5 +110,6 @@ const styles = StyleSheet.create({
     alignItems: 'center',
     width: '100%',
   },
+  ghost: { position: 'absolute', right: 0 },
   input: { flex: 1, paddingVertical: 0 },
 });

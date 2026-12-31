@@ -5,6 +5,10 @@ import { timetableFromSchedules } from '../../logic/next-mass';
 
 const data = churchesJson as unknown as ChurchesData;
 
+const churches = data.items.map((church) => church.scheduleStatus === 'verified'
+  ? church
+  : { ...church, nextMassTime: null, nextMassIsUrgent: false, schedules: [] });
+
 export interface ChurchesRepository {
   list(): Promise<readonly Church[]>;
   getById(churchId: string): Promise<Church | null>;
@@ -15,15 +19,15 @@ export interface ChurchesRepository {
 
 export class SampleChurchesRepository implements ChurchesRepository {
   list(): Promise<readonly Church[]> {
-    return Promise.resolve(data.items);
+    return Promise.resolve(churches);
   }
 
   getById(churchId: string): Promise<Church | null> {
-    return Promise.resolve(data.items.find((church) => church.id === churchId) ?? null);
+    return Promise.resolve(churches.find((church) => church.id === churchId) ?? null);
   }
 
   getTimetable(churchId: string): Promise<MassTimetable | null> {
-    const church = data.items.find((item) => item.id === churchId);
+    const church = churches.find((item) => item.id === churchId);
     if (church?.scheduleStatus !== 'verified') return Promise.resolve(null);
     return Promise.resolve(timetableFromSchedules(church.schedules));
   }

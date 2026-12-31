@@ -1,3 +1,5 @@
+import { useState } from 'react';
+import { TabIndicator, type TabBounds } from '@/primitives/parts/tab-indicator';
 import { useLargeText } from '@/primitives/parts/use-large-text';
 import { SideScroll } from '@/primitives/parts/side-scroll';
 import { AppText } from '@/primitives/app-text';
@@ -19,11 +21,14 @@ export type StepTabsProps = {
 
 export function StepTabs({ tabs, activeKey, onSelect }: StepTabsProps) {
   const large = useLargeText();
+  const [positions, setPositions] = useState<Record<string, TabBounds>>({});
+  const bounds = positions[activeKey];
   const items = tabs.map((tab) => {
     const active = tab.key === activeKey;
     return (
       <Press
         key={tab.key}
+        onBounds={rect => setPositions(previous => ({ ...previous, [tab.key]: rect }))}
         label={tab.label}
         role="tab"
         selected={active}
@@ -36,17 +41,15 @@ export function StepTabs({ tabs, activeKey, onSelect }: StepTabsProps) {
               {tab.label}
             </AppText>
           </Box>
-          <Box
-            height="stepTabIndicator"
-            background={active ? 'text' : undefined}
-          />
+          <Box height="stepTabIndicator" />
         </Box>
       </Press>
     );
   });
+  const line = bounds && <TabIndicator bounds={bounds} />;
   return (
     <ThemeScope mode="dark">
-      {large ? <SideScroll fade>{items}</SideScroll> : <Stack direction="row" align="stretch">{items}</Stack>}
+      {large ? <SideScroll fade>{items}{line}</SideScroll> : <Stack direction="row" align="stretch">{items}{line}</Stack>}
     </ThemeScope>
   );
 }

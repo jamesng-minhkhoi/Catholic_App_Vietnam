@@ -1,6 +1,8 @@
+import { tokens } from '@/theme/tokens.generated';
 import { describe, expect, jest, test } from '@jest/globals';
 import { fireEvent, render, screen } from '@testing-library/react-native';
 
+import { useLargeText } from '@/primitives/parts/use-large-text';
 import { DayCell } from '@/components/day-cell';
 
 jest.mock('react-native-reanimated', () => {
@@ -22,6 +24,8 @@ jest.mock('react-native-reanimated', () => {
   };
 });
 
+jest.mock('@/primitives/parts/use-large-text', () => ({ useLargeText: jest.fn(() => false) }));
+
 describe('DayCell', () => {
   test('shows the day and sends a press', async () => {
     const onPress = jest.fn();
@@ -34,7 +38,15 @@ describe('DayCell', () => {
   test('marks the chosen chapter cell', async () => {
     await render(<DayCell day={3} label="Chuong 3" chapter current />);
     const cell = screen.getByRole('button', { name: 'Chuong 3' });
-    expect(cell.props.accessibilityState.selected).toBeUndefined();
+    expect(cell.props.accessibilityState.selected).toBe(true);
     expect(screen.getByText('3')).toBeOnTheScreen();
   });
+});
+
+test('large calendar days reserve equal space for the feast mark', async () => {
+  jest.mocked(useLargeText).mockReturnValue(true);
+  for (const feast of [true, false]) {
+    await render(<DayCell day={30} label="Day" greatFeast={feast} />);
+    expect(screen.getByRole('button').parent).toHaveStyle({ width: tokens.size.chapterCell, height: tokens.size.chapterCell + tokens.gap.pairTight + tokens.size.feastDot });
+  }
 });

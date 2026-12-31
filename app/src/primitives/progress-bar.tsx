@@ -1,8 +1,8 @@
 import { useEffect } from 'react';
 import { View } from 'react-native';
-import Animated, { useAnimatedStyle, useSharedValue, withTiming } from 'react-native-reanimated';
+import Animated, { ReduceMotion, useAnimatedStyle, useSharedValue, withTiming } from 'react-native-reanimated';
 
-import { timingConfig, useReducedMotionSafe } from '@/theme/motion';
+import { timingConfig } from '@/theme/motion';
 import { tokens } from '@/theme/tokens.generated';
 import { useTheme } from '@/theme/use-theme';
 
@@ -20,18 +20,13 @@ function clamp(value: number): number {
 
 export function ProgressBar({ value, label }: ProgressBarProps) {
   const theme = useTheme();
-  const reducedMotion = useReducedMotionSafe();
   const clamped = clamp(value);
   const progress = useSharedValue(clamped);
-  const animatedStyle = useAnimatedStyle(() => ({ width: `${progress.value}%` }));
+  const animatedStyle = useAnimatedStyle(() => ({ width: `${progress.get()}%` }));
 
   useEffect(() => {
-    if (reducedMotion) {
-      progress.value = clamped;
-      return;
-    }
-    progress.value = withTiming(clamped, timingConfig(tokens.motion.slowMs));
-  }, [clamped, progress, reducedMotion]);
+    progress.set(withTiming(clamped, { ...timingConfig(tokens.motion.slowMs), reduceMotion: ReduceMotion.Never }));
+  }, [clamped, progress]);
 
   return (
     <View

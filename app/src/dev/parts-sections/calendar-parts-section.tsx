@@ -1,3 +1,5 @@
+import { useState } from 'react';
+
 import { DayCell } from '@/components/day-cell';
 import { MonthGrid } from '@/components/month-grid';
 import { SectionHeading } from '@/primitives/section-heading';
@@ -17,15 +19,18 @@ const weeks = Array.from({ length: 5 }, (_, week) =>
 const month = {
   monthLabel: 'Tháng 12', yearLabel: '2026', weekdays: ['T2', 'T3', 'T4', 'T5', 'T6', 'T7', 'CN'],
   previousLabel: 'Tháng trước', nextLabel: 'Tháng sau',
-  onPrevious: () => {}, onNext: () => {}, onChooseDay: () => {}, onToggleFold: () => {},
+  onPrevious: () => {}, onNext: () => {}, onChooseDay: () => {},
 };
 
 export function CalendarPartsSection() {
+  const [firstFolded, setFirstFolded] = useState(false);
+  const [secondFolded, setSecondFolded] = useState(true);
+
   return (
     <Stack gap="s12">
       <SectionHeading title="CalendarParts" />
-      <MonthGrid {...month} weeks={weeks} foldLabel="Thu gọn" />
-      <MonthGrid {...month} weeks={weeks.slice(-1)} folded foldLabel="Mở rộng" />
+      <MonthGrid {...month} weeks={weeks} folded={firstFolded} foldLabel="Lịch thứ nhất" onToggleFold={() => setFirstFolded(!firstFolded)} />
+      <MonthGrid {...month} weeks={weeks} folded={secondFolded} foldLabel="Lịch thứ hai" onToggleFold={() => setSecondFolded(!secondFolded)} />
       <Stack direction="row" justify="space-between">
         <DayCell day={30} label="30 tháng 11" otherMonth />
         <DayCell day={12} label="12 tháng 12" chosen />

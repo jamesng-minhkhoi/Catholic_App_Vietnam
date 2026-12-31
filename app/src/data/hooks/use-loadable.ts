@@ -1,4 +1,5 @@
-import { useEffect, useState } from 'react';
+import { useEffect, useReducer, useState } from 'react';
+import type { Subscribe } from '../repositories/changes';
 
 export type Loadable<T> =
   | { readonly status: 'loading'; readonly data: null }
@@ -13,8 +14,11 @@ type LoadState<T> = {
 
 const loadingState = { status: 'loading', data: null } as const;
 
-export function useLoadable<T>(load: () => Promise<T | null>): Loadable<T> {
+export function useLoadable<T>(load: () => Promise<T | null>, subscribe?: Subscribe): Loadable<T> {
   const [state, setState] = useState<LoadState<T>>({ load, value: loadingState });
+
+  const [revision, refresh] = useReducer((value: number) => value + 1, 0);
+  useEffect(() => subscribe?.(refresh), [subscribe]);
 
   useEffect(() => {
     let active = true;
@@ -32,7 +36,7 @@ export function useLoadable<T>(load: () => Promise<T | null>): Loadable<T> {
     return () => {
       active = false;
     };
-  }, [load]);
+  }, [load, revision]);
 
   return state.load === load ? state.value : loadingState;
 }

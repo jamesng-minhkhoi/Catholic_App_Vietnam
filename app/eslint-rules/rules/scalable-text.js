@@ -3,9 +3,10 @@ const { isInFolders, withoutExt } = require('../lib/paths');
 
 const FIXED_TEXT_FILES = new Set(['today-mark', 'tab-bar']);
 
-const isFalse = (node) => {
+// Only a plain `true` is accepted, so a variable cannot carry `false` past the check.
+const isPlainTrue = (node) => {
   const value = unwrap(node);
-  return value && value.type === 'Literal' && value.value === false;
+  return Boolean(value) && value.type === 'Literal' && value.value === true;
 };
 
 module.exports = {
@@ -35,8 +36,7 @@ module.exports = {
         if (name !== 'allowFontScaling') return;
         const value = node.value;
         if (!value) return;
-        if (isFalse(value)) report(node, name);
-        if (value.type === 'JSXExpressionContainer' && isFalse(value.expression)) report(node, name);
+        if (!isPlainTrue(value.type === 'JSXExpressionContainer' ? value.expression : value)) report(node, name);
       },
       Property(node) {
         const name = propertyKey(node);
@@ -44,7 +44,7 @@ module.exports = {
           report(node, name);
           return;
         }
-        if (name === 'allowFontScaling' && isFalse(node.value)) report(node, name);
+        if (name === 'allowFontScaling' && !isPlainTrue(node.value)) report(node, name);
       },
     };
   },

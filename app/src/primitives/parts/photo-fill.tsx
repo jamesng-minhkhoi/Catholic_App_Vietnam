@@ -48,18 +48,6 @@ export function PhotoFill({ source, gradient }: PhotoFillProps) {
   );
 }
 
-export function PhotoBackdrop({ source, label, children }: PhotoFillProps & { label: string; children: ReactNode }) {
-  const theme = useTheme();
-  return (
-    <View style={{ minHeight: theme.edge.photoWordsHeight, justifyContent: 'flex-end', paddingBottom: theme.size.sheetOverlapMin }}>
-      <View pointerEvents="none" accessible accessibilityRole="image" accessibilityLabel={label} style={StyleSheet.absoluteFill}>
-        <PhotoFill source={source} gradient="photoHeroScrim" />
-      </View>
-      {children}
-    </View>
-  );
-}
-
 export function PhotoOverlap({ children }: { children: ReactNode }) {
   const theme = useTheme();
   return (

@@ -20,6 +20,7 @@ export type PressProps = {
   scale?: TappableScale;
   fill?: boolean;
   square?: boolean;
+  onBounds?: (bounds: { x: number; width: number }) => void;
 };
 
 export function Press({
@@ -35,6 +36,7 @@ export function Press({
   scale,
   fill,
   square,
+  onBounds,
 }: PressProps) {
   const theme = useTheme();
   const { animatedStyle, focusStyle, pressableProps } = useTappable({
@@ -56,7 +58,8 @@ export function Press({
   };
 
   return (
-    <Animated.View style={[layout, square ? { aspectRatio: 1 } : null, focusStyle, animatedStyle]}>
+    <Animated.View onLayout={onBounds ? ({ nativeEvent: { layout } }) => onBounds({ x: layout.x, width: layout.width }) : undefined}
+      style={[layout, square ? { aspectRatio: 1 } : null, focusStyle, animatedStyle]}>
       <Pressable {...pressableProps} style={{ alignItems: 'center', justifyContent: 'center', minHeight: theme.size.touchMin }}>
         {children}
       </Pressable>

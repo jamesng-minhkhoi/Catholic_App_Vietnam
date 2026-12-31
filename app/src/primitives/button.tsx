@@ -17,6 +17,7 @@ export type ButtonProps = {
   variant?: ButtonVariant;
   disabled?: boolean;
   busy?: boolean;
+  completed?: boolean;
   busyLabel?: string;
   unavailableReason?: string;
   leadingIcon?: IconName;
@@ -94,6 +95,7 @@ export function Button({
   variant = 'main',
   disabled,
   busy,
+  completed,
   busyLabel,
   unavailableReason,
   leadingIcon,
@@ -117,7 +119,7 @@ export function Button({
         pressableStyle={[styles.pressable, { minHeight: look.height, paddingHorizontal: look.padding }]}
         pressableProps={{ ...pressableProps, accessibilityLabel: spokenLabel, accessibilityHint: reason }}
       >
-        <ButtonContent busy={busy} label={label} type={look.type} tone={look.tone} leadingIcon={leadingIcon} />
+        <ButtonContent completed={completed} busy={busy} label={label} type={look.type} tone={look.tone} leadingIcon={leadingIcon} />
       </RaisedSurface>
       {reason ? <AppText type="label" tone="textQuiet" align="center">{reason}</AppText> : null}
     </View>

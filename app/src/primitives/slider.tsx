@@ -45,7 +45,7 @@ export function Slider({ value, min, max, step, onChange, label, valueLabel, dis
       {...control.panHandlers}
       style={{ minHeight: theme.size.touchMin, justifyContent: 'center' }}
     >
-      <View style={{ height: trackHeight, borderRadius: theme.radius.pill, backgroundColor: theme.color.trackOff }}>
+      <View pointerEvents="none" style={{ height: trackHeight, borderRadius: theme.radius.pill, backgroundColor: theme.color.trackOff }}>
         <View style={{ height: trackHeight, width: `${ratio * 100}%`, borderRadius: theme.radius.pill, backgroundColor: theme.color.trackFill }} />
         <Animated.View
           style={[

@@ -44,7 +44,8 @@ export function useTappable(options: TappableOptions) {
   const scaleValue = useSharedValue<number>(1);
   const interactive = !disabled && !busy;
   const pressedScale = pressScaleFor(scale);
-  const animatedStyle = useAnimatedStyle(() => ({ transform: [{ scale: scaleValue.value }] }));
+  const scaleStyle = useAnimatedStyle(() => ({ transform: [{ scale: scaleValue.get() }] }));
+  const animatedStyle = reducedMotion ? (pressed ? { backgroundColor: theme.color.pressedRow } : {}) : scaleStyle;
   const focusStyle = focusRingStyle(focused, theme.dark);
   const handleFocus = useCallback(() => setFocused(true), []);
   const handleBlur = useCallback(() => setFocused(false), []);

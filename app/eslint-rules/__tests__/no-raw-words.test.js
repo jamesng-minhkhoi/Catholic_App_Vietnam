@@ -42,6 +42,16 @@ createTester().run('no-raw-words', rule, {
   ],
   invalid: [
     {
+      code: 'export const A = () => <Empty retryLabel="Retry" />;',
+      filename: 'src/screens/home/index.tsx',
+      errors: 1,
+    },
+    {
+      code: 'export const A = () => <Row detail="Saved" />;',
+      filename: 'src/screens/home/index.tsx',
+      errors: 1,
+    },
+    {
       code: 'export const Row = () => <Button label="Gửi" />;',
       filename: 'src/components/row.tsx',
       errors: 1,

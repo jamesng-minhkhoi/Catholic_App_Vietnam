@@ -1,4 +1,6 @@
-const WORD_PROPS = new Set(['label', 'title', 'placeholder', 'accessibilityLabel', 'accessibilityHint']);
+// Any prop whose name ends like words the reader sees or hears.
+const WORD_PROP = /(?:label|title|placeholder|hint|detail|message|reason|text|address|meta)$/i;
+const WORD_PROPS = { has: (name) => typeof name === 'string' && WORD_PROP.test(name) };
 const LETTER = /\p{L}/u;
 const SPACED_LETTERS = /\p{L}\s+\p{L}/u;
 const SVG_PATH = /^[Mm]\s*\d/;

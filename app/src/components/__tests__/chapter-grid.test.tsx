@@ -1,3 +1,4 @@
+import { tokens } from '@/theme/tokens.generated';
 import { describe, expect, jest, test } from '@jest/globals';
 import { fireEvent, render, screen } from '@testing-library/react-native';
 
@@ -22,6 +23,8 @@ jest.mock('react-native-reanimated', () => {
   };
 });
 
+jest.mock('@/primitives/parts/use-large-text', () => ({ useLargeText: () => false }));
+
 describe('ChapterGrid', () => {
   test('picks a chapter', async () => {
     const onChoose = jest.fn();
@@ -32,4 +35,11 @@ describe('ChapterGrid', () => {
     expect(onChoose).toHaveBeenCalledWith(6);
     expect(screen.getByRole('button', { name: 'Chuong 2' })).toBeOnTheScreen();
   });
+});
+
+test('the last two chapters keep their columns', async () => {
+  await render(<ChapterGrid chapters={[1, 2, 3, 4, 5, 6, 7]} onChoose={jest.fn()} labelFor={String} />);
+  const row = screen.getByRole('button', { name: '6' }).parent?.parent;
+  expect(row?.children).toHaveLength(5);
+  expect(row?.children[4]).toHaveStyle({ width: tokens.size.chapterCell });
 });

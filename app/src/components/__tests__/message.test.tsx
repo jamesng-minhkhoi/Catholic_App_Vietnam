@@ -1,5 +1,6 @@
 import { describe, expect, jest, test } from '@jest/globals';
-import { fireEvent, render, screen } from '@testing-library/react-native';
+import { ReduceMotion, withTiming, withDelay } from 'react-native-reanimated';
+import { act, fireEvent, render, screen } from '@testing-library/react-native';
 
 import { Message } from '@/components/message';
 
@@ -10,15 +11,17 @@ jest.mock('react-native-reanimated', () => {
     __esModule: true,
     default: Animated,
     ...Animated,
+    ReduceMotion: { Never: 'never' },
     Easing: { bezier: () => (value: number) => value, inOut: () => (value: number) => value, ease: (value: number) => value },
     cancelAnimation: jest.fn(),
     useAnimatedStyle: () => ({}),
     useReducedMotion: () => false,
     useSharedValue: (value: number) => ({ value, get: () => value, set: jest.fn() }),
-    withDelay: (_delay: number, value: number) => value,
+    withDelay: jest.fn((_delay: number, value: number) => value),
     withRepeat: (value: number) => value,
     withSequence: (value: number) => value,
-    withTiming: (value: number) => value,
+    runOnJS: (fn: unknown) => fn,
+    withTiming: jest.fn((value: number) => value),
   };
 });
 
@@ -35,4 +38,17 @@ describe('Message', () => {
     await fireEvent.press(screen.getByRole('button', { name: 'Hoan tac' }));
     expect(onAction).toHaveBeenCalledTimes(1);
   });
+});
+
+test('dismisses only after the five-second hold and exit', async () => {
+  const dismissed = jest.fn();
+  await render(<Message message="Saved" onDismiss={dismissed} />);
+  expect(withDelay).toHaveBeenCalledWith(5000, 0, ReduceMotion.Never);
+  expect(withTiming).toHaveBeenCalledWith(1, expect.objectContaining({ duration: 350 }));
+  expect(withTiming).toHaveBeenCalledWith(0, expect.objectContaining({ duration: 250 }), expect.any(Function));
+  expect(dismissed).not.toHaveBeenCalled();
+  const finish = jest.mocked(withTiming).mock.calls.at(-1)?.[2];
+  await act(() => { finish?.(true); });
+  expect(dismissed).toHaveBeenCalledTimes(1);
+  expect(screen.queryByText('Saved')).toBeNull();
 });

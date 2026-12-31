@@ -21,9 +21,9 @@ const NODE_TEST_GLOBALS = {
   afterEach: 'readonly',
 };
 
-const sampleDataPatterns = ['@', '**', '..', '../..', '../../..'].flatMap((root) => [
-  `${root}/data/sample`,
-  `${root}/data/sample/**`,
+const sampleDataPatterns = ['@/data', '**/data', '../data', '.', '..', '../..', '../../..'].flatMap((root) => [
+  `${root}/sample`,
+  `${root}/sample/**`,
 ]);
 
 module.exports = [
@@ -87,7 +87,7 @@ module.exports = [
           patterns: [
             {
               group: sampleDataPatterns,
-              message: 'Sample data is only importable from src/data.',
+              message: 'Only the sample repositories may read sample data.',
             },
           ],
         },
@@ -95,7 +95,7 @@ module.exports = [
     },
   },
   {
-    files: ['src/data/**/*.{js,jsx,ts,tsx}'],
+    files: ['src/data/{repositories,sample}/**/*.{js,jsx,ts,tsx}'],
     rules: {
       'no-restricted-imports': 'off',
     },

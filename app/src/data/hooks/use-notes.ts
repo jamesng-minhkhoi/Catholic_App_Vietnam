@@ -7,11 +7,11 @@ import type { Loadable } from './use-loadable';
 export function useNotes(): Loadable<readonly Note[]> {
   const { notes } = useRepositories();
   const load = useCallback(() => notes.list(), [notes]);
-  return useLoadable(load);
+  return useLoadable(load, notes.subscribe);
 }
 
 export function useNoteSearch(query: string): Loadable<readonly Note[]> {
   const { notes } = useRepositories();
   const load = useCallback(() => notes.search(query), [notes, query]);
-  return useLoadable(load);
+  return useLoadable(load, notes.subscribe);
 }

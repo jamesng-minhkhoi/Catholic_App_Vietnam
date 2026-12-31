@@ -7,5 +7,5 @@ import type { Loadable } from './use-loadable';
 export function useSaved(): Loadable<SavedData> {
   const { saved } = useRepositories();
   const load = useCallback(() => saved.getSaved(), [saved]);
-  return useLoadable(load);
+  return useLoadable(load, saved.subscribe);
 }

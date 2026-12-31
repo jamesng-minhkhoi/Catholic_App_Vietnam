@@ -78,5 +78,5 @@ function timesForDate(timetable: MassTimetable, date: CalendarDate, iso: string)
 }
 
 function minutesBetween(now: Date, date: CalendarDate, minutesOfDay: number): number {
-  return Math.round((toVietnamInstant(date, minutesOfDay).getTime() - now.getTime()) / 60_000);
+  return Math.max(0, Math.round((toVietnamInstant(date, minutesOfDay).getTime() - now.getTime()) / 60_000));
 }

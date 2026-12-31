@@ -1,4 +1,6 @@
 import { describe, expect, jest, test } from '@jest/globals';
+import type { SharedValue } from 'react-native-reanimated';
+import { tokens } from '@/theme/tokens.generated';
 import { Press } from '@/primitives/press';
 import { fireEvent, render, screen } from '@testing-library/react-native';
 
@@ -13,7 +15,7 @@ jest.mock('react-native-reanimated', () => {
     ...Animated,
     Easing: { bezier: () => (value: number) => value, inOut: () => (value: number) => value, ease: (value: number) => value },
     cancelAnimation: jest.fn(),
-    useAnimatedStyle: () => ({}),
+    useAnimatedStyle: (read: () => object) => read(),
     useReducedMotion: () => false,
     useSharedValue: (value: number) => ({ value, get: () => value, set: jest.fn() }),
     withDelay: (_delay: number, value: number) => value,
@@ -72,4 +74,16 @@ test('allows child actions', async () => {
   );
   await fireEvent.press(screen.getByRole('button', { name: 'Read' }));
   expect(onPress).toHaveBeenCalledTimes(1);
+});
+
+test('pull grows the backdrop and upward scroll reveals a small title', async () => {
+  const header = (y: number) => (
+    <PhotoHeader label="Photo" title="Title" scrollOffset={{ get: () => y } as SharedValue<number>} />
+  );
+  const pull = -tokens.space.s32;
+  await render(header(pull));
+  expect(screen.getByLabelText('Photo')).toHaveStyle({ top: pull });
+  await screen.rerender(header(tokens.edge.photoWordsHeight / 2));
+  const titles = screen.getAllByText('Title', { includeHiddenElements: true });
+  expect(titles[1].parent).toHaveStyle({ opacity: 0.5 });
 });

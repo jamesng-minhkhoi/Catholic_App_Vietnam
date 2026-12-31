@@ -1,18 +1,13 @@
+import { useEffect, useState } from 'react';
+import { prefix, splitVerses, type VerseRun, type VerseSpan } from './verse-split';
 import { useLargeText } from '@/primitives/parts/use-large-text';
-import { Pressable, StyleSheet, Text, View, type TextStyle } from 'react-native';
+import { Pressable, StyleSheet, Text, View, useWindowDimensions, type TextProps, type TextStyle } from 'react-native';
 
 import { useTheme, type Theme } from '@/theme/use-theme';
 
 import { Stack } from '../stack';
 
-export type VerseSpan = {
-  number: number;
-  text: string;
-  marked?: boolean;
-  chosen?: boolean;
-  onPress?: () => void;
-  onLongPress?: () => void;
-};
+export type { VerseSpan };
 
 export type VerseSpansProps = {
   verses: readonly VerseSpan[];
@@ -34,10 +29,6 @@ function verseHandlers(verse: VerseSpan, props: VerseSpansProps) {
   const onPress = verse.onPress ?? (props.onPress ? () => props.onPress?.(verse.number) : undefined);
   const onLongPress = verse.onLongPress ?? (props.onLongPress ? () => props.onLongPress?.(verse.number) : undefined);
   return { onPress, onLongPress, interactive: Boolean(onPress || onLongPress) };
-}
-
-function raised(number: number) {
-  return Array.from(String(number), digit => '⁰¹²³⁴⁵⁶⁷⁸⁹'[Number(digit)]).join('');
 }
 
 // Native text can flatten inline runs into one accessibility element.
@@ -64,46 +55,66 @@ function VerseTargets(props: VerseSpansProps) {
   );
 }
 
-function paragraph(theme: Theme, props: VerseSpansProps) {
+function paragraph(theme: Theme, props: VerseSpansProps, runs: readonly VerseRun[], measure?: TextProps['onTextLayout']) {
   return (
-    <View>
-      <VerseTargets {...props} />
-      <Text
+      <Text onTextLayout={measure}
         style={{ ...theme.type.reading, color: theme.color.text }}
         accessible={false}
         accessibilityElementsHidden
         importantForAccessibility="no-hide-descendants"
       >
-        {props.verses.map((verse, index) => {
+        {runs.map((verse, index) => {
           const handlers = verseHandlers(verse, props);
           return (
             <Text key={verse.number} onPress={handlers.onPress} onLongPress={handlers.onLongPress}>
               {index > 0 ? ' ' : null}
-              <Text style={{ color: theme.color.textLargeGrey }}>{raised(verse.number)}{'\u202f'}</Text>
+              {!verse.continued && <Text style={{ color: theme.color.textLargeGrey }}>{prefix(verse.number)}</Text>}
               <Text style={verseStyle(theme, verse)}>{verse.text}</Text>
             </Text>
           );
         })}
       </Text>
+  );
+}
+
+const styles = StyleSheet.create({ target: { flex: 1 }, pending: { opacity: 0 } });
+
+function Opening({ props, large }: { props: VerseSpansProps; large: boolean }) {
+  const theme = useTheme();
+  const [lines, setLines] = useState<readonly { text: string }[]>();
+  const [fallback, setFallback] = useState(false);
+  useEffect(() => {
+    if (large || lines) return;
+    const frame = requestAnimationFrame(() => setFallback(true));
+    return () => cancelAnimationFrame(frame);
+  }, [large, lines]);
+  const { head, tail } = splitVerses(props.verses, lines ?? []);
+  const measure: TextProps['onTextLayout'] = event => setLines(event.nativeEvent.lines);
+  const lineHeight = Math.max(theme.type.dropCap.lineHeight, theme.type.reading.lineHeight * 2);
+  const dropCapStyle: TextStyle = { ...theme.type.dropCap, lineHeight, color: theme.color.textLargeGrey };
+  return (
+    <View style={large || lines || fallback ? undefined : styles.pending}>
+      <Stack direction={large ? "column" : "row"} align={large ? "stretch" : "flex-start"} gap="s8">
+        <Text style={dropCapStyle} allowFontScaling>{props.dropCap}</Text>
+        <Stack fill={!large}>
+          {paragraph(theme, props, head, large || lines ? undefined : measure)}
+        </Stack>
+      </Stack>
+      {tail.length > 0 && paragraph(theme, props, tail)}
     </View>
   );
 }
 
-const styles = StyleSheet.create({ target: { flex: 1 } });
-
 export function VerseSpans(props: VerseSpansProps) {
   const theme = useTheme();
   const large = useLargeText();
-  if (!props.dropCap) return paragraph(theme, props);
-
-  // The number stands two reading lines tall. A shorter line would cut off its top on iOS.
-  const lineHeight = Math.max(theme.type.dropCap.lineHeight, theme.type.reading.lineHeight * 2);
-  const dropCapStyle: TextStyle = { ...theme.type.dropCap, lineHeight, color: theme.color.textLargeGrey };
-
+  const { fontScale } = useWindowDimensions();
+  const [width, setWidth] = useState(0);
+  const key = props.dropCap && JSON.stringify([width, fontScale, props.dropCap, props.verses.map(v => [v.number, v.text])]);
   return (
-    <Stack direction={large ? "column" : "row"} align={large ? "stretch" : "flex-start"} gap="s8">
-      <Text style={dropCapStyle} allowFontScaling>{props.dropCap}</Text>
-      <Stack fill={!large}>{paragraph(theme, props)}</Stack>
-    </Stack>
+    <View onLayout={props.dropCap ? event => setWidth(event.nativeEvent.layout.width) : undefined}>
+      <VerseTargets {...props} />
+      {props.dropCap ? <Opening key={key} props={props} large={large} /> : paragraph(theme, props, props.verses)}
+    </View>
   );
 }

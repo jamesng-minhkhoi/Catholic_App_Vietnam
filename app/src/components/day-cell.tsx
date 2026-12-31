@@ -1,3 +1,4 @@
+import { dayHeight } from '@/primitives/parts/day-height';
 import { useLargeText } from '@/primitives/parts/use-large-text';
 import { Box } from '@/primitives/parts/box';
 import { useTheme, type ColorName } from '@/theme/use-theme';
@@ -61,7 +62,7 @@ export function DayCell({
   const { animatedStyle, focusStyle, pressableProps } = useTappable({
     label,
     disabled,
-    selected: chosen,
+    selected: current ?? chosen,
     scale: 'round',
     onPress,
   });
@@ -70,6 +71,7 @@ export function DayCell({
   return (
     <RaisedSurface
       side={theme.size[side]}
+      height={chapter ? undefined : dayHeight(large, picker)}
       radius={theme.radius.circle}
       focusOutline={focusStyle}
       animated={animatedStyle}
@@ -83,8 +85,8 @@ export function DayCell({
             {day}
           </AppText>
         </Box>
-        {greatFeast && !chapter ? (
-          <Box width="feastDot" height="feastDot" radius="circle" background="text" />
+        {!chapter ? (
+          <Box width="feastDot" height="feastDot" radius="circle" background={greatFeast ? "text" : undefined} />
         ) : null}
       </Stack>
     </RaisedSurface>

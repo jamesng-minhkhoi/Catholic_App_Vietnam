@@ -12,28 +12,30 @@ export type DownloadState = 'done' | 'downloading' | 'waiting' | 'failed' | 'out
 export type DownloadRowProps = {
   title: string;
   detail?: string;
-  state?: DownloadState;
   progress?: number;
   progressLabel?: string;
-  stopLabel?: string;
   onStop?: () => void;
   retryLabel?: string;
   onRetry?: () => void;
-  statusLabel?: string;
   divider?: boolean;
-};
+} & (
+  | { state?: 'done'; statusLabel?: string }
+  | { state: 'downloading'; stopLabel: string }
+  | { state: 'waiting' | 'outdated'; statusLabel: string }
+  | { state: 'failed'; retryLabel: string }
+);
 
 function accessoryFor(props: DownloadRowProps) {
-  const { state = 'done', stopLabel, onStop, retryLabel, onRetry, statusLabel } = props;
-  if (state === 'done') return <RadioMark done label={statusLabel} />;
+  const { state, onStop, retryLabel, onRetry } = props;
+  if (!state || state === 'done') return <RadioMark done label={props.statusLabel} />;
   if (state === 'downloading') {
     return (
-      <Press label={stopLabel ?? ''} onPress={onStop}>
+      <Press label={props.stopLabel} onPress={onStop}>
         <Icon name="close" size="iconLarge" tone="text" />
       </Press>
     );
   }
-  if (state === 'waiting') return <Icon name="clock" size="iconLarge" tone="textQuiet" />;
+  if (state === 'waiting') return <Icon name="clock" size="iconLarge" tone="textQuiet" label={props.statusLabel} />;
   if (state === 'failed' && retryLabel) {
     return (
       <Press label={retryLabel} onPress={onRetry}>
@@ -41,7 +43,7 @@ function accessoryFor(props: DownloadRowProps) {
       </Press>
     );
   }
-  if (state === 'outdated') return <Icon name="info" size="iconLarge" tone="textQuiet" />;
+  if (state === 'outdated') return <Icon name="info" size="iconLarge" tone="textQuiet" label={props.statusLabel} />;
   return null;
 }
 

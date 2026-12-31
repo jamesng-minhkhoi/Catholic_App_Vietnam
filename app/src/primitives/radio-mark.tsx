@@ -22,8 +22,8 @@ export type RadioMarkProps = {
 function useRadioAnimation(checked: boolean, reducedMotion: boolean) {
   const ring = useSharedValue(checked ? 1 : 0);
   const dot = useSharedValue(checked ? 1 : 0);
-  const ringStyle = useAnimatedStyle(() => ({ opacity: ring.value, transform: [{ scale: ring.value }] }));
-  const dotStyle = useAnimatedStyle(() => ({ opacity: dot.value, transform: [{ scale: dot.value }] }));
+  const ringStyle = useAnimatedStyle(() => ({ opacity: ring.get(), transform: [{ scale: ring.get() }] }));
+  const dotStyle = useAnimatedStyle(() => ({ opacity: dot.get(), transform: [{ scale: dot.get() }] }));
   useEffect(() => {
     if (reducedMotion) {
       ring.set(checked ? 1 : 0);
@@ -38,12 +38,12 @@ function useRadioAnimation(checked: boolean, reducedMotion: boolean) {
   return { ringStyle, dotStyle };
 }
 
-function frameFor(theme: Theme, size: number) {
+function frameFor(theme: Theme, size: number, checked: boolean) {
   return {
     width: size,
     height: size,
     borderRadius: theme.radius.circle,
-    borderWidth: theme.size.timelineLine,
+    borderWidth: checked ? 0 : theme.size.timelineLine,
     borderColor: theme.color.iconMuted,
     alignItems: 'center' as const,
     justifyContent: 'center' as const,
@@ -66,9 +66,9 @@ export function RadioMark({ checked, done, label }: RadioMarkProps) {
   }
 
   return (
-    <View accessible={Boolean(label)} accessibilityRole="radio" accessibilityLabel={label} accessibilityState={{ checked: on }} style={frameFor(theme, size)}>
+    <View accessible={Boolean(label)} accessibilityRole="radio" accessibilityLabel={label} accessibilityState={{ checked: on }} style={frameFor(theme, size, on)}>
       <Animated.View style={[StyleSheet.absoluteFill, { borderRadius: theme.radius.circle, backgroundColor: theme.color.red }, ringStyle]} />
-      <Animated.View style={[{ width: theme.space.s8, height: theme.space.s8, borderRadius: theme.radius.circle, backgroundColor: theme.color.onRed }, dotStyle]} />
+      <Animated.View style={dotStyle}><Icon name="check" size="iconSmall" tone="onRed" /></Animated.View>
     </View>
   );
 }

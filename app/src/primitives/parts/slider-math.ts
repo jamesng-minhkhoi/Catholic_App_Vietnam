@@ -6,9 +6,9 @@ export function decimalsOf(step: number): number {
 
 export function snap(value: number, min: number, max: number, step: number): number {
   if (max <= min || step <= 0) return min;
-  const clamped = Math.min(max, Math.max(min, value));
-  const rounded = min + Math.round((clamped - min) / step) * step;
-  return Number(rounded.toFixed(decimalsOf(step)));
+  const rounded = min + Math.round((value - min) / step) * step;
+  const precision = Math.max(decimalsOf(min), decimalsOf(step));
+  return Math.min(max, Math.max(min, Number(rounded.toFixed(precision))));
 }
 
 export function ratioOf(value: number, min: number, max: number): number {

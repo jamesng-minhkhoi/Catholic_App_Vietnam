@@ -10,6 +10,9 @@ jest.mock('expo-router', () => ({
   useRouter: () => ({ setParams: jest.fn() }),
 }));
 
+jest.mock('react-native-gesture-handler/lib/module/RNGestureHandlerModule', () =>
+  jest.requireActual('react-native-gesture-handler/lib/module/mocks/module'));
+
 jest.mock('react-native-reanimated', () => {
   const { View, Text } = jest.requireActual<typeof import('react-native')>('react-native');
   const Animated = { View, Text, createAnimatedComponent: (component: unknown) => component };
@@ -22,6 +25,10 @@ jest.mock('react-native-reanimated', () => {
       inOut: () => (value: number) => value,
       ease: (value: number) => value,
     },
+    ReduceMotion: { Never: 'never' },
+    runOnJS: (callback: unknown) => callback,
+    setGestureState: jest.fn(),
+    useEvent: jest.fn(),
     cancelAnimation: jest.fn(),
     useAnimatedStyle: () => ({}),
     useReducedMotion: () => false,

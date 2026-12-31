@@ -3,7 +3,7 @@ import type { ReactNode } from 'react';
 
 import type { PictureSource } from '@/primitives/avatar';
 import { AppText } from '@/primitives/app-text';
-import { PhotoBackdrop } from '@/primitives/parts/photo-fill';
+import { PhotoBackdrop, type PhotoOffset } from '@/primitives/parts/photo-backdrop';
 import { SoftEdge } from '@/primitives/soft-edge';
 
 export type PhotoHeaderProps = {
@@ -13,6 +13,7 @@ export type PhotoHeaderProps = {
   subtitle?: string;
   meta?: string;
   pulled?: boolean;
+  scrollOffset?: PhotoOffset;
   children?: ReactNode;
 };
 
@@ -22,13 +23,13 @@ export function PhotoHeader({
   title,
   subtitle,
   meta,
-  pulled,
+  scrollOffset,
   children,
 }: PhotoHeaderProps) {
   return (
-    <PhotoBackdrop source={source} label={label}>
+    <PhotoBackdrop source={source} label={label} scrollOffset={scrollOffset} smallTitle={title}>
       <SoftEdge variant="photoWords" placement="bottom" />
-      <Box padX="s20" padY={pulled ? "s32" : "s24"} gap="pairTight">
+      <Box padX="s20" padY="s24" gap="pairTight">
         {title ? <AppText type="title" tone="onPhoto">{title}</AppText> : null}
         {subtitle ? <AppText type="title" tone="onPhotoSecondary">{subtitle}</AppText> : null}
         {meta ? <AppText type="label" tone="onPhotoMeta">{meta}</AppText> : null}

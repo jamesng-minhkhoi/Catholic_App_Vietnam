@@ -2,6 +2,7 @@ import { useCallback } from 'react';
 import { nextMass } from '../../logic/next-mass';
 import type { NextMass } from '../../logic/next-mass';
 import { useRepositories } from '../provider';
+import { everyMinute } from './clock';
 import { useLoadable } from './use-loadable';
 import type { Loadable } from './use-loadable';
 
@@ -14,5 +15,5 @@ export function useNextMass(churchId: string, now?: Date): Loadable<NextMass> {
     const instant = nowMs === null ? new Date() : new Date(nowMs);
     return nextMass(timetable, instant);
   }, [churches, churchId, nowMs]);
-  return useLoadable(load);
+  return useLoadable(load, nowMs === null ? everyMinute : undefined);
 }

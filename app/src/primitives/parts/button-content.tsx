@@ -1,34 +1,39 @@
+import Animated, { FadeIn, ReduceMotion } from 'react-native-reanimated';
 import { StyleSheet, View } from 'react-native';
 
 import { useTheme, type ColorName, type TypeName } from '@/theme/use-theme';
 
 import { AppText } from '../app-text';
 import { Icon, type IconName } from '../icon';
-import { Spinner } from '../spinner';
+import { SpinnerFace } from './spinner-face';
+import { useSpinnerDelay } from '../spinner';
 
 export type ButtonContentProps = {
   busy?: boolean;
+  completed?: boolean;
   label: string;
   type: TypeName;
   tone: ColorName;
   leadingIcon?: IconName;
 };
 
-export function ButtonContent({ busy, label, type, tone, leadingIcon }: ButtonContentProps) {
+export function ButtonContent({ busy, completed, label, type, tone, leadingIcon }: ButtonContentProps) {
   const theme = useTheme();
-  if (busy) {
-    return (
-      <>
-        <View style={styles.hiddenLabel}><AppText type={type} tone={tone} align="center">{label}</AppText></View>
-        <View style={styles.spinner}><Spinner tone={tone} /></View>
-      </>
-    );
-  }
+  const spinning = useSpinnerDelay(Boolean(busy));
+  const checked = completed && !busy;
   return (
-    <View style={[styles.content, { gap: theme.gap.buttonIcon }]}>
-      {leadingIcon ? <Icon name={leadingIcon} size="iconSmall" tone={tone} /> : null}
-      <AppText type={type} tone={tone} align="center">{label}</AppText>
-    </View>
+    <>
+      <View style={[styles.content, { gap: theme.gap.buttonIcon }, (spinning || checked) && styles.hiddenLabel]}>
+        {leadingIcon ? <Icon name={leadingIcon} size="iconSmall" tone={tone} /> : null}
+        <AppText type={type} tone={tone} align="center">{label}</AppText>
+      </View>
+      {spinning || checked ? (
+        <Animated.View key={String(checked)} style={styles.spinner}
+          entering={FadeIn.duration(theme.motion.buttonLoadingMs).reduceMotion(ReduceMotion.Never)}>
+          {checked ? <Icon name="check" size="iconSmall" tone={tone} /> : <SpinnerFace active tone={tone} />}
+        </Animated.View>
+      ) : null}
+    </>
   );
 }
 

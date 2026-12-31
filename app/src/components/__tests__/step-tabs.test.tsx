@@ -2,6 +2,7 @@ import { describe, expect, jest, test } from '@jest/globals';
 import type { ReactNode } from 'react';
 import { fireEvent, render, screen } from '@testing-library/react-native';
 
+import { withTiming } from 'react-native-reanimated';
 import { StepTabs } from '@/components/step-tabs';
 import { tokens } from '@/theme/tokens.generated';
 
@@ -17,7 +18,7 @@ jest.mock('react-native-reanimated', () => {
     useAnimatedStyle: () => ({}),
     useReducedMotion: () => false,
     useSharedValue: (value: unknown) => ({ value, get: () => value, set: jest.fn() }),
-    withTiming: (value: unknown) => value,
+    withTiming: jest.fn((value: unknown) => value),
   };
 });
 
@@ -44,4 +45,16 @@ describe('StepTabs', () => {
     expect(screen.getByText('Tab mot')).toHaveStyle({ color: tokens.color.text.dark });
     expect(screen.getByText('Tab hai')).toHaveStyle({ color: tokens.color.textQuiet.dark });
   });
+});
+
+test('moves the underline to the measured second tab in 250 ms', async () => {
+  await render(<StepTabs tabs={tabs} activeKey="one" />);
+  const width = tokens.size.touchMin;
+  for (const [index, tab] of tabs.entries()) {
+    const outer = screen.getByRole('tab', { name: tab.label }).parent;
+    if (!outer) throw Error('Missing tab frame');
+    await fireEvent(outer, 'layout', { nativeEvent: { layout: { x: index * width, width } } });
+  }
+  await screen.rerender(<StepTabs tabs={tabs} activeKey="two" />);
+  expect(withTiming).toHaveBeenLastCalledWith({ x: width, width }, expect.objectContaining({ duration: 250 }));
 });

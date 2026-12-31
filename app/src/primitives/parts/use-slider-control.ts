@@ -22,8 +22,9 @@ export function useSliderControl({ value, min, max, step, trackWidth, disabled, 
   const thumbScale = useSharedValue<number>(1);
 
   const updateFromX = useCallback((x: number) => {
-    if (disabled || trackWidth <= 0) return;
-    const ratio = Math.min(1, Math.max(0, x / trackWidth));
+    const thumb = tokens.size.sliderThumb[0];
+    if (disabled || trackWidth <= thumb) return;
+    const ratio = Math.min(1, Math.max(0, (x - thumb / 2) / (trackWidth - thumb)));
     onChange(snap(min + ratio * (max - min), min, max, step));
   }, [disabled, max, min, onChange, step, trackWidth]);
 
@@ -47,7 +48,7 @@ export function useSliderControl({ value, min, max, step, trackWidth, disabled, 
     onPanResponderTerminate: settle,
   }), [disabled, grow, settle, updateFromX]);
 
-  const thumbStyle = useAnimatedStyle(() => ({ transform: [{ scale: thumbScale.value }] }));
+  const thumbStyle = useAnimatedStyle(() => ({ transform: [{ scale: thumbScale.get() }] }));
 
   const adjust = useCallback((direction: 'increment' | 'decrement') => {
     if (disabled) return;
