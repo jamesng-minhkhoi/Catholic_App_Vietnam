@@ -1,6 +1,6 @@
 import { useWelcome } from '@/data/hooks/use-welcome';
 import { sizes } from '@/data/hooks/use-preferences';
-import { useWords } from '@/i18n/use-words';
+import { languageOptions, languages, useWords } from '@/i18n/use-words';
 import { FontPreviewCard } from '@/components/font-preview-card';
 import { PhotoHeader } from '@/components/photo-header';
 import { TopBar } from '@/components/top-bar';
@@ -15,7 +15,9 @@ import { AppText } from '@/primitives/app-text';
 
 export default function Welcome() {
   const form = useWelcome();
-  const { e1, common } = useWords(form.language);
+  const words = useWords(form.language);
+  const options = languageOptions(words);
+  const { e1 } = words;
   return (
     <PageFrame variant="edgeToEdge" lightStatus
       photoBar={<TopBar skipLabel={e1.skipWelcome} onSkip={form.skipWelcome} />}
@@ -31,11 +33,12 @@ export default function Welcome() {
               </Stack>
               <Stack gap="item">
                 <Group>
-                  <Row variant="choice" flag={e1.vietnamFlag} label={common.languageVietnamese} divider
-                    chosen={form.language === 'vi'} onPress={() => form.choose('vi')} />
-                  <Row variant="choice" flag={e1.englishFlag} label={common.languageEnglish}
-                    chosen={form.language === 'en'} onPress={() => form.choose('en')} />
+                  {languages.map((code, index) => (
+                    <Row key={code} variant="choice" {...options[code]} divider={index < languages.length - 1}
+                      chosen={form.language === code} onPress={() => form.choose(code)} />
+                  ))}
                 </Group>
+                {form.language === 'fr' && <AppText tone="textQuiet">{words.language.note}</AppText>}
                 <FontPreviewCard {...sizes} value={form.textStep} textStep={form.textStep} onChange={form.resize}
                   sliderLabel={e1.fontSize} sample={e1.preview} smallGlyph={e1.glyph} largeGlyph={e1.glyph} />
                 {form.failed && <AppText>{e1.saveError}</AppText>}

@@ -6,10 +6,17 @@ import { DataProvider, useRepositories } from '../../provider';
 import { defaults, usePreferences } from '../use-preferences';
 import { preferencesRepository } from '../../repositories/preferences-repository';
 
-test.each(['', '{', 'null', 'false', '{"language":"fr","welcomeSeen":"true","theme":1,"textStep":999}'])(
+test.each(['', '{', 'null', 'false', '{"language":"fr-FR","welcomeSeen":"true","theme":1,"textStep":999}'])(
   'invalid preferences fall back: %s', async preferences => {
     const storage = createMemoryStorage({ preferences });
     expect(await preferencesRepository(storage).load()).toEqual(defaults);
+  });
+
+test.each(['FR', ' fr ', 'de', null, 1, ['fr'], { code: 'fr' }])(
+  'rejects malformed language %j without resetting other preferences', async language => {
+    const preferences = JSON.stringify({ language, welcomeSeen: true, theme: 'dark' });
+    const storage = createMemoryStorage({ preferences });
+    expect(await preferencesRepository(storage).load()).toEqual({ ...defaults, welcomeSeen: true, theme: 'dark' });
   });
 
 test('read errors do not block startup and failed writes leave live settings usable', async () => {

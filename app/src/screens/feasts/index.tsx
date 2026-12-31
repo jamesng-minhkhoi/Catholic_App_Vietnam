@@ -37,7 +37,7 @@ export default function Feasts() {
       renderItem={item => (
         <>
           {item.first && <Stack padX="s4"><AppText type="section">{common.monthTitle(item.month)}</AppText></Stack>}
-          <TimelineRow title={item.nameVi} label={item.nameVi} weekday={item.weekdayShortVi} day={item.dayOfMonth}
+          <TimelineRow title={item.nameVi} label={item.nameVi} weekday={common.weekdayShort(item.weekday)} day={item.dayOfMonth}
             thumb={item.thumb} last={item.last} chevron
             onPress={() => router.push({ pathname: '/day/[date]', params: { date: item.date } })} />
         </>

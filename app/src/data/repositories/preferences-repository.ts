@@ -4,7 +4,7 @@ import { defaults, sizes, type Preferences, type PreferencesRepository } from '.
 function validated(value: Partial<Preferences>): Preferences {
   const { language, theme, textStep = defaults.textStep, welcomeSeen } = value;
   return {
-    language: language === 'en' ? language : defaults.language,
+    language: language === 'en' || language === 'fr' ? language : defaults.language,
     theme: theme === 'dark' || theme === 'light' ? theme : defaults.theme,
     textStep: Number.isInteger(textStep) && textStep >= sizes.min && textStep <= sizes.max ? textStep : defaults.textStep,
     welcomeSeen: welcomeSeen === true,

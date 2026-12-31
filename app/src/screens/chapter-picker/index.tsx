@@ -32,7 +32,7 @@ export default function ChapterPickerScreen() {
         <Stack direction="row" align="baseline" gap="s4" stackAtLargeText>
           <AppText type="title" role="header">{item.nameVi}</AppText>
           <AppText type="title" tone="textQuiet" label={bible.chaptersVoice(item.chapters)}>{item.chapters}</AppText>
-          <SmallText size="label">{chapterPicker.chapterUnit}</SmallText>
+          <SmallText size="label">{chapterPicker.chapterUnit(item.chapters)}</SmallText>
         </Stack>
         <ChapterGrid chapters={Array.from({ length: item.chapters }, (_, index) => index + 1)} current={current}
           onChoose={open} labelFor={chapterPicker.readChapter} />

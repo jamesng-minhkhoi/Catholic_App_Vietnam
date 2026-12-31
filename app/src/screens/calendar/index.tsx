@@ -73,7 +73,7 @@ export default function CalendarScreen() {
             return (
               <>
                 {item.monthBreak &&
-                  <MonthBreak title={[common.monthTitle(item.month), item.year].join(', ')} />}
+                  <MonthBreak title={common.monthYear(common.monthTitle(item.month), item.year)} />}
                 {item.greatFeast && info.title ? (
                   <Press label={info.label} onPress={open}>
                     <TimelineRow {...info}>
