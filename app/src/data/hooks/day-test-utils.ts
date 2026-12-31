@@ -96,3 +96,5 @@ jest.mock('expo-brightness', () => ({
   getBrightnessAsync: async () => 0.5,
   setBrightnessAsync: () => mockWrite(),
 }));
+
+export { createMemoryStorage } from '../../services/storage';

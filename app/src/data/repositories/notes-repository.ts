@@ -22,6 +22,8 @@ export class SampleNotesRepository implements NotesRepository {
   private notes: Note[] | undefined;
   private queue: Promise<unknown> = Promise.resolve();
 
+  forgetCachedData() { this.notes = undefined; this.changes.notify(); }
+  settled(): Promise<unknown> { return this.queue; }
   constructor(private readonly storage: Storage = createMemoryStorage()) {}
 
   private async load(): Promise<Note[]> {

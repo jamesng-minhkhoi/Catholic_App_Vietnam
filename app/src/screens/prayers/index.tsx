@@ -19,6 +19,7 @@ export default function PrayersScreen() {
   const result = usePrayers();
   const list = result.data ?? [];
   const featured = list.find(item => item.featuredLabelVi);
+  const remaining = list.filter(item => item.id !== featured?.id);
   const back = () => router.canGoBack() ? router.back() : router.replace('/more');
   const open = (id: string) => router.push({ pathname: '/prayers/[id]', params: { id } });
   return <PageFrame variant="edgeToEdge" lightStatus photoBar={<TopBar onPhoto backLabel={common.back} onBack={back} />}>
@@ -27,8 +28,8 @@ export default function PrayersScreen() {
         {featured && <HeroContinueRow label={featured.titleVi} title={featured.titleVi} subtitle={featured.featuredLabelVi ?? undefined} onPress={() => open(featured.id)} />}
       </PhotoHeader>
       <WhiteSheet><Stack gap="s16">
-        {result.status === 'loading' ? <Spinner /> : list.length ? <Group>{list.map((item, index) =>
-          <Row key={item.id} label={item.titleVi} divider={index < list.length - 1} onPress={() => open(item.id)} />)}</Group> :
+        {result.status === 'loading' ? <Spinner /> : remaining.length ? <Group>{remaining.map((item, index) =>
+          <Row key={item.id} label={item.titleVi} divider={index < remaining.length - 1} onPress={() => open(item.id)} />)}</Group> :
           <Empty icon="book-open" title={prayerList.missingPack} actionLabel={settings.downloadedContent} onAction={() => router.push('/settings/downloads')} />}
       </Stack></WhiteSheet>
     </>} />

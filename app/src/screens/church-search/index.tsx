@@ -2,6 +2,7 @@ import { useState } from 'react';
 import { router, useLocalSearchParams } from 'expo-router';
 import { useChurchSearch } from '@/data/hooks/use-churches';
 import { useWords } from '@/i18n/use-words';
+import { Row } from '@/components/row';
 import { ResultRow } from '@/components/result-row';
 import { TopBar } from '@/components/top-bar';
 import { Empty } from '@/components/empty';
@@ -18,6 +19,7 @@ export default function ChurchSearchScreen() {
   return <PageFrame>
     <TopBar insetByParent search={{ value: query, onChangeText: set, placeholder: churches.searchPlaceholder,
       clearLabel: common.clearSearch, onClear: back, autoFocus: true }} backLabel={common.back} onBack={back} />
+    <Row icon="pin" label={churches.chooseProvince} onPress={() => router.push('/churches/place')} />
     {status === 'loading' ? <Spinner /> : <ScrollList variant="reading" data={rows} keyExtractor={item => item.id}
       empty={<Empty icon="church" title={common.notFound} />} renderItem={item => <ResultRow name={item.nameVi}
         address={item.addressVi} noTimeLabel={churchDetail.unverifiedTimes} divider

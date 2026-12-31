@@ -1,3 +1,4 @@
+import { clearUserData } from './clear-user-data';
 import { createMemoryStorage, type Storage } from '../../services/storage';
 import type { PreferencesRepository } from '../contracts/preferences';
 import { preferencesRepository } from './preferences-repository';
@@ -23,12 +24,14 @@ import { SamplePrayersRepository } from './prayers-repository';
 import type { PrayersRepository } from './prayers-repository';
 import { SampleReadingsRepository } from './readings-repository';
 import type { ReadingsRepository } from './readings-repository';
+import { ReminderPreferencesRepository } from './reminder-preferences-repository';
 import { SampleSavedRepository } from './saved-repository';
 import type { SavedRepository } from './saved-repository';
 import { SampleSourcesRepository } from './sources-repository';
 import type { SourcesRepository } from './sources-repository';
 
 export interface Repositories {
+  readonly resetUserData: () => Promise<void>;
   readonly bibleBooks: BibleBooksRepository;
   readonly bibleChapters: BibleChaptersRepository;
   readonly churches: ChurchesRepository;
@@ -42,11 +45,21 @@ export interface Repositories {
   readonly prayers: PrayersRepository;
   readonly readings: ReadingsRepository;
   readonly saved: SavedRepository;
+  readonly reminders: ReminderPreferencesRepository;
   readonly sources: SourcesRepository;
 }
 
 export function createSampleRepositories(storage: Storage = createMemoryStorage()): Repositories {
+  const notes = new SampleNotesRepository(storage);
+  const saved = new SampleSavedRepository(storage);
+  const reminders = new ReminderPreferencesRepository(storage);
+  const preferences = preferencesRepository(storage);
   return {
+    async resetUserData() {
+      await Promise.all([notes.settled(), saved.settled(), reminders.settled(), preferences.settled()]);
+      await clearUserData(storage);
+      notes.forgetCachedData(); saved.forgetCachedData();
+    },
     bibleBooks: new SampleBibleBooksRepository(),
     bibleChapters: new SampleBibleChaptersRepository(),
     churches: new SampleChurchesRepository(),
@@ -55,11 +68,12 @@ export function createSampleRepositories(storage: Storage = createMemoryStorage(
     downloads: new SampleDownloadsRepository(),
     feasts: new SampleFeastsRepository(),
     hours: new SampleHoursRepository(),
-    notes: new SampleNotesRepository(storage),
+    notes,
     prayers: new SamplePrayersRepository(),
     readings: new SampleReadingsRepository(),
-    preferences: preferencesRepository(storage),
-    saved: new SampleSavedRepository(storage),
+    preferences,
+    saved,
+    reminders,
     sources: new SampleSourcesRepository(),
   };
 }

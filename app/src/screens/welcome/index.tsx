@@ -18,7 +18,7 @@ export default function Welcome() {
   const { e1, common } = useWords(form.language);
   return (
     <PageFrame variant="edgeToEdge" lightStatus
-      photoBar={<TopBar skipLabel={e1.skip} onSkip={form.skip} />}
+      photoBar={<TopBar skipLabel={e1.skipWelcome} onSkip={form.skipWelcome} />}
       footer={<Button fullWidth label={e1.continue} onPress={form.submit} />}>
       <ScrollList variant="photo" bottomInset="none" data={[form]} renderItem={(_, __, offset) => (
         <>

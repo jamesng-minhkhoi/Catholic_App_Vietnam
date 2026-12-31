@@ -10,3 +10,10 @@ maestro --device <device-id> test e2e/bible-verse-note.yaml
 ```
 
 The second flow verifies opening a sample verse's action sheet and local note editor, not editing or restoring a real user's note. It is not a full release, accessibility, or native-device gate.
+
+### 31 Dec second checkpoint
+On the dedicated Expo Go simulator, navigate to the listed paths using the SDK-compatible agent CLI. Use a disposable development simulator with synthetic fixtures; never run a destructive test against a real user's data.
+
+- `/settings/reminders`: verify daily reminder initially off, native permission prompt (if undetermined), on state, restart persistence, tap the time label independently of the switch, then turn it off. Verified on iOS; lock-screen delivery/tap and Android remain open.
+- `/settings/data`: select Export Notes, confirm the native share sheet identifies a JSON file; dismiss without sharing. Then select Delete All and cancel; export remains available. Verified on iOS. Actual delete/reset is covered by the repository integration test.
+- `/hours/2026-12-30/compline`: use sample date, verify dark appearance and part counter. Tap Next, then reopen the route and verify part 2 resumes. This flow passed after a cold start of the current bundle.

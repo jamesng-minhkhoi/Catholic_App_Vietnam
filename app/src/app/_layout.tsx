@@ -1,10 +1,10 @@
 import { useEffect } from 'react';
 import { HankenGrotesk_400Regular, HankenGrotesk_500Medium } from '@expo-google-fonts/hanken-grotesk';
 import { useFonts } from 'expo-font';
-import { SplashScreen, Stack } from 'expo-router';
+import { router, SplashScreen, Stack } from 'expo-router';
 
 import { LanguageContext } from '@/i18n/use-words';
-import { DataProvider, phoneStorage, usePreferences } from '@/data/provider';
+import { DataProvider, phoneStorage, usePreferences, useReminderNavigation } from '@/data/provider';
 import { ThemeScope, useTheme } from '@/theme/use-theme';
 
 void SplashScreen.preventAutoHideAsync();
@@ -20,8 +20,11 @@ const pushed = ['bible/[book]/index', 'bible/[book]/[chapter]', 'church/[id]/ind
   'feedback', 'hours/index', 'prayers/index', 'prayers/[id]', 'readings/[date]', 'saved', 'settings/index', 'settings/[choice]',
   'settings/data', 'settings/downloads', 'settings/reminders', 'sources'];
 
+function openReminder(target: '/' | '/hours') { router.navigate(target); }
+
 function Pages() {
   const { welcomeSeen } = usePreferences();
+  useReminderNavigation(welcomeSeen, openReminder);
   const theme = useTheme();
   const page = { backgroundColor: theme.color.page };
   const clear = { backgroundColor: theme.color.transparent };

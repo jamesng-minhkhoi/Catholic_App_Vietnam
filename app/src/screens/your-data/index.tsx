@@ -1,4 +1,5 @@
 import { router } from 'expo-router';
+import { useUserDataActions } from '@/data/hooks/use-user-data';
 import { useNotes } from '@/data/hooks/use-notes';
 import { useSaved } from '@/data/hooks/use-saved';
 import { useWords } from '@/i18n/use-words';
@@ -8,6 +9,7 @@ import { Group } from '@/primitives/group';
 import { PageFrame } from '@/primitives/page-frame';
 import { AppText } from '@/primitives/app-text';
 import { Stack } from '@/primitives/stack';
+import { ScrollList } from '@/primitives/scroll-list';
 import { Spinner } from '@/primitives/spinner';
 
 function useLocalCounts() {
@@ -24,17 +26,24 @@ function useLocalCounts() {
 export default function YourDataScreen() {
   const { common, yourData } = useWords();
   const { loading, count, churches, history } = useLocalCounts();
+  const actions = useUserDataActions();
   const back = () => router.canGoBack() ? router.back() : router.replace('/settings');
   return <PageFrame>
     <TopBar insetByParent backLabel={common.back} onBack={back} />
-    <Stack gap="s20"><AppText type="title" role="header">{yourData.title}</AppText>
-      <AppText>{yourData.onlyOnDevice}</AppText>
+    <ScrollList variant="reading" bottomInset="none" data={[yourData.title]} renderItem={title => <Stack gap="s20"><AppText type="title" role="header">{title}</AppText>
+      <Stack gap="s4"><AppText>{yourData.onlyOnDevice}</AppText><AppText tone="textQuiet">{yourData.noAccount}</AppText></Stack>
       {loading ? <Spinner /> : <Group>
         <Row label={yourData.notesAndHighlights} value={yourData.itemsCount(count)} divider onPress={() => router.push('/saved')} />
-        <Row variant="value" label={yourData.savedChurches} value={yourData.itemsCount(churches)} divider />
-        <Row variant="value" label={yourData.recentlyRead} value={yourData.itemsCount(history)} />
+        <Row label={yourData.savedChurches} value={yourData.itemsCount(churches)} onPress={() => router.push('/saved')} divider />
+        <Row variant="value" label={yourData.recentlyRead} detail={yourData.helpContinue} value={yourData.itemsCount(history)} />
       </Group>}
-      <AppText tone="textQuiet">{yourData.privacyNote}</AppText>
-    </Stack>
+      <Group>
+        <Row label={yourData.exportNotes} disabled={actions.busy} onPress={() => actions.exportNotes(yourData.exportNotes)} divider />
+        <Row variant="switch" label={yourData.anonymousErrors} detail={yourData.privacyNote} switchValue={false} disabled divider />
+        <Row label={yourData.deleteAll} disabled={actions.busy} onPress={() => actions.deleteData(yourData.deleteAll, yourData.deleteAllNote, common.close)} />
+      </Group>
+      <AppText tone="textQuiet">{yourData.deleteAllNote}</AppText>
+      {actions.error && <AppText tone="textQuiet">{actions.error === 'empty' ? yourData.noNotesToExport : common.actionFailed}</AppText>}
+    </Stack>} />
   </PageFrame>;
 }

@@ -11,4 +11,5 @@ export const sizes = { min: -1, max: 1, step: 1 };
 export interface PreferencesRepository {
   load(): Promise<Preferences>;
   save(value: Preferences): Promise<void>;
+  settled(): Promise<void>;
 }

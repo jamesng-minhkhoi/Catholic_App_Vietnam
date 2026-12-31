@@ -14,6 +14,7 @@ function validated(value: Partial<Preferences>): Preferences {
 export function preferencesRepository(storage: Storage): PreferencesRepository {
   let pending = Promise.resolve();
   return {
+    settled: () => pending,
     async load() {
       try {
         const raw = await storage.getItem('preferences');

@@ -2,6 +2,7 @@ export interface Storage {
   getItem(key: string): Promise<string | null>;
   setItem(key: string, value: string): Promise<void>;
   removeItem(key: string): Promise<void>;
+  setItems(entries: [string, string][]): Promise<void>;
 }
 
 export class MemoryStorage implements Storage {
@@ -22,6 +23,11 @@ export class MemoryStorage implements Storage {
     return Promise.resolve();
   }
 
+  setItems(entries: [string, string][]): Promise<void> {
+    for (const [key, value] of entries) this.values.set(key, value);
+    return Promise.resolve();
+  }
+
   removeItem(key: string): Promise<void> {
     this.values.delete(key);
     return Promise.resolve();
@@ -38,6 +44,9 @@ export const phoneStorage: Storage = {
   },
   async setItem(key, value) {
     return (await import('expo-sqlite/kv-store')).default.setItem(key, value);
+  },
+  async setItems(entries) {
+    await (await import('expo-sqlite/kv-store')).default.multiSet(entries);
   },
   async removeItem(key) {
     return (await import('expo-sqlite/kv-store')).default.removeItem(key);

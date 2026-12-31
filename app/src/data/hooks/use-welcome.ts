@@ -19,8 +19,8 @@ export function useWelcome() {
     await update({ ...settings, welcomeSeen: true }, skip);
     busy.current = false;
   }
-  const skip = () => finish(true);
-  useEffect(() => onBack(skip));
-  return { skip, submit: () => finish(false), failed, textStep, resize, language, choose,
+  const skipWelcome = () => finish(true);
+  useEffect(() => onBack(skipWelcome));
+  return { skipWelcome, submit: () => finish(false), failed, textStep, resize, language, choose,
     photo: picture(day.data?.heroAsset), focal: welcomeFocal(day.data?.heroAsset) };
 }

@@ -17,9 +17,10 @@ export type StepTabsProps = {
   tabs: readonly StepTab[];
   activeKey: string;
   onSelect?: (key: string) => void;
+  mode?: 'dark' | 'light';
 };
 
-export function StepTabs({ tabs, activeKey, onSelect }: StepTabsProps) {
+export function StepTabs({ tabs, activeKey, onSelect, mode = 'dark' }: StepTabsProps) {
   const large = useLargeText();
   const [positions, setPositions] = useState<Record<string, TabBounds>>({});
   const bounds = positions[activeKey];
@@ -48,7 +49,7 @@ export function StepTabs({ tabs, activeKey, onSelect }: StepTabsProps) {
   });
   const line = bounds && <TabIndicator bounds={bounds} />;
   return (
-    <ThemeScope mode="dark">
+    <ThemeScope mode={mode}>
       {large ? <SideScroll fade>{items}{line}</SideScroll> : <Stack direction="row" align="stretch">{items}{line}</Stack>}
     </ThemeScope>
   );

@@ -1,42 +1,64 @@
-import { useState } from 'react';
 import { router, useLocalSearchParams } from 'expo-router';
-import { useHour } from '@/data/hooks/use-hours';
+import { useHourProgress } from '@/data/hooks/use-hour-progress';
+import { useHour, hourWeekday } from '@/data/hooks/use-hours';
 import { usePreferences } from '@/data/hooks/use-preferences';
 import { useWords } from '@/i18n/use-words';
-import { TopBar } from '@/components/top-bar';
 import { Empty } from '@/components/empty';
 import { Row } from '@/components/row';
-import { ChipRow } from '@/components/chip-row';
+import { StepTabs } from '@/components/step-tabs';
+import { NightPrayerFooter } from '@/components/night-prayer-footer';
 import { PageFrame } from '@/primitives/page-frame';
 import { AppText } from '@/primitives/app-text';
 import { Stack } from '@/primitives/stack';
 import { ScrollList } from '@/primitives/scroll-list';
 import { Spinner } from '@/primitives/spinner';
-import { Button } from '@/primitives/button';
+import { RoundButton } from '@/primitives/round-button';
 
-export default function HourReaderScreen() {
+function useHourReader() {
   const { date, office } = useLocalSearchParams<{ date: string; office: Parameters<typeof useHour>[1] }>();
   const { common, nightPrayer, textSize, e1 } = useWords();
   const { textStep } = usePreferences();
   const { data, status } = useHour(date, office);
-  const [index, select] = useState(0);
+  const { index, select, busy, failed } = useHourProgress(date, data);
+  const weekday = hourWeekday(date);
   const back = () => router.canGoBack() ? router.back() : router.replace('/hours');
   const part = data?.parts[index];
   const last = !data || index >= data.parts.length - 1;
-  return <PageFrame variant="reading">
-    <TopBar insetByParent backLabel={common.close} onBack={back} actions={[{ key: textSize.title, label: textSize.title,
-      icon: 'text-size', glyph: e1.previewGlyph, onPress: () => router.push('/text-settings') }]} />
+  const dark = office === 'compline';
+  const mode = dark ? 'dark' as const : 'light' as const;
+  const round = dark ? 'onBlack' as const : 'light' as const;
+  const next = async () => {
+    if (last) { if (await select(index, true)) back(); }
+    else await select(index + 1);
+  };
+  const tabs = data?.parts.map((step, i) => ({ key: String(i), label: step.titleVi })) ?? [];
+  const available = Boolean(data?.textAvailable && part);
+  return { available, common, nightPrayer, textSize, e1, textStep, data, status, index, select, busy, failed, weekday, back, part, last, dark, mode, round, next, tabs };
+}
+
+export default function HourReaderScreen() {
+  const { available, common, nightPrayer, textSize, e1, textStep, data, status, index, select, busy, failed, weekday, back, part, last, dark, mode, round, next, tabs } = useHourReader();
+  return <PageFrame variant={dark ? 'nightPrayer' : 'dayPrayer'}>
+    <Stack direction="row" justify="space-between" align="center">
+      <RoundButton label={common.close} icon="close" variant={round} onPress={back} />
+      <RoundButton label={textSize.title} icon="text-size" glyph={e1.previewGlyph} variant={round} onPress={() => router.push('/text-settings')} />
+    </Stack>
     {status === 'loading' ? <Spinner /> : !data ? <Empty icon="clock" title={nightPrayer.hourNotFound} actionLabel={common.back} onAction={back} /> :
-      <ScrollList variant="reading" bottomInset="none" key={String(index)} data={[data]} renderItem={item => <Stack gap="s16">
-        <AppText type="title" role="header">{item.titleVi}</AppText>
-        {item.textAvailable && part ? <>
-          <ChipRow reading items={item.parts.map((step, i) => ({ key: String(i), label: step.titleVi }))} selectedKey={String(index)} onChoose={key => select(Number(key))} />
-          <AppText type="section">{part.titleVi}</AppText>
-          <AppText type="reading" textStep={textStep}>{part.text}</AppText>
-          <AppText tone="textQuiet">{nightPrayer.partOf(index + 1, item.parts.length)}</AppText>
-          <Button label={last ? common.done : common.next} onPress={() => last ? back() : select(index + 1)} />
-        </> : <AppText>{common.unlicensedText}</AppText>}
-        <Row icon="info" label={common.openSource} onPress={() => router.push({ pathname: '/source/[id]', params: { id: item.sourceId } })} />
-      </Stack>} />}
+      <Stack fill>
+        {failed && <AppText>{common.actionFailed}</AppText>}
+        {available && <StepTabs mode={mode} tabs={tabs} activeKey={String(index)} onSelect={key => select(Number(key))} />}
+        <ScrollList variant="reading" bottomInset="none" key={String(index)} data={[data]} renderItem={item => <Stack gap="s20" padY="s32">
+          <Stack gap="s4" padY="s32">
+            <AppText type="title" role="header" align="center">{item.titleVi}</AppText>
+            {weekday !== undefined && <AppText type="title" align="center" tone="textQuiet">{common.weekdayLong(weekday)}</AppText>}
+          </Stack>
+          {available && part ? <AppText type="reading" align="center" textStep={textStep}>{part.text}</AppText> :
+            <AppText align="center">{common.unlicensedText}</AppText>}
+          <Row icon="info" label={common.openSource} onPress={() => router.push({ pathname: '/source/[id]', params: { id: item.sourceId } })} />
+        </Stack>} />
+        {part && available && <NightPrayerFooter mode={mode} current={index + 1} total={data.parts.length}
+          stepTitle={part.titleVi} stepCounter={nightPrayer.partOf(index + 1, data.parts.length)}
+          nextLabel={last ? common.done : common.next} busy={busy} busyLabel={common.next} onNext={next} />}
+      </Stack>}
   </PageFrame>;
 }

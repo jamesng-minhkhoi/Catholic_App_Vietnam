@@ -7,6 +7,7 @@ import { Stack } from '@/primitives/stack';
 import { ThemeScope } from '@/theme/use-theme';
 
 export type NightPrayerFooterProps = {
+  mode?: 'dark' | 'light';
   stepTitle: string;
   stepCounter: string;
   total: number;
@@ -26,6 +27,7 @@ function renderSegments(total: number, current: number) {
 }
 
 export function NightPrayerFooter({
+  mode = 'dark',
   stepTitle,
   stepCounter,
   total,
@@ -37,7 +39,7 @@ export function NightPrayerFooter({
 }: NightPrayerFooterProps) {
   const large = useLargeText();
   return (
-    <ThemeScope mode="dark">
+    <ThemeScope mode={mode}>
       <Box
         background="group"
         radiusTop="nightFooter"
@@ -55,7 +57,7 @@ export function NightPrayerFooter({
           </Stack>
           <Button
             label={nextLabel}
-            variant="onBlack"
+            variant={mode === 'dark' ? 'onBlack' : 'main'}
             fullWidth={false}
             busy={busy}
             busyLabel={busyLabel}

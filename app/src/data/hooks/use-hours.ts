@@ -1,10 +1,15 @@
-import { toIsoDate } from '../../logic/date';
+import { fromIsoDate, weekdayIndex, toIsoDate } from '../../logic/date';
 import { useToday } from './use-today';
 import { useCallback } from 'react';
 import type { HourOffice, HourOfficeKey } from '../contracts/hours';
 import { useRepositories, useSelection } from '../provider';
 import { useLoadable } from './use-loadable';
 import type { Loadable } from './use-loadable';
+
+export function hourWeekday(date: string) {
+  const value = fromIsoDate(date);
+  return value ? weekdayIndex(value) : undefined;
+}
 
 export function useHours(date: string): Loadable<readonly HourOffice[]> {
   const { hours } = useRepositories();

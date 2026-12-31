@@ -14,7 +14,7 @@ import { ScrollList } from '@/primitives/scroll-list';
 import { Spinner } from '@/primitives/spinner';
 
 export default function SavedScreen() {
-  const { common, saved, bibleSearch } = useWords();
+  const { common, saved, bibleReader } = useWords();
   const notes = useNotes();
   const result = useSaved();
   const back = () => router.canGoBack() ? router.back() : router.replace('/more');
@@ -25,14 +25,17 @@ export default function SavedScreen() {
     {result.status === 'loading' ? <Spinner /> : !data ? <Empty icon="bookmark" title={saved.empty} detail={saved.emptyHint} /> :
       <ScrollList variant="reading" bottomInset="none" data={[data]} renderItem={item => <Stack gap="s20">
         <SectionHeading title={saved.sectionBible} /><Group>{item.bible.map(entry => <Row key={entry.id}
+          icon={entry.kind === 'note' ? 'note' : entry.kind === 'highlight' ? 'highlight' : 'bookmark'}
           label={entry.referenceVi} detail={entry.removedFromPack ? saved.removedFromPack : entry.statusLabelVi}
-          onPress={() => router.push({ pathname: '/bible/[book]/[chapter]', params: { book: entry.bookId, chapter: String(entry.chapter) } })} divider />)}</Group>
-        {notes.data && notes.data.length > 0 && <><SectionHeading title={bibleSearch.yourNotes} /><Group>{notes.data.map(entry => <Row key={entry.id}
-          label={entry.referenceVi} detail={entry.body} onPress={() => router.push({ pathname: '/note/[id]', params: { id: entry.id } })} divider />)}</Group></>}
-        <SectionHeading title={saved.sectionPrayer} /><Group>{item.prayers.map(entry => <Row key={entry.id} label={entry.titleVi}
+          onPress={() => entry.kind === 'note' && entry.noteId ? router.push({ pathname: '/note/[id]', params: { id: entry.noteId } }) :
+            router.push({ pathname: '/bible/[book]/[chapter]', params: { book: entry.bookId, chapter: String(entry.chapter) } })} divider />)}
+          {notes.data?.filter(entry => !item.bible.some(mark => mark.noteId === entry.id)).map(entry => <Row key={entry.id} icon="note"
+            label={entry.referenceVi} detail={bibleReader.note} onPress={() => router.push({ pathname: '/note/[id]', params: { id: entry.id } })} divider />)}
+        </Group>
+        <SectionHeading title={saved.sectionPrayer} /><Group>{item.prayers.map(entry => <Row key={entry.id} icon="book-open" label={entry.titleVi}
           detail={entry.removedFromPack ? saved.removedFromPack : entry.subtitleVi}
           onPress={() => entry.kind === 'prayer' ? router.push({ pathname: '/prayers/[id]', params: { id: entry.targetId } }) : router.push('/hours')} divider />)}</Group>
-        <SectionHeading title={saved.sectionChurch} /><Group>{item.churches.map(entry => <Row key={entry.id} label={entry.nameVi}
+        <SectionHeading title={saved.sectionChurch} /><Group>{item.churches.map(entry => <Row key={entry.id} icon="church" label={entry.nameVi}
           detail={entry.addressVi} onPress={() => router.push({ pathname: '/church/[id]', params: { id: entry.churchId } })} divider />)}</Group>
       </Stack>} />}
   </PageFrame>;

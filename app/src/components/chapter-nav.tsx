@@ -1,3 +1,4 @@
+import { Press } from '@/primitives/press';
 import { AppText } from '@/primitives/app-text';
 import { RoundButton } from '@/primitives/round-button';
 import { Stack } from '@/primitives/stack';
@@ -6,6 +7,8 @@ export type ChapterNavProps = {
   title: string;
   previousLabel: string;
   nextLabel: string;
+  onChoose?: () => void;
+  chooseLabel?: string;
   onPrevious?: () => void;
   onNext?: () => void;
   atFirst?: boolean;
@@ -17,6 +20,7 @@ export function ChapterNav({
   title,
   previousLabel,
   nextLabel,
+  onChoose, chooseLabel,
   onPrevious,
   onNext,
   atFirst,
@@ -35,7 +39,9 @@ export function ChapterNav({
         onPress={onPrevious}
       />
       <Stack fill align="center">
-        <AppText type="body" align="center">{title}</AppText>
+        {onChoose ? <Press label={chooseLabel ?? title} onPress={onChoose}>
+          <AppText type="body" align="center">{title}</AppText>
+        </Press> : <AppText type="body" align="center">{title}</AppText>}
       </Stack>
       <RoundButton
         label={nextLabel}

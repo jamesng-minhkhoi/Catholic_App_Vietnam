@@ -59,6 +59,7 @@ export type RecentHistoryItem = {
 };
 
 export type SavedData = {
+  readonly hourProgress?: Readonly<Record<string, { readonly index: number; readonly completed: boolean }>>;
   readonly readingIds?: readonly string[];
   readonly dayIds?: readonly string[];
   readonly schema: 'saved.v1';

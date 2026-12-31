@@ -11,6 +11,7 @@ import { Stack } from '@/primitives/stack';
 import { ScrollList } from '@/primitives/scroll-list';
 import { Button } from '@/primitives/button';
 import { Spinner } from '@/primitives/spinner';
+import { SmallText } from '@/primitives/small-text';
 
 export default function ChapterPickerScreen() {
   const { book: id } = useLocalSearchParams<{ book: string }>();
@@ -26,14 +27,17 @@ export default function ChapterPickerScreen() {
     <TopBar insetByParent backLabel={common.back} onBack={back} />
     {catalog.status === 'loading' ? <Spinner /> : !book ?
       <Empty icon="book-open" title={chapterPicker.bookNotFound} actionLabel={common.back} onAction={back} /> :
-      <ScrollList variant="reading" bottomInset="none" data={[book]} renderItem={item => <Stack gap="s20">
-        <Stack gap="s4">
+      <Stack fill>
+        <ScrollList variant="reading" bottomInset="none" data={[book]} renderItem={item => <Stack gap="s20">
+        <Stack direction="row" align="baseline" gap="s4" stackAtLargeText>
           <AppText type="title" role="header">{item.nameVi}</AppText>
-          <AppText tone="textQuiet">{bible.chaptersVoice(item.chapters)}</AppText>
+          <AppText type="title" tone="textQuiet" label={bible.chaptersVoice(item.chapters)}>{item.chapters}</AppText>
+          <SmallText size="label">{chapterPicker.chapterUnit}</SmallText>
         </Stack>
         <ChapterGrid chapters={Array.from({ length: item.chapters }, (_, index) => index + 1)} current={current}
           onChoose={open} labelFor={chapterPicker.readChapter} />
-        {current !== undefined && <Button label={chapterPicker.continueChapter(current)} onPress={() => open(current)} />}
-      </Stack>} />}
+      </Stack>} />
+      {current !== undefined && <Stack padY="s8"><Button label={chapterPicker.continueChapter(current)} onPress={() => open(current)} /></Stack>}
+      </Stack>}
   </PageFrame>;
 }

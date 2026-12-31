@@ -1,5 +1,5 @@
 import { haptic } from '../../services/haptics';
-import { useCallback, useState } from 'react';
+import { useCallback, useEffect, useState } from 'react';
 import type { SavedData } from '../contracts/saved';
 import { useRepositories } from '../provider';
 import { useLoadable } from './use-loadable';
@@ -22,11 +22,11 @@ export function useReadingBookmark(id?: string, field: 'readingIds' | 'dayIds' =
     setBusy(true);
     setFailed(false);
     try {
-      const latest: SavedData = await saved.getSaved();
-      const ids = latest[field] ?? [];
-      const readingIds = ids.includes(id) ? ids.filter(key => key !== id) : [...ids, id];
-      const next: SavedData = { ...latest, [field]: readingIds };
-      await saved.replace(next);
+      await saved.update(latest => {
+        const ids = latest[field] ?? [];
+        const next = ids.includes(id) ? ids.filter(key => key !== id) : [...ids, id];
+        return { ...latest, [field]: next };
+      });
       void haptic('tap');
     } catch {
       setFailed(true);
@@ -52,14 +52,34 @@ export function useBibleMark(bookId: string, chapter: number, verseRange: string
     setBusy(true);
     setFailed(false);
     try {
-      const latest = await saved.getSaved();
-      const exists = latest.bible.some(item => match(item, kind));
-      const item = { id: [kind, bookId, chapter, verseRange].join(':'), sample: true as const, kind,
-        bookId, chapter, verseRange, referenceVi: reference, statusLabelVi: label, savedOn: new Date().toISOString(), removedFromPack: false };
-      const bible = exists ? latest.bible.filter(value => !match(value, kind)) : [...latest.bible, item];
-      await saved.replace({ ...latest, bible });
+      await saved.update(latest => {
+        const exists = latest.bible.some(item => match(item, kind));
+        const item = { id: [kind, bookId, chapter, verseRange].join(':'), sample: true as const, kind,
+          bookId, chapter, verseRange, referenceVi: reference, statusLabelVi: label, savedOn: new Date().toISOString(), removedFromPack: false };
+        const bible = exists ? latest.bible.filter(value => !match(value, kind)) : [...latest.bible, item];
+        return { ...latest, bible };
+      });
     } catch { setFailed(true); } finally { setBusy(false); }
   }
   return { toggle, busy, failed, saved: Boolean(snapshot.data?.bible.some(item => match(item, 'bookmark'))),
     highlighted: Boolean(snapshot.data?.bible.some(item => match(item, 'highlight'))) };
+}
+
+export function useBibleReadingPosition(bookId: string, title: string | undefined, chapter: number, verse: number | undefined) {
+  const { saved } = useRepositories();
+  const [failed, setFailed] = useState(false);
+  const record = useCallback(async (number: number) => {
+    if (!bookId || !title || !Number.isInteger(chapter) || chapter < 1 || !Number.isInteger(number) || number < 1) return;
+    try {
+      await saved.update(previous => ({ ...previous, readingPosition: { sample: true, bookId, bookNameVi: title,
+        chapter, verse: number, labelVi: `${title} ${chapter},${number}`, updatedAt: new Date().toISOString() } }));
+      setFailed(false);
+    } catch { setFailed(true); }
+  }, [saved, bookId, title, chapter]);
+  useEffect(() => {
+    let active = true;
+    void Promise.resolve().then(() => { if (active && verse !== undefined) return record(verse); });
+    return () => { active = false; };
+  }, [record, verse]);
+  return { record, failed };
 }

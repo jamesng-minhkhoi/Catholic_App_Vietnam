@@ -9,6 +9,8 @@ import { DayCell } from '@/components/day-cell';
 import { ReadingText } from '@/components/reading-text';
 import { FeastCard } from '@/components/feast-card';
 
+jest.mock('expo-router', () => ({ useIsFocused: () => true }));
+
 jest.mock('react-native-reanimated', () => {
   const { View, Text } = jest.requireActual<typeof import('react-native')>('react-native');
   const Animated = { View, Text, createAnimatedComponent: (component: unknown) => component };

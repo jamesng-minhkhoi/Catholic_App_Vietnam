@@ -22,12 +22,12 @@ export default function SourcesScreen() {
   ];
   return <PageFrame>
     <TopBar insetByParent backLabel={common.back} onBack={back} />
-    <AppText type="title" role="header">{sources.title}</AppText>
+    <AppText type="title" role="header">{sources.shortTitle}</AppText>
     {result.status === 'loading' ? <Spinner /> : !result.data ? <Empty icon="info" title={source.sourceNotFound} /> :
       <ScrollList variant="reading" data={sections} bottomInset="none" renderItem={section => <Stack gap="s8" padY="s12">
         <SectionHeading title={section.title} />
         <Group>{result.data?.items.filter(item => item.group === section.key).map(item => <Row key={item.id}
-          label={item.titleVi} detail={item.rightsStatusVi} divider onPress={() => router.push({ pathname: '/source/[id]', params: { id: item.id } })} />)}</Group>
+          label={item.titleVi} value={item.editionVi} spokenLabel={`${item.titleVi}, ${item.editionVi}, ${item.rightsStatusVi}`} divider onPress={() => router.push({ pathname: '/source/[id]', params: { id: item.id } })} />)}</Group>
       </Stack>} footer={<Stack gap="s12" padY="s16">
         <AppText tone="textQuiet">{result.data.independenceNoticeVi}</AppText>
         <Row label={sources.reportIssue} icon="feedback" onPress={() => router.push('/feedback')} />

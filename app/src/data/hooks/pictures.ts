@@ -14,6 +14,8 @@ export function dayFocal(asset?: string | null) {
 }
 
 const pictures = new Map<string, number>([
+  ['places/church-standin', require('../../../assets/photos/church-standin.webp')],
+  ['feasts/me-thien-chua-square.webp', require('../../../assets/photos/feast-mary-square.webp')],
   ['places/night-light-standin', require('../../../assets/photos/night-light-standin.webp')],
   [churchField, require('../../../assets/photos/hero.jpg')],
   ['feasts/giang-sinh-square.webp', require('../../../assets/photos/thumb-nativity.jpg')],

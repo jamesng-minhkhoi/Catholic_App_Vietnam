@@ -34,8 +34,8 @@ export default function BibleScreen() {
         <PhotoHeader variant="day" label={tabs.bible} title={tabs.bible} source={picture('places/night-light-standin')}>
           <SearchField value="" onChangeText={query => router.push({ pathname: '/bible/search', params: { query } })}
             placeholder={bible.searchPlaceholder} clearLabel={common.clearSearch} />
-          {position && <HeroContinueRow label={bible.continueFromVerse(position.verse)} title={position.bookNameVi}
-            subtitle={position.labelVi} onPress={() => router.push({ pathname: '/bible/[book]/[chapter]',
+          {position && <HeroContinueRow label={bible.continueFromVerse(position.verse)} title={`${position.bookNameVi} ${position.chapter}`}
+            subtitle={bible.continueFromVerse(position.verse)} onPress={() => router.push({ pathname: '/bible/[book]/[chapter]',
               params: { book: position.bookId, chapter: String(position.chapter), verse: String(position.verse) } })} />}
         </PhotoHeader>
         <WhiteSheet>
@@ -44,8 +44,8 @@ export default function BibleScreen() {
             {catalog.status === 'loading' ? <Spinner /> : null}
             {catalog.status === 'error' ? <Empty icon="book-open" title={common.actionFailed} /> : null}
             {books.length > 0 && <Group>{books.map((book, index) => <Row key={book.id} label={book.nameVi}
-              detail={bible.chaptersVoice(book.chapters)} divider={index < books.length - 1}
-              value={book.downloaded ? undefined : common.unlicensedText} onPress={() => router.push({ pathname: '/bible/[book]', params: { book: book.id } })} />)}</Group>}
+              spokenLabel={`${book.nameVi}, ${bible.chaptersVoice(book.chapters)}`} divider={index < books.length - 1}
+              value={book.downloaded ? String(book.chapters) : common.unlicensedText} onPress={() => router.push({ pathname: '/bible/[book]', params: { book: book.id } })} />)}</Group>}
           </Stack>
         </WhiteSheet>
       </>} />

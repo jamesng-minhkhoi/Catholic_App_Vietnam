@@ -59,7 +59,7 @@ test('bookmark survives reopening and a failed removal keeps it saved', async ()
   expect(await repositories.saved.getSaved()).toMatchObject(original);
   await screen.unmount();
   await render(reader);
-  jest.spyOn(repositories.saved, 'replace').mockRejectedValue(new Error());
+  jest.spyOn(repositories.saved, 'update').mockRejectedValue(new Error());
   await press('đã lưu');
   expect(screen.getByText('Không thực hiện được, thử lại')).toBeOnTheScreen();
   expect(screen.getByRole('button', { name: 'đã lưu' })).toBeOnTheScreen();

@@ -1,6 +1,7 @@
 import { LabelValue } from '@/primitives/parts/label-value';
 import { AppText } from '@/primitives/app-text';
 import { Icon, type IconName } from '@/primitives/icon';
+import { EditableSwitchRow } from '@/primitives/parts/editable-switch-row';
 import { Box } from '@/primitives/parts/box';
 import { FlagGlyph } from '@/primitives/parts/flag-glyph';
 import { RaisedSurface } from '@/primitives/parts/raised-surface';
@@ -23,21 +24,16 @@ export type RowProps = {
   onPress?: () => void; showChevron?: boolean; spokenLabel?: string;
   divider?: boolean; onGlass?: boolean;
 };
-
-
 function ignoreSwitch() {}
-
 function roleFor(variant: RowVariant) {
   if (variant === 'switch') return 'switch' as const;
   if (variant === 'choice') return 'radio' as const;
   return 'button' as const;
 }
-
 function checkedFor(variant: RowVariant, chosen?: boolean, switchValue?: boolean) {
   if (variant === 'switch') return Boolean(switchValue);
   return variant === 'choice' ? Boolean(chosen) : undefined;
 }
-
 function styleFor(theme: Theme, tall: boolean, divider: boolean | undefined) {
   return {
     minHeight: tall ? theme.size.rowTallMin : theme.size.rowMin,
@@ -49,11 +45,9 @@ function styleFor(theme: Theme, tall: boolean, divider: boolean | undefined) {
     borderBottomColor: theme.color.divider,
   };
 }
-
 function switchFor(props: RowProps) {
   return () => props.onSwitchChange?.(!props.switchValue);
 }
-
 function switchAccessory(props: RowProps) {
   const onValueChange = props.onSwitchChange ?? ignoreSwitch;
   return (
@@ -63,12 +57,10 @@ function switchAccessory(props: RowProps) {
     </Box>
   );
 }
-
 function languageFlag(variant: RowVariant, flag?: string) {
   if (variant !== 'language' || !flag) return null;
   return <FlagGlyph flag={flag} />;
 }
-
 function accessoryFor(props: RowProps, value: React.ReactNode, chevron: boolean) {
   const { variant = 'link', loading, chosen, flag } = props;
   if (loading) return <Spinner active />;
@@ -82,11 +74,9 @@ function accessoryFor(props: RowProps, value: React.ReactNode, chevron: boolean)
     </Stack>
   );
 }
-
 function shownValue({ loading, variant, value }: RowProps) {
   return loading || variant === 'choice' || variant === 'switch' ? undefined : value;
 }
-
 function contentFor(props: RowProps, quiet: ColorName, chevron: boolean) {
   const value = shownValue(props);
   const showFlagLeft = props.flag && props.variant !== 'language';
@@ -102,7 +92,6 @@ function contentFor(props: RowProps, quiet: ColorName, chevron: boolean) {
     </>
   );
 }
-
 function valueRow(props: RowProps, quiet: ColorName, chevron: boolean, label: string) {
   return (
     <Box direction="row" align="center" gap="row" padY="s8" accessible accessibilityLabel={label}
@@ -111,17 +100,18 @@ function valueRow(props: RowProps, quiet: ColorName, chevron: boolean, label: st
     </Box>
   );
 }
-
 function chevronFor(variant: RowVariant, showChevron?: boolean) {
   if (showChevron !== undefined) return showChevron;
   return variant === 'link' || variant === 'language';
+}
+function editableSwitch(props: RowProps) {
+  return props.variant === 'switch' && props.onPress ? <EditableSwitchRow {...props} onPress={props.onPress} /> : null;
 }
 
 export function Row(props: RowProps) {
   const { variant = 'link', detail, value, showChevron } = props;
   const theme = useTheme();
   const quiet: ColorName = props.onGlass ? 'textQuietOnGlass' : 'textQuiet';
-  const tappable = variant !== 'value';
   const baseLabel = props.spokenLabel ?? spoken(props.label, value, detail);
   const tap = useTappable({
     label: baseLabel,
@@ -133,7 +123,9 @@ export function Row(props: RowProps) {
   });
   const chevron = chevronFor(variant, showChevron);
 
-  if (!tappable) return valueRow(props, quiet, chevron, baseLabel);
+  const editable = editableSwitch(props);
+  if (editable) return editable;
+  if (variant === 'value') return valueRow(props, quiet, chevron, baseLabel);
 
   return (
     <RaisedSurface

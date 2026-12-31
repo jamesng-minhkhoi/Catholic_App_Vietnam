@@ -12,7 +12,7 @@ import { Stack } from '@/primitives/stack';
 export default function SettingsChoiceScreen() {
   const { choice } = useLocalSearchParams<{ choice: string }>();
   const words = useWords();
-  const { common, settings, diocesePicker, language, textSize } = words;
+  const { common, settings, diocesePicker, language, textSize, e1 } = words;
   const prefs = usePreferences();
   const back = () => router.canGoBack() ? router.back() : router.replace('/settings');
   const title = { language: settings.language, theme: settings.pageColor, translation: settings.bibleTranslation, diocese: settings.diocese }[choice] ?? settings.title;
@@ -21,8 +21,8 @@ export default function SettingsChoiceScreen() {
     <TopBar insetByParent backLabel={common.back} onBack={back} />
     <Stack gap="s20"><AppText type="title" role="header">{title}</AppText>
       {choice === 'language' ? <Stack gap="s12"><Group>
-        <Row variant="choice" label={common.languageVietnamese} chosen={prefs.language === 'vi'} divider onPress={() => prefs.update({ language: 'vi' })} />
-        <Row variant="choice" label={common.languageEnglish} chosen={prefs.language === 'en'} onPress={() => prefs.update({ language: 'en' })} />
+        <Row variant="choice" flag={e1.vietnamFlag} label={common.languageVietnamese} chosen={prefs.language === 'vi'} divider onPress={() => prefs.update({ language: 'vi' })} />
+        <Row variant="choice" flag={e1.englishFlag} label={common.languageEnglish} chosen={prefs.language === 'en'} onPress={() => prefs.update({ language: 'en' })} />
       </Group><AppText tone="textQuiet">{language.note}</AppText></Stack> : choice === 'theme' ? <Group>{themes.map(option => <Row key={option.key} variant="choice" label={option.title}
         chosen={prefs.theme === option.key} onPress={() => prefs.update({ theme: option.key })} divider />)}</Group> : choice === 'diocese' ?
         <Stack gap="s12"><Group><Row variant="value" label={settings.generalCalendar} /></Group><AppText>{diocesePicker.note}</AppText></Stack> :
