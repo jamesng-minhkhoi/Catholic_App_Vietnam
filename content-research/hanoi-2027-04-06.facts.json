@@ -1,0 +1,1605 @@
+{
+  "schema": "research.calendar-facts.v1",
+  "production_approved": false,
+  "jurisdiction": "VN-Hanoi",
+  "source_urls": [
+    "https://www.tonggiaophanhanoi.org/thang-tu-2027/",
+    "https://www.tonggiaophanhanoi.org/thang-nam-2027/",
+    "https://www.tonggiaophanhanoi.org/thang-sau-2027/"
+  ],
+  "source_checked_on": "2026-12-31",
+  "coverage_start": "2027-04-01",
+  "coverage_end": "2027-06-30",
+  "liturgical_sunday_cycle": "B",
+  "weekday_cycle": "I",
+  "note": "Independently normalized calendar metadata and scripture reference identifiers only. No scripture text, other source prose, contact details, or images. References are incomplete (including most psalms), variants are not authoritative defaults. All records require local independent review and production rights clearance.",
+  "cross_check": {
+    "source_url": "https://www.usccb.org/resources/2027cal.pdf",
+    "jurisdiction": "US",
+    "scope": "General Roman principal dates as reference; no local Hanoi rank/obligation/variant inference."
+  },
+  "items": [
+    {
+      "date": "2027-04-01",
+      "lunar_day": 25,
+      "lunar_month": 2,
+      "season": "easter",
+      "observed_rank": "easter_octave",
+      "observed_color": "white",
+      "celebration_id": "easter-octave-thursday",
+      "source_references": [
+        "Acts.3.11-26",
+        "Luke.24.35-48"
+      ],
+      "source_url": "https://www.tonggiaophanhanoi.org/thang-tu-2027/",
+      "review_status": "single-source-unreviewed",
+      "obligation": null
+    },
+    {
+      "date": "2027-04-02",
+      "lunar_day": 26,
+      "lunar_month": 2,
+      "season": "easter",
+      "observed_rank": "easter_octave",
+      "observed_color": "white",
+      "celebration_id": "easter-octave-friday",
+      "source_references": [
+        "Acts.4.1-12",
+        "John.21.1-14"
+      ],
+      "source_url": "https://www.tonggiaophanhanoi.org/thang-tu-2027/",
+      "review_status": "single-source-unreviewed",
+      "obligation": null
+    },
+    {
+      "date": "2027-04-03",
+      "lunar_day": 27,
+      "lunar_month": 2,
+      "season": "easter",
+      "observed_rank": "easter_octave",
+      "observed_color": "white",
+      "celebration_id": "easter-octave-saturday",
+      "source_references": [
+        "Acts.4.13-21",
+        "Mark.16.9-15"
+      ],
+      "source_url": "https://www.tonggiaophanhanoi.org/thang-tu-2027/",
+      "review_status": "single-source-unreviewed",
+      "obligation": null
+    },
+    {
+      "date": "2027-04-04",
+      "lunar_day": 28,
+      "lunar_month": 2,
+      "season": "easter",
+      "observed_rank": "sunday",
+      "observed_color": "white",
+      "celebration_id": "easter-sunday-2",
+      "source_references": [
+        "Acts.4.32-35",
+        "1John.5.1-6",
+        "John.20.19-31"
+      ],
+      "source_url": "https://www.tonggiaophanhanoi.org/thang-tu-2027/",
+      "review_status": "single-source-unreviewed",
+      "obligation": null
+    },
+    {
+      "date": "2027-04-05",
+      "lunar_day": 29,
+      "lunar_month": 2,
+      "season": "easter",
+      "observed_rank": "solemnity",
+      "observed_color": "white",
+      "celebration_id": "annunciation-transferred",
+      "source_references": [
+        "Isa.7.10-14",
+        "Heb.10.4-10",
+        "Luke.1.26-38"
+      ],
+      "source_url": "https://www.tonggiaophanhanoi.org/thang-tu-2027/",
+      "review_status": "variant-review",
+      "obligation": null,
+      "review_note": "Annunciation solemnity observed on April 5 in local calendar; not March 25."
+    },
+    {
+      "date": "2027-04-06",
+      "lunar_day": 30,
+      "lunar_month": 2,
+      "season": "easter",
+      "observed_rank": null,
+      "observed_color": "white",
+      "celebration_id": "easter-week-2",
+      "source_references": [
+        "Acts.4.32-37",
+        "John.3.7-15"
+      ],
+      "source_url": "https://www.tonggiaophanhanoi.org/thang-tu-2027/",
+      "review_status": "conflict",
+      "obligation": null,
+      "review_note": "Source mentions local Paul Le Bao Tinh memorial or feast but explicit rank weekday. Do not select local celebration automatically."
+    },
+    {
+      "date": "2027-04-07",
+      "lunar_day": 1,
+      "lunar_month": 3,
+      "season": "easter",
+      "observed_rank": null,
+      "observed_color": "white",
+      "celebration_id": "easter-week-2",
+      "source_references": [
+        "Acts.5.17-26",
+        "John.3.16-21"
+      ],
+      "source_url": "https://www.tonggiaophanhanoi.org/thang-tu-2027/",
+      "review_status": "conflict",
+      "obligation": null,
+      "review_note": "Memorial title and explicit weekday rank disagree; resolve before publication."
+    },
+    {
+      "date": "2027-04-08",
+      "lunar_day": 2,
+      "lunar_month": 3,
+      "season": "easter",
+      "observed_rank": "weekday",
+      "observed_color": "white",
+      "celebration_id": "easter-week-2",
+      "source_references": [
+        "Acts.5.27-33",
+        "John.3.31-36"
+      ],
+      "source_url": "https://www.tonggiaophanhanoi.org/thang-tu-2027/",
+      "review_status": "single-source-unreviewed",
+      "obligation": null
+    },
+    {
+      "date": "2027-04-09",
+      "lunar_day": 3,
+      "lunar_month": 3,
+      "season": "easter",
+      "observed_rank": "weekday",
+      "observed_color": "white",
+      "celebration_id": "easter-week-2",
+      "source_references": [
+        "Acts.5.34-42",
+        "John.6.1-15"
+      ],
+      "source_url": "https://www.tonggiaophanhanoi.org/thang-tu-2027/",
+      "review_status": "single-source-unreviewed",
+      "obligation": null
+    },
+    {
+      "date": "2027-04-10",
+      "lunar_day": 4,
+      "lunar_month": 3,
+      "season": "easter",
+      "observed_rank": "weekday",
+      "observed_color": "white",
+      "celebration_id": "easter-week-2",
+      "source_references": [
+        "Acts.6.1-7",
+        "John.6.16-21"
+      ],
+      "source_url": "https://www.tonggiaophanhanoi.org/thang-tu-2027/",
+      "review_status": "single-source-unreviewed",
+      "obligation": null
+    },
+    {
+      "date": "2027-04-11",
+      "lunar_day": 5,
+      "lunar_month": 3,
+      "season": "easter",
+      "observed_rank": "sunday",
+      "observed_color": "white",
+      "celebration_id": "easter-sunday-3",
+      "source_references": [
+        "Acts.3.13-15,17-19",
+        "1John.2.1-5a",
+        "Luke.24.35-48"
+      ],
+      "source_url": "https://www.tonggiaophanhanoi.org/thang-tu-2027/",
+      "review_status": "single-source-unreviewed",
+      "obligation": null
+    },
+    {
+      "date": "2027-04-12",
+      "lunar_day": 6,
+      "lunar_month": 3,
+      "season": "easter",
+      "observed_rank": "weekday",
+      "observed_color": "white",
+      "celebration_id": "easter-week-3",
+      "source_references": [
+        "Acts.6.8-15",
+        "John.6.22-29"
+      ],
+      "source_url": "https://www.tonggiaophanhanoi.org/thang-tu-2027/",
+      "review_status": "single-source-unreviewed",
+      "obligation": null
+    },
+    {
+      "date": "2027-04-13",
+      "lunar_day": 7,
+      "lunar_month": 3,
+      "season": "easter",
+      "observed_rank": "weekday",
+      "observed_color": "white",
+      "celebration_id": "easter-week-3",
+      "source_references": [
+        "Acts.7.51-59",
+        "John.6.30-35"
+      ],
+      "source_url": "https://www.tonggiaophanhanoi.org/thang-tu-2027/",
+      "review_status": "single-source-unreviewed",
+      "obligation": null
+    },
+    {
+      "date": "2027-04-14",
+      "lunar_day": 8,
+      "lunar_month": 3,
+      "season": "easter",
+      "observed_rank": "weekday",
+      "observed_color": "white",
+      "celebration_id": "easter-week-3",
+      "source_references": [
+        "Acts.8.1-8",
+        "John.6.35-40"
+      ],
+      "source_url": "https://www.tonggiaophanhanoi.org/thang-tu-2027/",
+      "review_status": "single-source-unreviewed",
+      "obligation": null
+    },
+    {
+      "date": "2027-04-15",
+      "lunar_day": 9,
+      "lunar_month": 3,
+      "season": "easter",
+      "observed_rank": "weekday",
+      "observed_color": "white",
+      "celebration_id": "easter-week-3",
+      "source_references": [
+        "Acts.8.26-40",
+        "John.6.44-51"
+      ],
+      "source_url": "https://www.tonggiaophanhanoi.org/thang-tu-2027/",
+      "review_status": "single-source-unreviewed",
+      "obligation": null
+    },
+    {
+      "date": "2027-04-16",
+      "lunar_day": 10,
+      "lunar_month": 3,
+      "season": "easter",
+      "observed_rank": "weekday",
+      "observed_color": "white",
+      "celebration_id": "easter-week-3",
+      "source_references": [
+        "Acts.9.1-20",
+        "John.6.52-59"
+      ],
+      "source_url": "https://www.tonggiaophanhanoi.org/thang-tu-2027/",
+      "review_status": "single-source-unreviewed",
+      "obligation": null
+    },
+    {
+      "date": "2027-04-17",
+      "lunar_day": 11,
+      "lunar_month": 3,
+      "season": "easter",
+      "observed_rank": "weekday",
+      "observed_color": "white",
+      "celebration_id": "easter-week-3",
+      "source_references": [
+        "Acts.9.31-42",
+        "John.6.61-70"
+      ],
+      "source_url": "https://www.tonggiaophanhanoi.org/thang-tu-2027/",
+      "review_status": "single-source-unreviewed",
+      "obligation": null
+    },
+    {
+      "date": "2027-04-18",
+      "lunar_day": 12,
+      "lunar_month": 3,
+      "season": "easter",
+      "observed_rank": "sunday",
+      "observed_color": "white",
+      "celebration_id": "easter-sunday-4",
+      "source_references": [
+        "Acts.4.8-12",
+        "1John.3.1-2",
+        "John.10.11-18"
+      ],
+      "source_url": "https://www.tonggiaophanhanoi.org/thang-tu-2027/",
+      "review_status": "single-source-unreviewed",
+      "obligation": null
+    },
+    {
+      "date": "2027-04-19",
+      "lunar_day": 13,
+      "lunar_month": 3,
+      "season": "easter",
+      "observed_rank": "weekday",
+      "observed_color": "white",
+      "celebration_id": "easter-week-4",
+      "source_references": [
+        "Acts.11.1-18",
+        "John.10.1-10"
+      ],
+      "source_url": "https://www.tonggiaophanhanoi.org/thang-tu-2027/",
+      "review_status": "single-source-unreviewed",
+      "obligation": null
+    },
+    {
+      "date": "2027-04-20",
+      "lunar_day": 14,
+      "lunar_month": 3,
+      "season": "easter",
+      "observed_rank": "weekday",
+      "observed_color": "white",
+      "celebration_id": "easter-week-4",
+      "source_references": [
+        "Acts.11.19-26",
+        "John.10.22-30"
+      ],
+      "source_url": "https://www.tonggiaophanhanoi.org/thang-tu-2027/",
+      "review_status": "single-source-unreviewed",
+      "obligation": null
+    },
+    {
+      "date": "2027-04-21",
+      "lunar_day": 15,
+      "lunar_month": 3,
+      "season": "easter",
+      "observed_rank": "weekday",
+      "observed_color": "white",
+      "celebration_id": "easter-week-4",
+      "source_references": [
+        "Acts.12.24-13.5a",
+        "John.12.44-50"
+      ],
+      "source_url": "https://www.tonggiaophanhanoi.org/thang-tu-2027/",
+      "review_status": "single-source-unreviewed",
+      "obligation": null
+    },
+    {
+      "date": "2027-04-22",
+      "lunar_day": 16,
+      "lunar_month": 3,
+      "season": "easter",
+      "observed_rank": "weekday",
+      "observed_color": "white",
+      "celebration_id": "easter-week-4",
+      "source_references": [
+        "Acts.13.13-25",
+        "John.13.16-20"
+      ],
+      "source_url": "https://www.tonggiaophanhanoi.org/thang-tu-2027/",
+      "review_status": "single-source-unreviewed",
+      "obligation": null
+    },
+    {
+      "date": "2027-04-23",
+      "lunar_day": 17,
+      "lunar_month": 3,
+      "season": "easter",
+      "observed_rank": "weekday",
+      "observed_color": "white",
+      "celebration_id": "easter-week-4",
+      "source_references": [
+        "Acts.13.26-33",
+        "John.14.1-6"
+      ],
+      "source_url": "https://www.tonggiaophanhanoi.org/thang-tu-2027/",
+      "review_status": "single-source-unreviewed",
+      "obligation": null
+    },
+    {
+      "date": "2027-04-24",
+      "lunar_day": 18,
+      "lunar_month": 3,
+      "season": "easter",
+      "observed_rank": "weekday",
+      "observed_color": "white",
+      "celebration_id": "easter-week-4",
+      "source_references": [
+        "Acts.13.44-52",
+        "John.14.7-14"
+      ],
+      "source_url": "https://www.tonggiaophanhanoi.org/thang-tu-2027/",
+      "review_status": "single-source-unreviewed",
+      "obligation": null
+    },
+    {
+      "date": "2027-04-25",
+      "lunar_day": 19,
+      "lunar_month": 3,
+      "season": "easter",
+      "observed_rank": "sunday",
+      "observed_color": "white",
+      "celebration_id": "easter-sunday-5",
+      "source_references": [
+        "Acts.9.26-31",
+        "1John.3.18-24",
+        "John.15.1-8"
+      ],
+      "source_url": "https://www.tonggiaophanhanoi.org/thang-tu-2027/",
+      "review_status": "single-source-unreviewed",
+      "obligation": null
+    },
+    {
+      "date": "2027-04-26",
+      "lunar_day": 20,
+      "lunar_month": 3,
+      "season": "easter",
+      "observed_rank": "weekday",
+      "observed_color": "white",
+      "celebration_id": "easter-week-5",
+      "source_references": [
+        "Acts.14.5-17",
+        "John.14.21-26"
+      ],
+      "source_url": "https://www.tonggiaophanhanoi.org/thang-tu-2027/",
+      "review_status": "single-source-unreviewed",
+      "obligation": null
+    },
+    {
+      "date": "2027-04-27",
+      "lunar_day": 21,
+      "lunar_month": 3,
+      "season": "easter",
+      "observed_rank": "memorial",
+      "observed_color": "red",
+      "celebration_id": "lawrence-nguyen-van-huong",
+      "source_references": [
+        "Acts.14.18-27",
+        "John.14.27-31a"
+      ],
+      "source_url": "https://www.tonggiaophanhanoi.org/thang-tu-2027/",
+      "review_status": "variant-review",
+      "obligation": null,
+      "review_note": "Source rank memorial but alternative feast is mentioned; retain observed rank, resolve local scope."
+    },
+    {
+      "date": "2027-04-28",
+      "lunar_day": 22,
+      "lunar_month": 3,
+      "season": "easter",
+      "observed_rank": "memorial",
+      "observed_color": "red",
+      "celebration_id": "peter-nguyen-van-hieu-companions",
+      "source_references": [
+        "Acts.15.1-6",
+        "John.15.1-8"
+      ],
+      "source_url": "https://www.tonggiaophanhanoi.org/thang-tu-2027/",
+      "review_status": "variant-review",
+      "obligation": null,
+      "review_note": "Other optional saints noted; local memorial or feast scope needs review."
+    },
+    {
+      "date": "2027-04-29",
+      "lunar_day": 23,
+      "lunar_month": 3,
+      "season": "easter",
+      "observed_rank": "memorial",
+      "observed_color": "white",
+      "celebration_id": "catherine-of-siena",
+      "source_references": [
+        "Acts.15.7-21",
+        "John.15.9-11"
+      ],
+      "source_url": "https://www.tonggiaophanhanoi.org/thang-tu-2027/",
+      "review_status": "single-source-unreviewed",
+      "obligation": null
+    },
+    {
+      "date": "2027-04-30",
+      "lunar_day": 24,
+      "lunar_month": 3,
+      "season": "easter",
+      "observed_rank": "memorial",
+      "observed_color": "red",
+      "celebration_id": "jean-louis-bonnard",
+      "source_references": [
+        "Acts.15.22-31",
+        "John.15.12-17"
+      ],
+      "source_url": "https://www.tonggiaophanhanoi.org/thang-tu-2027/",
+      "review_status": "variant-review",
+      "obligation": null,
+      "review_note": "Source rank memorial; alternative feast mentioned."
+    },
+    {
+      "date": "2027-05-01",
+      "lunar_day": 25,
+      "lunar_month": 3,
+      "season": "easter",
+      "observed_rank": null,
+      "observed_color": "white",
+      "celebration_id": "hanoi-cathedral-dedication-anniversary",
+      "source_references": [],
+      "source_url": "https://www.tonggiaophanhanoi.org/thang-nam-2027/",
+      "review_status": "conflict",
+      "obligation": null,
+      "review_note": "Cathedral anniversary solemnity for cathedral and feast elsewhere indicated; explicit memorial rank differs. Joseph Worker is conditional by local patron/title. Do not assign a universal default.",
+      "reading_variants": [
+        {
+          "id": "cathedral-dedication",
+          "references": [
+            "Ezek.47.1-2,8-9,12",
+            "John.2.13-22"
+          ],
+          "observed_rank": "solemnity-or-feast",
+          "observed_color": "white"
+        },
+        {
+          "id": "cathedral-dedication-first-reading-option",
+          "references": [
+            "1Cor.3.9b-11,16-17"
+          ]
+        },
+        {
+          "id": "joseph-worker",
+          "references": [
+            "Gen.1.26-2.3",
+            "Matt.13.54-58"
+          ],
+          "observed_color": "white"
+        },
+        {
+          "id": "joseph-worker-first-reading-option",
+          "references": [
+            "Col.3.14-15,17,23-24"
+          ]
+        }
+      ]
+    },
+    {
+      "date": "2027-05-02",
+      "lunar_day": 26,
+      "lunar_month": 3,
+      "season": "easter",
+      "observed_rank": "sunday",
+      "observed_color": "white",
+      "celebration_id": "easter-sunday-6",
+      "source_references": [
+        "Acts.10.25-26,34-35,44-48",
+        "1John.4.7-10",
+        "John.15.9-17"
+      ],
+      "source_url": "https://www.tonggiaophanhanoi.org/thang-nam-2027/",
+      "review_status": "single-source-unreviewed",
+      "obligation": null
+    },
+    {
+      "date": "2027-05-03",
+      "lunar_day": 27,
+      "lunar_month": 3,
+      "season": "easter",
+      "observed_rank": "feast",
+      "observed_color": "red",
+      "celebration_id": "philip-and-james-apostles",
+      "source_references": [
+        "1Cor.15.1-8",
+        "John.14.6-14"
+      ],
+      "source_url": "https://www.tonggiaophanhanoi.org/thang-nam-2027/",
+      "review_status": "single-source-unreviewed",
+      "obligation": null
+    },
+    {
+      "date": "2027-05-04",
+      "lunar_day": 28,
+      "lunar_month": 3,
+      "season": "easter",
+      "observed_rank": "weekday",
+      "observed_color": "white",
+      "celebration_id": "easter-week-6",
+      "source_references": [
+        "Acts.16.22-34",
+        "John.16.5b-11"
+      ],
+      "source_url": "https://www.tonggiaophanhanoi.org/thang-nam-2027/",
+      "review_status": "single-source-unreviewed",
+      "obligation": null
+    },
+    {
+      "date": "2027-05-05",
+      "lunar_day": 29,
+      "lunar_month": 3,
+      "season": "easter",
+      "observed_rank": "weekday",
+      "observed_color": "white",
+      "celebration_id": "easter-week-6",
+      "source_references": [
+        "Acts.17.15,22-18.1",
+        "John.16.12-15"
+      ],
+      "source_url": "https://www.tonggiaophanhanoi.org/thang-nam-2027/",
+      "review_status": "single-source-unreviewed",
+      "obligation": null
+    },
+    {
+      "date": "2027-05-06",
+      "lunar_day": 1,
+      "lunar_month": 4,
+      "season": "easter",
+      "observed_rank": "solemnity",
+      "observed_color": "white",
+      "celebration_id": "ascension",
+      "source_references": [
+        "Acts.1.1-11",
+        "Eph.1.17-23",
+        "Mark.16.15-20"
+      ],
+      "source_url": "https://www.tonggiaophanhanoi.org/thang-nam-2027/",
+      "review_status": "single-source-unreviewed",
+      "obligation": null
+    },
+    {
+      "date": "2027-05-07",
+      "lunar_day": 2,
+      "lunar_month": 4,
+      "season": "easter",
+      "observed_rank": "weekday",
+      "observed_color": "white",
+      "celebration_id": "easter-week-6",
+      "source_references": [
+        "Acts.18.9-18",
+        "John.16.20-23a"
+      ],
+      "source_url": "https://www.tonggiaophanhanoi.org/thang-nam-2027/",
+      "review_status": "single-source-unreviewed",
+      "obligation": null
+    },
+    {
+      "date": "2027-05-08",
+      "lunar_day": 3,
+      "lunar_month": 4,
+      "season": "easter",
+      "observed_rank": "weekday",
+      "observed_color": "white",
+      "celebration_id": "easter-week-6",
+      "source_references": [
+        "Acts.18.23-28",
+        "John.16.23b-28"
+      ],
+      "source_url": "https://www.tonggiaophanhanoi.org/thang-nam-2027/",
+      "review_status": "single-source-unreviewed",
+      "obligation": null
+    },
+    {
+      "date": "2027-05-09",
+      "lunar_day": 4,
+      "lunar_month": 4,
+      "season": "easter",
+      "observed_rank": "sunday",
+      "observed_color": "white",
+      "celebration_id": "easter-sunday-7",
+      "source_references": [
+        "Acts.1.15-17,20a,20c-26",
+        "1John.4.11-16",
+        "John.17.11b-19"
+      ],
+      "source_url": "https://www.tonggiaophanhanoi.org/thang-nam-2027/",
+      "review_status": "single-source-unreviewed",
+      "obligation": null
+    },
+    {
+      "date": "2027-05-10",
+      "lunar_day": 5,
+      "lunar_month": 4,
+      "season": "easter",
+      "observed_rank": "weekday",
+      "observed_color": "white",
+      "celebration_id": "easter-week-7",
+      "source_references": [
+        "Acts.19.1-8",
+        "John.16.29-33"
+      ],
+      "source_url": "https://www.tonggiaophanhanoi.org/thang-nam-2027/",
+      "review_status": "single-source-unreviewed",
+      "obligation": null
+    },
+    {
+      "date": "2027-05-11",
+      "lunar_day": 6,
+      "lunar_month": 4,
+      "season": "easter",
+      "observed_rank": "weekday",
+      "observed_color": "white",
+      "celebration_id": "easter-week-7",
+      "source_references": [
+        "Acts.20.17-27",
+        "John.17.1-11a"
+      ],
+      "source_url": "https://www.tonggiaophanhanoi.org/thang-nam-2027/",
+      "review_status": "single-source-unreviewed",
+      "obligation": null
+    },
+    {
+      "date": "2027-05-12",
+      "lunar_day": 7,
+      "lunar_month": 4,
+      "season": "easter",
+      "observed_rank": "weekday",
+      "observed_color": "white",
+      "celebration_id": "easter-week-7",
+      "source_references": [
+        "Acts.20.28-38",
+        "John.17.11b-19"
+      ],
+      "source_url": "https://www.tonggiaophanhanoi.org/thang-nam-2027/",
+      "review_status": "single-source-unreviewed",
+      "obligation": null
+    },
+    {
+      "date": "2027-05-13",
+      "lunar_day": 8,
+      "lunar_month": 4,
+      "season": "easter",
+      "observed_rank": "weekday",
+      "observed_color": "white",
+      "celebration_id": "easter-week-7",
+      "source_references": [
+        "Acts.22.30",
+        "Acts.23.6-11",
+        "John.17.20-26"
+      ],
+      "source_url": "https://www.tonggiaophanhanoi.org/thang-nam-2027/",
+      "review_status": "single-source-unreviewed",
+      "obligation": null
+    },
+    {
+      "date": "2027-05-14",
+      "lunar_day": 9,
+      "lunar_month": 4,
+      "season": "easter",
+      "observed_rank": "feast",
+      "observed_color": "red",
+      "celebration_id": "matthias",
+      "source_references": [
+        "Acts.1.15-17,20-26",
+        "John.15.9-17"
+      ],
+      "source_url": "https://www.tonggiaophanhanoi.org/thang-nam-2027/",
+      "review_status": "single-source-unreviewed",
+      "obligation": null
+    },
+    {
+      "date": "2027-05-15",
+      "lunar_day": 10,
+      "lunar_month": 4,
+      "season": "easter",
+      "observed_rank": null,
+      "observed_color": null,
+      "celebration_id": "pentecost-eve",
+      "source_references": [],
+      "source_url": "https://www.tonggiaophanhanoi.org/thang-nam-2027/",
+      "review_status": "variant-review",
+      "obligation": null,
+      "review_note": "Daytime weekday readings and evening Pentecost vigil have separate rank and color; source explicit solemnity and red applies to vigil.",
+      "reading_variants": [
+        {
+          "id": "daytime",
+          "references": [
+            "Acts.28.16-20,30-31",
+            "John.21.20-25"
+          ]
+        },
+        {
+          "id": "pentecost-vigil",
+          "references": [
+            "Exod.19.3-8a,16-20b",
+            "Rom.8.22-27",
+            "John.7.37-39"
+          ],
+          "observed_color": "red",
+          "observed_rank": "solemnity"
+        }
+      ]
+    },
+    {
+      "date": "2027-05-16",
+      "lunar_day": 11,
+      "lunar_month": 4,
+      "season": "easter",
+      "observed_rank": "solemnity",
+      "observed_color": "red",
+      "celebration_id": "pentecost",
+      "source_references": [
+        "Acts.2.1-11",
+        "1Cor.12.3b-7,12-13",
+        "John.20.19-23"
+      ],
+      "source_url": "https://www.tonggiaophanhanoi.org/thang-nam-2027/",
+      "review_status": "single-source-unreviewed",
+      "obligation": null
+    },
+    {
+      "date": "2027-05-17",
+      "lunar_day": 12,
+      "lunar_month": 4,
+      "season": "ordinary",
+      "observed_rank": "memorial",
+      "observed_color": "white",
+      "celebration_id": "mary-mother-of-church",
+      "source_references": [
+        "Gen.3.9-15,20",
+        "Acts.1.12-14",
+        "John.19.25-27"
+      ],
+      "source_url": "https://www.tonggiaophanhanoi.org/thang-nam-2027/",
+      "review_status": "single-source-unreviewed",
+      "obligation": null
+    },
+    {
+      "date": "2027-05-18",
+      "lunar_day": 13,
+      "lunar_month": 4,
+      "season": "ordinary",
+      "observed_rank": "weekday",
+      "observed_color": "green",
+      "celebration_id": "ordinary-week-7",
+      "source_references": [
+        "Sir.2.1-13",
+        "Mark.9.29-36"
+      ],
+      "source_url": "https://www.tonggiaophanhanoi.org/thang-nam-2027/",
+      "review_status": "numbering-review",
+      "obligation": null,
+      "review_note": "Source includes variant numbering; verify edition-specific mapping."
+    },
+    {
+      "date": "2027-05-19",
+      "lunar_day": 14,
+      "lunar_month": 4,
+      "season": "ordinary",
+      "observed_rank": "weekday",
+      "observed_color": "green",
+      "celebration_id": "ordinary-week-7",
+      "source_references": [
+        "Sir.4.12-22",
+        "Mark.9.37-39"
+      ],
+      "source_url": "https://www.tonggiaophanhanoi.org/thang-nam-2027/",
+      "review_status": "numbering-review",
+      "obligation": null,
+      "review_note": "Source includes variant numbering; verify edition-specific mapping."
+    },
+    {
+      "date": "2027-05-20",
+      "lunar_day": 15,
+      "lunar_month": 4,
+      "season": "ordinary",
+      "observed_rank": "weekday",
+      "observed_color": "green",
+      "celebration_id": "ordinary-week-7",
+      "source_references": [
+        "Sir.5.1-10",
+        "Mark.9.40-49"
+      ],
+      "source_url": "https://www.tonggiaophanhanoi.org/thang-nam-2027/",
+      "review_status": "numbering-review",
+      "obligation": null,
+      "review_note": "Source includes variant numbering; verify edition-specific mapping."
+    },
+    {
+      "date": "2027-05-21",
+      "lunar_day": 16,
+      "lunar_month": 4,
+      "season": "ordinary",
+      "observed_rank": "weekday",
+      "observed_color": "green",
+      "celebration_id": "ordinary-week-7",
+      "source_references": [
+        "Sir.6.5-17",
+        "Mark.10.1-12"
+      ],
+      "source_url": "https://www.tonggiaophanhanoi.org/thang-nam-2027/",
+      "review_status": "single-source-unreviewed",
+      "obligation": null
+    },
+    {
+      "date": "2027-05-22",
+      "lunar_day": 17,
+      "lunar_month": 4,
+      "season": "ordinary",
+      "observed_rank": "weekday",
+      "observed_color": "green",
+      "celebration_id": "ordinary-week-7",
+      "source_references": [
+        "Sir.17.1-13",
+        "Mark.10.13-16"
+      ],
+      "source_url": "https://www.tonggiaophanhanoi.org/thang-nam-2027/",
+      "review_status": "numbering-review",
+      "obligation": null,
+      "review_note": "Source includes variant numbering; verify edition-specific mapping."
+    },
+    {
+      "date": "2027-05-23",
+      "lunar_day": 18,
+      "lunar_month": 4,
+      "season": "ordinary",
+      "observed_rank": "solemnity",
+      "observed_color": "white",
+      "celebration_id": "trinity",
+      "source_references": [
+        "Deut.4.32-34,39-40",
+        "Rom.8.14-17",
+        "Matt.28.16-20"
+      ],
+      "source_url": "https://www.tonggiaophanhanoi.org/thang-nam-2027/",
+      "review_status": "single-source-unreviewed",
+      "obligation": null
+    },
+    {
+      "date": "2027-05-24",
+      "lunar_day": 19,
+      "lunar_month": 4,
+      "season": "ordinary",
+      "observed_rank": "weekday",
+      "observed_color": "green",
+      "celebration_id": "ordinary-week-8",
+      "source_references": [
+        "Sir.17.20-28",
+        "Mark.10.17-27"
+      ],
+      "source_url": "https://www.tonggiaophanhanoi.org/thang-nam-2027/",
+      "review_status": "numbering-review",
+      "obligation": null,
+      "review_note": "Source includes variant numbering; verify edition-specific mapping."
+    },
+    {
+      "date": "2027-05-25",
+      "lunar_day": 20,
+      "lunar_month": 4,
+      "season": "ordinary",
+      "observed_rank": null,
+      "observed_color": "red",
+      "celebration_id": "peter-doan-van-van",
+      "source_references": [
+        "Sir.35.1-15",
+        "Mark.10.28-31"
+      ],
+      "source_url": "https://www.tonggiaophanhanoi.org/thang-nam-2027/",
+      "review_status": "conflict",
+      "obligation": null,
+      "review_note": "Explicit rank memorial or feast; unresolved local applicability. Edition numbering variants also need review."
+    },
+    {
+      "date": "2027-05-26",
+      "lunar_day": 21,
+      "lunar_month": 4,
+      "season": "ordinary",
+      "observed_rank": "memorial",
+      "observed_color": "white",
+      "celebration_id": "philip-neri",
+      "source_references": [
+        "Sir.36.1-2a,5-6,13-19",
+        "Mark.10.32-45"
+      ],
+      "source_url": "https://www.tonggiaophanhanoi.org/thang-nam-2027/",
+      "review_status": "single-source-unreviewed",
+      "obligation": null
+    },
+    {
+      "date": "2027-05-27",
+      "lunar_day": 22,
+      "lunar_month": 4,
+      "season": "ordinary",
+      "observed_rank": "weekday",
+      "observed_color": "green",
+      "celebration_id": "ordinary-week-8",
+      "source_references": [
+        "Sir.42.15-26",
+        "Mark.10.46-52"
+      ],
+      "source_url": "https://www.tonggiaophanhanoi.org/thang-nam-2027/",
+      "review_status": "single-source-unreviewed",
+      "obligation": null
+    },
+    {
+      "date": "2027-05-28",
+      "lunar_day": 23,
+      "lunar_month": 4,
+      "season": "ordinary",
+      "observed_rank": "weekday",
+      "observed_color": null,
+      "celebration_id": "ordinary-week-8",
+      "source_references": [
+        "Sir.44.1,9-13",
+        "Mark.11.11-26"
+      ],
+      "source_url": "https://www.tonggiaophanhanoi.org/thang-nam-2027/",
+      "review_status": "incomplete",
+      "obligation": null,
+      "review_note": "Source omits explicit color field; do not infer."
+    },
+    {
+      "date": "2027-05-29",
+      "lunar_day": 24,
+      "lunar_month": 4,
+      "season": "ordinary",
+      "observed_rank": "weekday",
+      "observed_color": "green",
+      "celebration_id": "ordinary-week-8",
+      "source_references": [
+        "Sir.51.17-27",
+        "Mark.11.27-33"
+      ],
+      "source_url": "https://www.tonggiaophanhanoi.org/thang-nam-2027/",
+      "review_status": "single-source-unreviewed",
+      "obligation": null
+    },
+    {
+      "date": "2027-05-30",
+      "lunar_day": 25,
+      "lunar_month": 4,
+      "season": "ordinary",
+      "observed_rank": "solemnity",
+      "observed_color": "white",
+      "celebration_id": "corpus-christi",
+      "source_references": [
+        "Exod.24.3-8",
+        "Heb.9.11-15",
+        "Mark.14.12-16,22-26"
+      ],
+      "source_url": "https://www.tonggiaophanhanoi.org/thang-nam-2027/",
+      "review_status": "single-source-unreviewed",
+      "obligation": null
+    },
+    {
+      "date": "2027-05-31",
+      "lunar_day": 26,
+      "lunar_month": 4,
+      "season": "ordinary",
+      "observed_rank": "feast",
+      "observed_color": "white",
+      "celebration_id": "visitation",
+      "source_references": [
+        "Zeph.3.14-18a",
+        "Luke.1.39-56"
+      ],
+      "source_url": "https://www.tonggiaophanhanoi.org/thang-nam-2027/",
+      "review_status": "single-source-unreviewed",
+      "obligation": null
+    },
+    {
+      "date": "2027-06-01",
+      "lunar_day": 27,
+      "lunar_month": 4,
+      "season": "ordinary",
+      "observed_rank": "memorial",
+      "observed_color": "red",
+      "celebration_id": "justin-martyr",
+      "source_references": [
+        "Tob.2.10-23",
+        "Mark.12.13-17"
+      ],
+      "source_url": "https://www.tonggiaophanhanoi.org/thang-sau-2027/",
+      "review_status": "single-source-unreviewed",
+      "obligation": null
+    },
+    {
+      "date": "2027-06-02",
+      "lunar_day": 28,
+      "lunar_month": 4,
+      "season": "ordinary",
+      "observed_rank": "weekday",
+      "observed_color": "green",
+      "celebration_id": "ordinary-week-9",
+      "source_references": [
+        "Tob.3.1-11,24-25",
+        "Mark.12.18-27"
+      ],
+      "source_url": "https://www.tonggiaophanhanoi.org/thang-sau-2027/",
+      "review_status": "numbering-review",
+      "obligation": null,
+      "review_note": "Source includes variant numbering; verify edition-specific mapping."
+    },
+    {
+      "date": "2027-06-03",
+      "lunar_day": 29,
+      "lunar_month": 4,
+      "season": "ordinary",
+      "observed_rank": "memorial",
+      "observed_color": "red",
+      "celebration_id": "charles-lwanga-companions",
+      "source_references": [
+        "Tob.6.10-11a",
+        "Tob.7.1,9-17",
+        "Tob.8.4-10",
+        "Mark.12.28b-34"
+      ],
+      "source_url": "https://www.tonggiaophanhanoi.org/thang-sau-2027/",
+      "review_status": "single-source-unreviewed",
+      "obligation": null
+    },
+    {
+      "date": "2027-06-04",
+      "lunar_day": 30,
+      "lunar_month": 4,
+      "season": "ordinary",
+      "observed_rank": "solemnity",
+      "observed_color": "white",
+      "celebration_id": "sacred-heart",
+      "source_references": [
+        "Hos.11.1b,3-4,8c-9",
+        "Eph.3.8-12,14-19",
+        "John.19.31-37"
+      ],
+      "source_url": "https://www.tonggiaophanhanoi.org/thang-sau-2027/",
+      "review_status": "single-source-unreviewed",
+      "obligation": null
+    },
+    {
+      "date": "2027-06-05",
+      "lunar_day": 1,
+      "lunar_month": 5,
+      "season": "ordinary",
+      "observed_rank": "memorial",
+      "observed_color": "white",
+      "celebration_id": "immaculate-heart",
+      "source_references": [
+        "Isa.61.9-11",
+        "Luke.2.41-51"
+      ],
+      "source_url": "https://www.tonggiaophanhanoi.org/thang-sau-2027/",
+      "review_status": "single-source-unreviewed",
+      "obligation": null
+    },
+    {
+      "date": "2027-06-06",
+      "lunar_day": 2,
+      "lunar_month": 5,
+      "season": "ordinary",
+      "observed_rank": "sunday",
+      "observed_color": "green",
+      "celebration_id": "ordinary-sunday-10",
+      "source_references": [
+        "Gen.3.9-15",
+        "2Cor.4.13-5.1",
+        "Mark.3.20-35"
+      ],
+      "source_url": "https://www.tonggiaophanhanoi.org/thang-sau-2027/",
+      "review_status": "single-source-unreviewed",
+      "obligation": null
+    },
+    {
+      "date": "2027-06-07",
+      "lunar_day": 3,
+      "lunar_month": 5,
+      "season": "ordinary",
+      "observed_rank": null,
+      "observed_color": "red",
+      "celebration_id": "luke-vu-ba-loan",
+      "source_references": [
+        "2Cor.1.1-7",
+        "Matt.5.1-12"
+      ],
+      "source_url": "https://www.tonggiaophanhanoi.org/thang-sau-2027/",
+      "review_status": "conflict",
+      "obligation": null,
+      "review_note": "Explicit rank memorial or feast; local applicability unresolved."
+    },
+    {
+      "date": "2027-06-08",
+      "lunar_day": 4,
+      "lunar_month": 5,
+      "season": "ordinary",
+      "observed_rank": "weekday",
+      "observed_color": "green",
+      "celebration_id": "ordinary-week-10",
+      "source_references": [
+        "2Cor.1.18-22",
+        "Matt.5.13-16"
+      ],
+      "source_url": "https://www.tonggiaophanhanoi.org/thang-sau-2027/",
+      "review_status": "single-source-unreviewed",
+      "obligation": null
+    },
+    {
+      "date": "2027-06-09",
+      "lunar_day": 5,
+      "lunar_month": 5,
+      "season": "ordinary",
+      "observed_rank": "weekday",
+      "observed_color": "green",
+      "celebration_id": "ordinary-week-10",
+      "source_references": [
+        "2Cor.3.4-11",
+        "Matt.5.17-19"
+      ],
+      "source_url": "https://www.tonggiaophanhanoi.org/thang-sau-2027/",
+      "review_status": "single-source-unreviewed",
+      "obligation": null
+    },
+    {
+      "date": "2027-06-10",
+      "lunar_day": 6,
+      "lunar_month": 5,
+      "season": "ordinary",
+      "observed_rank": "weekday",
+      "observed_color": "green",
+      "celebration_id": "ordinary-week-10",
+      "source_references": [
+        "2Cor.3.15-4.1,3-6",
+        "Matt.5.20-26"
+      ],
+      "source_url": "https://www.tonggiaophanhanoi.org/thang-sau-2027/",
+      "review_status": "single-source-unreviewed",
+      "obligation": null
+    },
+    {
+      "date": "2027-06-11",
+      "lunar_day": 7,
+      "lunar_month": 5,
+      "season": "ordinary",
+      "observed_rank": "memorial",
+      "observed_color": "red",
+      "celebration_id": "barnabas",
+      "source_references": [
+        "Acts.11.21b-26",
+        "Acts.13.1-3",
+        "Matt.10.7-13"
+      ],
+      "source_url": "https://www.tonggiaophanhanoi.org/thang-sau-2027/",
+      "review_status": "single-source-unreviewed",
+      "obligation": null
+    },
+    {
+      "date": "2027-06-12",
+      "lunar_day": 8,
+      "lunar_month": 5,
+      "season": "ordinary",
+      "observed_rank": "weekday",
+      "observed_color": "green",
+      "celebration_id": "ordinary-week-10",
+      "source_references": [
+        "2Cor.5.14-21",
+        "Matt.5.33-37"
+      ],
+      "source_url": "https://www.tonggiaophanhanoi.org/thang-sau-2027/",
+      "review_status": "single-source-unreviewed",
+      "obligation": null
+    },
+    {
+      "date": "2027-06-13",
+      "lunar_day": 9,
+      "lunar_month": 5,
+      "season": "ordinary",
+      "observed_rank": "sunday",
+      "observed_color": "green",
+      "celebration_id": "ordinary-sunday-11",
+      "source_references": [
+        "Ezek.17.22-24",
+        "2Cor.5.6-10",
+        "Mark.4.26-34"
+      ],
+      "source_url": "https://www.tonggiaophanhanoi.org/thang-sau-2027/",
+      "review_status": "single-source-unreviewed",
+      "obligation": null
+    },
+    {
+      "date": "2027-06-14",
+      "lunar_day": 10,
+      "lunar_month": 5,
+      "season": "ordinary",
+      "observed_rank": "weekday",
+      "observed_color": "green",
+      "celebration_id": "ordinary-week-11",
+      "source_references": [
+        "2Cor.6.1-10",
+        "Matt.5.38-42"
+      ],
+      "source_url": "https://www.tonggiaophanhanoi.org/thang-sau-2027/",
+      "review_status": "single-source-unreviewed",
+      "obligation": null
+    },
+    {
+      "date": "2027-06-15",
+      "lunar_day": 11,
+      "lunar_month": 5,
+      "season": "ordinary",
+      "observed_rank": "weekday",
+      "observed_color": "green",
+      "celebration_id": "ordinary-week-11",
+      "source_references": [
+        "2Cor.8.1-9",
+        "Matt.5.43-48"
+      ],
+      "source_url": "https://www.tonggiaophanhanoi.org/thang-sau-2027/",
+      "review_status": "single-source-unreviewed",
+      "obligation": null
+    },
+    {
+      "date": "2027-06-16",
+      "lunar_day": 12,
+      "lunar_month": 5,
+      "season": "ordinary",
+      "observed_rank": "weekday",
+      "observed_color": "green",
+      "celebration_id": "ordinary-week-11",
+      "source_references": [
+        "2Cor.9.6-11",
+        "Matt.6.1-6,16-18"
+      ],
+      "source_url": "https://www.tonggiaophanhanoi.org/thang-sau-2027/",
+      "review_status": "single-source-unreviewed",
+      "obligation": null
+    },
+    {
+      "date": "2027-06-17",
+      "lunar_day": 13,
+      "lunar_month": 5,
+      "season": "ordinary",
+      "observed_rank": "weekday",
+      "observed_color": "green",
+      "celebration_id": "ordinary-week-11",
+      "source_references": [
+        "2Cor.11.1-11",
+        "Matt.6.7-15"
+      ],
+      "source_url": "https://www.tonggiaophanhanoi.org/thang-sau-2027/",
+      "review_status": "single-source-unreviewed",
+      "obligation": null
+    },
+    {
+      "date": "2027-06-18",
+      "lunar_day": 14,
+      "lunar_month": 5,
+      "season": "ordinary",
+      "observed_rank": "weekday",
+      "observed_color": "green",
+      "celebration_id": "ordinary-week-11",
+      "source_references": [
+        "2Cor.11.18,21b-30",
+        "Matt.6.19-23"
+      ],
+      "source_url": "https://www.tonggiaophanhanoi.org/thang-sau-2027/",
+      "review_status": "single-source-unreviewed",
+      "obligation": null
+    },
+    {
+      "date": "2027-06-19",
+      "lunar_day": 15,
+      "lunar_month": 5,
+      "season": "ordinary",
+      "observed_rank": "weekday",
+      "observed_color": "green",
+      "celebration_id": "ordinary-week-11",
+      "source_references": [
+        "2Cor.12.1-10",
+        "Matt.6.24-34"
+      ],
+      "source_url": "https://www.tonggiaophanhanoi.org/thang-sau-2027/",
+      "review_status": "single-source-unreviewed",
+      "obligation": null
+    },
+    {
+      "date": "2027-06-20",
+      "lunar_day": 16,
+      "lunar_month": 5,
+      "season": "ordinary",
+      "observed_rank": "sunday",
+      "observed_color": "green",
+      "celebration_id": "ordinary-sunday-12",
+      "source_references": [
+        "Job.38.1,8-11",
+        "Mark.4.35-40"
+      ],
+      "source_url": "https://www.tonggiaophanhanoi.org/thang-sau-2027/",
+      "review_status": "incomplete",
+      "obligation": null,
+      "review_note": "Source lists only Job and Mark references; second Sunday reading omitted, not inferred."
+    },
+    {
+      "date": "2027-06-21",
+      "lunar_day": 17,
+      "lunar_month": 5,
+      "season": "ordinary",
+      "observed_rank": "memorial",
+      "observed_color": "white",
+      "celebration_id": "aloysius-gonzaga",
+      "source_references": [
+        "Gen.12.1-9",
+        "Matt.7.1-5"
+      ],
+      "source_url": "https://www.tonggiaophanhanoi.org/thang-sau-2027/",
+      "review_status": "single-source-unreviewed",
+      "obligation": null
+    },
+    {
+      "date": "2027-06-22",
+      "lunar_day": 18,
+      "lunar_month": 5,
+      "season": "ordinary",
+      "observed_rank": "weekday",
+      "observed_color": "green",
+      "celebration_id": "ordinary-week-12",
+      "source_references": [
+        "Gen.13.2,5-18",
+        "Matt.7.6,12-14"
+      ],
+      "source_url": "https://www.tonggiaophanhanoi.org/thang-sau-2027/",
+      "review_status": "single-source-unreviewed",
+      "obligation": null
+    },
+    {
+      "date": "2027-06-23",
+      "lunar_day": 19,
+      "lunar_month": 5,
+      "season": "ordinary",
+      "observed_rank": "weekday",
+      "observed_color": "green",
+      "celebration_id": "nativity-john-baptist-eve",
+      "source_references": [],
+      "source_url": "https://www.tonggiaophanhanoi.org/thang-sau-2027/",
+      "review_status": "variant-review",
+      "obligation": null,
+      "review_note": "Daytime weekday then evening vigil readings distinguished.",
+      "reading_variants": [
+        {
+          "id": "daytime",
+          "references": [
+            "Gen.15.1-12,17-18",
+            "Matt.7.15-20"
+          ]
+        },
+        {
+          "id": "john-baptist-vigil",
+          "references": [
+            "Jer.1.4-10",
+            "1Pet.1.8-12",
+            "Luke.1.5-17"
+          ]
+        }
+      ]
+    },
+    {
+      "date": "2027-06-24",
+      "lunar_day": 20,
+      "lunar_month": 5,
+      "season": "ordinary",
+      "observed_rank": "solemnity",
+      "observed_color": "white",
+      "celebration_id": "nativity-john-baptist",
+      "source_references": [
+        "Isa.49.1-6",
+        "Acts.13.22-26",
+        "Luke.1.57-66,80"
+      ],
+      "source_url": "https://www.tonggiaophanhanoi.org/thang-sau-2027/",
+      "review_status": "single-source-unreviewed",
+      "obligation": null
+    },
+    {
+      "date": "2027-06-25",
+      "lunar_day": 21,
+      "lunar_month": 5,
+      "season": "ordinary",
+      "observed_rank": "weekday",
+      "observed_color": "green",
+      "celebration_id": "ordinary-week-12",
+      "source_references": [
+        "Gen.17.1,9-10,15-22",
+        "Matt.8.1-4"
+      ],
+      "source_url": "https://www.tonggiaophanhanoi.org/thang-sau-2027/",
+      "review_status": "single-source-unreviewed",
+      "obligation": null
+    },
+    {
+      "date": "2027-06-26",
+      "lunar_day": 22,
+      "lunar_month": 5,
+      "season": "ordinary",
+      "observed_rank": "weekday",
+      "observed_color": "green",
+      "celebration_id": "ordinary-week-12",
+      "source_references": [
+        "Gen.18.1-15",
+        "Matt.8.5-17"
+      ],
+      "source_url": "https://www.tonggiaophanhanoi.org/thang-sau-2027/",
+      "review_status": "single-source-unreviewed",
+      "obligation": null
+    },
+    {
+      "date": "2027-06-27",
+      "lunar_day": 23,
+      "lunar_month": 5,
+      "season": "ordinary",
+      "observed_rank": "sunday",
+      "observed_color": "green",
+      "celebration_id": "ordinary-sunday-13",
+      "source_references": [
+        "Wis.1.13-15",
+        "Wis.2.23-25",
+        "2Cor.8.7,9,13-15",
+        "Mark.5.21-43"
+      ],
+      "source_url": "https://www.tonggiaophanhanoi.org/thang-sau-2027/",
+      "review_status": "variant-review",
+      "obligation": null,
+      "reading_variants": [
+        {
+          "id": "short-gospel",
+          "references": [
+            "Mark.5.21-24,35b-43"
+          ]
+        }
+      ],
+      "review_note": "Alternative short gospel kept separately."
+    },
+    {
+      "date": "2027-06-28",
+      "lunar_day": 24,
+      "lunar_month": 5,
+      "season": "ordinary",
+      "observed_rank": "memorial",
+      "observed_color": "red",
+      "celebration_id": "irenaeus-and-peter-paul-eve",
+      "source_references": [],
+      "source_url": "https://www.tonggiaophanhanoi.org/thang-sau-2027/",
+      "review_status": "variant-review",
+      "obligation": null,
+      "review_note": "Daytime memorial versus evening vigil solemnity, both red; distinguish timing.",
+      "reading_variants": [
+        {
+          "id": "daytime",
+          "references": [
+            "Gen.18.16-33",
+            "Matt.8.18-22"
+          ]
+        },
+        {
+          "id": "peter-paul-vigil",
+          "references": [
+            "Acts.3.1-10",
+            "Gal.1.11-20",
+            "John.21.15-19"
+          ],
+          "observed_color": "red",
+          "observed_rank": "solemnity"
+        }
+      ]
+    },
+    {
+      "date": "2027-06-29",
+      "lunar_day": 25,
+      "lunar_month": 5,
+      "season": "ordinary",
+      "observed_rank": "solemnity",
+      "observed_color": "red",
+      "celebration_id": "peter-and-paul",
+      "source_references": [
+        "Acts.12.1-11",
+        "2Tim.4.6-8,17-18",
+        "Matt.16.13-19"
+      ],
+      "source_url": "https://www.tonggiaophanhanoi.org/thang-sau-2027/",
+      "review_status": "single-source-unreviewed",
+      "obligation": null
+    },
+    {
+      "date": "2027-06-30",
+      "lunar_day": 26,
+      "lunar_month": 5,
+      "season": "ordinary",
+      "observed_rank": "weekday",
+      "observed_color": "green",
+      "celebration_id": "ordinary-week-13",
+      "source_references": [
+        "Gen.21.5,8-20",
+        "Matt.8.28-34"
+      ],
+      "source_url": "https://www.tonggiaophanhanoi.org/thang-sau-2027/",
+      "review_status": "single-source-unreviewed",
+      "obligation": null
+    }
+  ]
+}
