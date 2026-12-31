@@ -26,7 +26,6 @@ function gradientNameFor(variant: SoftEdgeVariant, dark: boolean): GradientName 
   if (variant === 'tabBar') return dark ? 'edgeTabBarDark' : 'edgeTabBarLight';
   if (variant === 'statusBar') return dark ? 'edgeStatusBarDark' : 'edgeStatusBarLight';
   if (variant === 'photoWords') return 'photoHeroWordsFade';
-  if (variant === 'feastCard') return 'feastCardFade';
   if (variant === 'readerNav') return dark ? 'edgeReaderNavFadeDark' : 'edgeReaderNavFadeLight';
   return dark ? 'edgeReaderNavFadeDark' : 'edgeTextFadeLight';
 }
@@ -41,7 +40,7 @@ function heightFor(variant: SoftEdgeVariant, theme: Theme): number {
   if (variant === 'tabBar') return theme.edge.tabBar.height;
   if (variant === 'statusBar') return theme.edge.statusBar.height;
   if (variant === 'photoWords') return theme.edge.photoWordsHeight;
-  if (variant === 'feastCard') return theme.edge.feastCardWords.height;
+  if (variant === 'feastCard') return theme.edge.feastCardFade;
   if (variant === 'readerNav') return theme.edge.readerNavFade;
   if (variant === 'rowFade') return theme.edge.rowFade;
   return theme.edge.textFade;
@@ -51,7 +50,6 @@ function blurFor(variant: SoftEdgeVariant, theme: Theme): number {
   if (variant === 'tabBar') return theme.edge.tabBar.blurMax;
   if (variant === 'statusBar') return theme.edge.statusBar.blurMax;
   if (variant === 'photoWords') return theme.edge.photoWords.blurMax;
-  if (variant === 'feastCard') return theme.edge.feastCardWords.blurMax;
   return 0;
 }
 
@@ -89,6 +87,14 @@ export function SoftEdge({ variant = 'tabBar', placement }: SoftEdgeProps) {
   const reduceTransparency = useReducedTransparency();
   const resolvedPlacement = placement ?? defaultPlacement(variant);
   const size = heightFor(variant, theme);
+  if (variant === 'feastCard') {
+    return (
+      <View pointerEvents="none" style={StyleSheet.absoluteFill}>
+        <LinearGradient {...theme.gradient.feastCardFade} style={[styles.edge, { top: -size, height: size, left: 0, right: 0 }]} />
+        <LinearGradient {...theme.gradient.feastCardScrim} style={StyleSheet.absoluteFill} />
+      </View>
+    );
+  }
   const blur = blurFor(variant, theme);
   const frame = edgeFrame(variant, resolvedPlacement, size);
   const gradient = orientGradient(theme.gradient[gradientNameFor(variant, dark)], resolvedPlacement);
