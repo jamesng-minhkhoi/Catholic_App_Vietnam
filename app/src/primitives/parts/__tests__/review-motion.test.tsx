@@ -14,6 +14,7 @@ jest.mock('react-native-reanimated', () => {
   const records = {
     sharedInit: [] as unknown[],
     timings: [] as { value: unknown; duration: unknown }[],
+    reduced: false,
   };
   return {
     __esModule: true,
@@ -23,13 +24,13 @@ jest.mock('react-native-reanimated', () => {
     Easing: { bezier: () => (value: number) => value, inOut: () => (value: number) => value, ease: (value: number) => value },
     cancelAnimation: jest.fn(),
     useAnimatedStyle: () => ({}),
-    useReducedMotion: () => false,
+    useReducedMotion: () => records.reduced,
     useSharedValue: (value: unknown) => {
       records.sharedInit.push(value);
       return { value, get: () => value, set: jest.fn() };
     },
     withDelay: (_delay: number, value: unknown) => value,
-    withRepeat: (value: unknown) => value,
+    withRepeat: jest.fn((value: unknown) => value),
     withSequence: (...values: unknown[]) => values,
     withTiming: (value: unknown, config: { duration?: number }) => {
       records.timings.push({ value, duration: config.duration });
@@ -39,7 +40,8 @@ jest.mock('react-native-reanimated', () => {
 });
 
 const reanimated = jest.requireMock('react-native-reanimated') as {
-  __records: { sharedInit: unknown[]; timings: { value: unknown; duration: unknown }[] };
+  __records: { sharedInit: unknown[]; timings: { value: unknown; duration: unknown }[]; reduced: boolean };
+  withRepeat: ReturnType<typeof jest.fn>;
 };
 
 function shadowStyle(node: ReturnType<typeof screen.getByRole>): ViewStyle | undefined {
@@ -55,6 +57,8 @@ function shadowStyle(node: ReturnType<typeof screen.getByRole>): ViewStyle | und
 beforeEach(() => {
   reanimated.__records.sharedInit.length = 0;
   reanimated.__records.timings.length = 0;
+  reanimated.__records.reduced = false;
+  reanimated.withRepeat.mockClear();
 });
 
 describe('review motion fixes', () => {
@@ -94,10 +98,22 @@ describe('review motion fixes', () => {
     expect(durations.every((duration) => duration === tokens.motion.errorShakeMs / 5)).toBe(true);
   });
 
-  test('skeleton pulse uses a named minimum opacity', async () => {
+  test('skeleton pulses once to the named minimum opacity and returns to rest', async () => {
     expect(SKELETON_PULSE_MIN_OPACITY).toBe(0.4);
     await render(<Skeleton active />);
     const pulse = reanimated.__records.timings.find((call) => call.value === SKELETON_PULSE_MIN_OPACITY);
     expect(pulse?.duration).toBe(tokens.motion.slowMs);
+    expect(reanimated.__records.timings).toEqual([
+      { value: SKELETON_PULSE_MIN_OPACITY, duration: tokens.motion.slowMs },
+      { value: 1, duration: tokens.motion.slowMs },
+    ]);
+    expect(reanimated.withRepeat).not.toHaveBeenCalled();
+  });
+
+  test('reduced motion keeps the skeleton still', async () => {
+    reanimated.__records.reduced = true;
+    await render(<Skeleton active />);
+    expect(reanimated.__records.timings).toEqual([]);
+    expect(reanimated.withRepeat).not.toHaveBeenCalled();
   });
 });

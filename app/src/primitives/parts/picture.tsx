@@ -5,6 +5,8 @@ import { StyleSheet, View, type StyleProp, type ViewStyle } from 'react-native';
 import type { ColorName } from '@/theme/use-theme';
 
 import { Icon, type IconName, type IconSizeName } from '../icon';
+import { Skeleton } from '../skeleton';
+import { useSpinnerDelay } from '../spinner';
 
 export type PictureSource = ImageSource | string | number;
 
@@ -16,33 +18,48 @@ export type PictureInput = {
   fallbackIcon: IconName;
   fallbackSize: IconSizeName;
   fallbackTone: ColorName;
+  fadeInMs?: number;
 };
 
-export function Picture({
-  source,
-  label,
-  accessible,
-  frame,
-  fallbackIcon,
-  fallbackSize,
-  fallbackTone,
-}: PictureInput) {
-  const [failedSource, setFailedSource] = useState<PictureSource | null>(null);
-  const showImage = Boolean(source) && failedSource !== source;
+export function Picture({ label, accessible, frame, ...content }: PictureInput) {
+  const { source } = content;
+  const key = source && typeof source === 'object'
+    ? JSON.stringify([source.uri, source.cacheKey, source.blurhash, source.thumbhash])
+    : JSON.stringify(source);
 
   return (
     <View accessible={accessible} accessibilityRole="image" accessibilityLabel={label} style={frame}>
-      {showImage ? (
-        <Image
-          source={source}
-          contentFit="cover"
-          style={StyleSheet.absoluteFill}
-          accessible={false}
-          onError={() => setFailedSource(source ?? null)}
-        />
-      ) : (
-        <Icon name={fallbackIcon} size={fallbackSize} tone={fallbackTone} />
-      )}
+      <PictureContent key={key} {...content} />
     </View>
+  );
+}
+
+function PictureContent({
+  source,
+  fallbackIcon,
+  fallbackSize,
+  fallbackTone,
+  fadeInMs,
+}: Omit<PictureInput, 'label' | 'accessible' | 'frame'>) {
+  const [status, setStatus] = useState<'pending' | 'displayed' | 'failed'>('pending');
+  const pending = Boolean(source && fadeInMs) && status === 'pending';
+  const showSkeleton = useSpinnerDelay(pending);
+  if (!source || status === 'failed') {
+    return <Icon name={fallbackIcon} size={fallbackSize} tone={fallbackTone} />;
+  }
+
+  return (
+    <>
+      {showSkeleton ? <Skeleton shape="fill" /> : null}
+      <Image
+        source={source}
+        contentFit="cover"
+        transition={fadeInMs}
+        style={StyleSheet.absoluteFill}
+        accessible={false}
+        onDisplay={fadeInMs ? () => setStatus('displayed') : undefined}
+        onError={() => setStatus('failed')}
+      />
+    </>
   );
 }

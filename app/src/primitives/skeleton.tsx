@@ -1,9 +1,9 @@
 import { useEffect } from 'react';
+import { StyleSheet } from 'react-native';
 import Animated, {
   cancelAnimation,
   useAnimatedStyle,
   useSharedValue,
-  withRepeat,
   withSequence,
   withTiming,
 } from 'react-native-reanimated';
@@ -12,7 +12,7 @@ import { timingConfig, useReducedMotionSafe } from '@/theme/motion';
 import { tokens } from '@/theme/tokens.generated';
 import { useTheme, type Theme } from '@/theme/use-theme';
 
-export type SkeletonShape = 'photo' | 'churchPhoto' | 'group' | 'line' | 'circle';
+export type SkeletonShape = 'fill' | 'photo' | 'churchPhoto' | 'group' | 'line' | 'circle';
 
 export const SKELETON_PULSE_MIN_OPACITY = 0.4;
 
@@ -22,6 +22,7 @@ export type SkeletonProps = {
 };
 
 function shapeStyle(shape: SkeletonShape, theme: Theme) {
+  if (shape === 'fill') return StyleSheet.absoluteFill;
   if (shape === 'circle') {
     const side = theme.size.avatar;
     return { width: side, height: side, borderRadius: theme.radius.circle };
@@ -51,13 +52,10 @@ export function Skeleton({ shape = 'group', active = true }: SkeletonProps) {
       pulse.set(1);
       return undefined;
     }
-    pulse.set(withRepeat(
-      withSequence(
-        withTiming(SKELETON_PULSE_MIN_OPACITY, timingConfig(tokens.motion.slowMs)),
-        withTiming(1, timingConfig(tokens.motion.slowMs)),
-      ),
-      -1,
-      false,
+    pulse.set(1);
+    pulse.set(withSequence(
+      withTiming(SKELETON_PULSE_MIN_OPACITY, timingConfig(tokens.motion.slowMs)),
+      withTiming(1, timingConfig(tokens.motion.slowMs)),
     ));
     return () => cancelAnimation(pulse);
   }, [active, pulse, reducedMotion]);
