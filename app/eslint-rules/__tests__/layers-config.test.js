@@ -19,8 +19,8 @@ const ruleMatches = (rule, from, to) => {
 
 const BAD_IMPORTS = [
   ['src/app/home.tsx', 'src/components/row.tsx'],
-  ['src/app/home.tsx', 'src/primitives/parts/fold-motion.ts'],
-  ['src/screens/home/index.tsx', 'src/primitives/app-text.tsx'],
+  ['src/app/home.tsx', 'src/primitives/app-text.tsx'],
+  ['src/screens/home/index.tsx', 'src/primitives/parts/fold-motion.ts'],
   ['src/components/row.tsx', 'src/data/hooks/use-today.ts'],
   ['src/primitives/button.tsx', 'src/components/row.tsx'],
   ['src/theme/use-theme.ts', 'src/components/row.tsx'],
