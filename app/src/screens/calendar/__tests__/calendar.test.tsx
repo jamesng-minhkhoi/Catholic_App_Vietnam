@@ -78,7 +78,7 @@ test.each(Object.keys(labels))('writes and announces the supplied %s label', asy
   const text = ['Rank', labels[color]].join(', ');
   const label = screen.getByText(text);
   expect(label).toBeOnTheScreen();
-  expect(label.parent?.parent?.children).toHaveLength(labels[color] === labels.white ? 2 : 1);
+  expect(label.parent?.parent?.children).toHaveLength(2);
   expect(screen.getByRole('button', { name: ['Thứ Tư, 30 tháng 12, hôm nay, Trong tuần Bát Nhật Giáng Sinh', text].join(', ') }))
     .toBeOnTheScreen();
 });

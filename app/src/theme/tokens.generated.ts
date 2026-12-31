@@ -41,6 +41,30 @@ export const tokens = {
       "light": "#D1D1D6",
       "dark": "#48484A"
     },
+    "vestmentWhite": {
+      "light": "#FFFFFF",
+      "dark": "#FFFFFF"
+    },
+    "vestmentRed": {
+      "light": "#A3161A",
+      "dark": "#A3161A"
+    },
+    "vestmentGreen": {
+      "light": "#1E6B3C",
+      "dark": "#1E6B3C"
+    },
+    "vestmentPurple": {
+      "light": "#5B2A86",
+      "dark": "#5B2A86"
+    },
+    "vestmentRose": {
+      "light": "#E3A0B4",
+      "dark": "#E3A0B4"
+    },
+    "vestmentBlack": {
+      "light": "#1D1D1F",
+      "dark": "#1D1D1F"
+    },
     "onPhoto": {
       "light": "#FFFFFF",
       "dark": "#FFFFFF"
@@ -356,6 +380,12 @@ export const tokens = {
     "avatarPage": 60,
     "thumb": 64,
     "feastCard": 150,
+    "feastPictureLarge": 96,
+    "vestmentLarge": 36,
+    "vestmentOutline": 1.6,
+    "vestmentOutlineLarge": 2,
+    "vestmentBand": 1.4,
+    "vestmentBandLarge": 1.8,
     "sideMargin": 16,
     "timelineRail": 30,
     "timelineGap": 10,
@@ -450,10 +480,7 @@ export const tokens = {
     "rowFade": 56,
     "textFade": 150,
     "photoWordsHeight": 262,
-    "feastCardWords": {
-      "height": 112,
-      "blurMax": 10
-    },
+    "feastCardFade": 56,
     "readerNavFade": 190,
     "progressiveBlurMaskStops": [
       [
@@ -703,12 +730,36 @@ export const tokens = {
     "feastCardFade": {
       "colors": [
         "rgba(0, 0, 0, 0)",
-        "rgba(0, 0, 0, 0.64)",
+        "rgba(0, 0, 0, 0.06)",
+        "rgba(0, 0, 0, 0.2)",
+        "rgba(0, 0, 0, 0.38)",
+        "rgba(0, 0, 0, 0.52)",
+        "rgba(0, 0, 0, 0.58)"
+      ],
+      "locations": [
+        0,
+        0.2,
+        0.42,
+        0.66,
+        0.86,
+        1
+      ],
+      "start": {
+        "x": 0.5,
+        "y": 0
+      },
+      "end": {
+        "x": 0.5,
+        "y": 1
+      }
+    },
+    "feastCardScrim": {
+      "colors": [
+        "rgba(0, 0, 0, 0.58)",
         "rgba(0, 0, 0, 0.8)"
       ],
       "locations": [
         0,
-        0.55,
         1
       ],
       "start": {

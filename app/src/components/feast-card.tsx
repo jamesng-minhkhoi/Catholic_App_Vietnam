@@ -38,8 +38,9 @@ export function FeastCard({ title, subtitle, vestmentVariant, source, label, onP
       pressableProps={onPress ? pressableProps : { accessible: false, pointerEvents: 'none' }}
     >
       <PhotoFill source={source} />
-      <SoftEdge variant="feastCard" placement="bottom" />
-      <Box padX="s16" padY="s16" gap="pairTight" background={large ? 'factChipBg' : undefined}>
+      {large && <Box height="feastPictureLarge" />}
+      <Box padX="s16" padY="s16" gap="pairTight">
+        <SoftEdge variant="feastCard" />
         <AppText type="cardTitle" tone="onPhoto">{title}</AppText>
         {subtitle ? <TimelineSubtitle text={subtitle} vestmentVariant={vestmentVariant} onPhoto /> : null}
       </Box>

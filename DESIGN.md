@@ -31,7 +31,7 @@ For building, approved by James on 31 December 2026 unless marked proposed:
 
 - Red only on the main button, the next Mass time, now (today, the prayer for this hour), switches and checkboxes when on, and the logo dot.
 - The tab bar, icons, titles and links stay neutral. No tinted cards.
-- Vestment colour is always written in words. A small dot may sit beside it.
+- Vestment colour is always written in words. A chasuble may sit beside it. Its detailed Y band is an exception to the 2 pt stroke rule (outline/band 1.6/1.4 pt, or 2/1.8 pt at large text).
 - Text contrast is 4.5:1 or more; 3:1 or more for the large grey.
 
 ## White and dark

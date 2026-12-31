@@ -3,7 +3,7 @@ import { router, useLocalSearchParams, useIsFocused, useNavigation } from 'expo-
 import { useAgenda, picture } from '@/data/hooks/use-agenda';
 import { useWords } from '@/i18n/use-words';
 import { MonthGrid } from '@/components/month-grid';
-import { TimelineRow, type TimelineRowProps } from '@/components/timeline-row';
+import { TimelineRow } from '@/components/timeline-row';
 import { FeastCard } from '@/components/feast-card';
 import { MonthBreak } from '@/components/month-break';
 import { AppText } from '@/primitives/app-text';
@@ -35,11 +35,6 @@ function useCalendar() {
   return { ...agenda, weeks, select, revision };
 }
 
-type DayColor = NonNullable<NonNullable<Day['record']>['vestmentColor']>;
-const vestmentVariants: Record<DayColor, TimelineRowProps['vestmentVariant']> = {
-  white: 'outlined', red: 'words', green: 'words', purple: 'words', rose: 'words', black: 'words',
-};
-
 function daySubtitle(record: Day['record']) {
   const subtitle = record?.subtitleVi ?? undefined;
   const vestment = record?.vestmentLabelVi;
@@ -47,7 +42,7 @@ function daySubtitle(record: Day['record']) {
   const included = subtitle?.toLowerCase().includes(vestment.toLowerCase());
   return {
     subtitle: included ? subtitle : [subtitle, vestment].filter(Boolean).join(', '),
-    vestmentVariant: record?.vestmentColor ? vestmentVariants[record.vestmentColor] : undefined,
+    vestmentVariant: record?.vestmentColor ?? undefined,
   };
 }
 
