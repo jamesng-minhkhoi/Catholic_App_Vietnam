@@ -1,5 +1,5 @@
 import { expect, test } from '@jest/globals';
-import { GUIDE_ACTIONS, guideReducer, type GuideStep } from './guide-state';
+import { GUIDE_ACTIONS, guideReducer, guideRouteMatches, isWrongGuideTab, type GuideStep } from './guide-state';
 
 test('guide advances only for the currently expected real action', () => {
   let step: GuideStep = guideReducer(0, { type: 'start' });
@@ -19,4 +19,21 @@ test('guide advances only for the currently expected real action', () => {
 test('dismiss interrupts a partially completed guide and a new start resets progress', () => {
   expect(guideReducer(3, { type: 'dismiss' })).toBe(0);
   expect(guideReducer(6, { type: 'start' })).toBe(1);
+});
+
+test('guide route rules preserve expected screen and dismiss abandoned routes', () => {
+  expect(guideRouteMatches(0, '/saved')).toBe(true);
+  const routes = ['/', '/readings/2027-01-01', '/text-settings', '/readings/2027-01-01', '/', '/calendar', '/churches'];
+  routes.forEach((route, i) => {
+    expect(guideRouteMatches((i+1) as GuideStep, route)).toBe(true);
+    expect(guideRouteMatches((i+1) as GuideStep, '/bible')).toBe(false);
+  });
+});
+
+test('wrong tab cancels immediately, expected target tab remains valid during arrival', () => {
+  expect(isWrongGuideTab(5, '/bible')).toBe(true);
+  expect(isWrongGuideTab(5, '/calendar')).toBe(false);
+  expect(isWrongGuideTab(6, '/churches')).toBe(false);
+  expect(isWrongGuideTab(6, '/more')).toBe(true);
+  expect(isWrongGuideTab(1, '/more')).toBe(false);
 });

@@ -1,4 +1,5 @@
-import { router } from 'expo-router';
+import { router, useIsFocused } from 'expo-router';
+import { useGuideTabFocus } from '@/primitives/guide-coach';
 import { useWords } from '@/i18n/use-words';
 import { Row } from '@/components/row';
 import { Group } from '@/primitives/group';
@@ -9,6 +10,7 @@ import { SectionHeading } from '@/primitives/section-heading';
 import { ScrollList } from '@/primitives/scroll-list';
 
 export default function MoreScreen() {
+  useGuideTabFocus('/more', useIsFocused());
   const { more } = useWords();
   return <PageFrame>
     <ScrollList variant="reading" data={[more.title]} renderItem={title => <Stack gap="s20">

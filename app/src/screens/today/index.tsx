@@ -14,9 +14,8 @@ import { PageFrame } from '@/primitives/page-frame';
 import { ScrollList } from '@/primitives/scroll-list';
 import { Button } from '@/primitives/button';
 import { Spinner } from '@/primitives/spinner';
-import { GuideCoach } from '@/primitives/guide-coach';
+import { GuideCoach, useGuideFlow, useGuideTabFocus } from '@/primitives/guide-coach';
 import { GuideHighlight } from '@/primitives/guide-highlight';
-import { useGuideFlow } from '@/primitives/parts/use-guide-flow';
 
 function useTabReset() {
   const navigation = useNavigation<{ addListener(event: 'tabPress', listener: () => void): () => void }>();
@@ -30,6 +29,7 @@ function useTabReset() {
 
 export default function TodayScreen() {
   const { revision, focused } = useTabReset();
+  useGuideTabFocus('/', focused);
   const betaFixture = useBetaFixtureBuild();
   const { today, common, sources, guide } = useWords();
   const flow = useGuideFlow();

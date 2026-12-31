@@ -1,0 +1,16 @@
+appId: host.exp.Exponent
+---
+- tapOn:
+    point: "10%,9%"
+- assertVisible: "Xem lịch lễ"
+- tapOn: "Kinh Thánh"
+- assertVisible: "Tân Ước.*"
+- tapOn: "Hôm nay"
+- assertNotVisible: "Xem lịch lễ"
+- tapOn: "Thêm"
+- tapOn: "Cài đặt"
+- tapOn: "Xem hướng dẫn"
+- assertVisible: "Đọc bài hôm nay"
+- takeScreenshot: restarted-guide
+- tapOn: "Đóng hướng dẫn"
+- assertNotVisible: "Đọc bài hôm nay"

@@ -14,8 +14,7 @@ import { Stack } from '@/primitives/stack';
 import { ScrollList } from '@/primitives/scroll-list';
 import { Spinner } from '@/primitives/spinner';
 import { Empty } from '@/components/empty';
-import { GuideCoach } from '@/primitives/guide-coach';
-import { useGuideArrival, useGuideFlow } from '@/primitives/parts/use-guide-flow';
+import { GuideCoach, useGuideArrival, useGuideFlow } from '@/primitives/guide-coach';
 
 export default function ChurchesScreen() {
   const { common, churches, churchDetail, tabs, guide } = useWords();

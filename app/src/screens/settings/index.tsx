@@ -1,3 +1,4 @@
+import { useGuideFlow } from '@/primitives/guide-coach';
 import { router } from 'expo-router';
 import { useAppVersion } from '@/data/hooks/use-app-version';
 import { useReminderPreferences } from '@/data/hooks/use-reminders';
@@ -11,7 +12,6 @@ import { PageFrame } from '@/primitives/page-frame';
 import { AppText } from '@/primitives/app-text';
 import { Stack } from '@/primitives/stack';
 import { ScrollList } from '@/primitives/scroll-list';
-import { useGuideFlow } from '@/primitives/parts/use-guide-flow';
 
 export default function SettingsScreen() {
   const words = useWords();

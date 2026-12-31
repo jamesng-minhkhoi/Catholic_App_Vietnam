@@ -15,6 +15,7 @@ export type TextSizeStepperProps = {
   smallerDisabled?: boolean;
   largerDisabled?: boolean;
   variant?: TextSizeStepperVariant;
+  guideSmaller?: boolean;
 };
 
 export function TextSizeStepper({
@@ -26,6 +27,7 @@ export function TextSizeStepper({
   smallerDisabled,
   largerDisabled,
   variant = 'light',
+  guideSmaller = false,
 }: TextSizeStepperProps) {
   return (
     <ThemeScope mode={variant === 'dark' ? 'dark' : 'light'}>
@@ -36,15 +38,15 @@ export function TextSizeStepper({
         direction="row"
         align="center"
       >
-        <Press label={smallerLabel} disabled={smallerDisabled} onPress={onSmaller} fill>
+        <GuideHighlight step={guideSmaller ? 3 : 0} fill><Press label={smallerLabel} disabled={smallerDisabled} onPress={onSmaller} fill>
           <AppText type="body" tone={smallerDisabled ? 'textQuiet' : 'text'}>{glyph}</AppText>
-        </Press>
+        </Press></GuideHighlight>
         <Box
           background={variant === 'dark' ? 'glassDividerDark' : 'timelineLine'}
           width="timelineLine"
           height="iconLarge"
         />
-        <GuideHighlight step={3} fill><Press label={largerLabel} disabled={largerDisabled} onPress={onLarger} fill>
+        <GuideHighlight step={guideSmaller ? 0 : 3} fill><Press label={largerLabel} disabled={largerDisabled} onPress={onLarger} fill>
           <AppText type="textSizeLargeGlyph" tone={largerDisabled ? 'textQuiet' : 'text'}>{glyph}</AppText>
         </Press></GuideHighlight>
       </Box>

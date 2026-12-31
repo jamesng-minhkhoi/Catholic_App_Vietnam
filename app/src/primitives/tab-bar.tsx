@@ -12,7 +12,6 @@ export type TabBarItem = {
   icon: TabBarIcon;
   badge?: string;
   accessibilityLabel?: string;
-  guideIcon?: number;
 };
 
 export type TabBarProps = {
@@ -42,8 +41,7 @@ export function TabBar({ items, onTabPress }: TabBarProps) {
           accessibilityLabel={item.accessibilityLabel ?? item.label}
           disableAutomaticContentInsets
         >
-          <NativeTabs.Trigger.Icon src={item.guideIcon ? { default: item.guideIcon, selected: item.icon.selected } : item.icon}
-            renderingMode={item.guideIcon ? { default: 'original', selected: 'template' } : undefined} />
+          <NativeTabs.Trigger.Icon src={item.icon} />
           <NativeTabs.Trigger.Label>{item.label}</NativeTabs.Trigger.Label>
           {item.badge ? <NativeTabs.Trigger.Badge>{item.badge}</NativeTabs.Trigger.Badge> : null}
         </NativeTabs.Trigger>

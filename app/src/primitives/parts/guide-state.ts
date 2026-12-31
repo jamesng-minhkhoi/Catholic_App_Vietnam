@@ -11,3 +11,22 @@ export function guideReducer(step: GuideStep, event: GuideEvent): GuideStep {
   if (step === 0 || step === 7 || GUIDE_ACTIONS[step - 1] !== event.action) return step;
   return next[event.action];
 }
+
+export function guideRouteMatches(step: GuideStep, pathname: string): boolean {
+  if (step === 0) return true;
+  if (step === 1 || step === 5) return pathname === '/';
+  if (step === 2 || step === 4) return pathname.startsWith('/readings/');
+  if (step === 3) return pathname === '/text-settings';
+  if (step === 6) return pathname === '/calendar';
+  return pathname === '/churches';
+}
+
+export function isWrongGuideTab(step: GuideStep, pathname: string): boolean {
+  const tabs = ['/', '/calendar', '/bible', '/churches', '/more'];
+  if (!tabs.includes(pathname)) return false;
+  if (step === 1) return pathname !== '/' && pathname !== '/more';
+  if (step === 5) return pathname !== '/' && pathname !== '/calendar';
+  if (step === 6) return pathname !== '/calendar' && pathname !== '/churches';
+  if (step === 7) return pathname !== '/churches';
+  return false;
+}

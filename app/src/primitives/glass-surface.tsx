@@ -13,6 +13,7 @@ export type GlassSurfaceProps = {
   children?: ReactNode;
   variant?: GlassSurfaceVariant;
   radius?: RadiusName;
+  readableTint?: boolean;
 };
 
 function radiusFor(variant: GlassSurfaceVariant, theme: Theme): number {
@@ -30,13 +31,13 @@ function realGlassAvailable(): boolean {
   return Platform.OS === 'ios' && isLiquidGlassAvailable() && isGlassEffectAPIAvailable();
 }
 
-export function GlassSurface({ children, variant = 'panel', radius }: GlassSurfaceProps) {
+export function GlassSurface({ children, variant = 'panel', radius, readableTint }: GlassSurfaceProps) {
   const theme = useTheme();
   const dark = theme.dark;
   const reduceTransparency = useReducedTransparency();
   const corner = radius ? theme.radius[radius] : radiusFor(variant, theme);
   const shadow = shadowFor(variant, dark, theme);
-  const glass = realGlassAvailable() && !reduceTransparency;
+  const glass = realGlassAvailable() && !reduceTransparency && !readableTint;
 
   if (!glass) {
     return (

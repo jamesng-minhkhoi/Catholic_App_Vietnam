@@ -3,7 +3,6 @@ import { useWords } from '@/i18n/use-words';
 import { calendarTabIcon, tabIcons } from '@/primitives/parts/tab-icons';
 import { TabBar } from '@/primitives/tab-bar';
 import { useGuideFlow } from '@/primitives/parts/use-guide-flow';
-import { guideCalendarIcon, guideChurchIcon } from '@/primitives/parts/guide-tab-icons';
 
 export default function TabsLayout() {
   const { tabs } = useWords();
@@ -19,9 +18,9 @@ export default function TabsLayout() {
     <TabBar onTabPress={tabPressed}
       items={[
         { name: 'index', label: tabs.today, icon: tabIcons.today },
-        { name: 'calendar', label: tabs.calendar, icon: calendarTabIcon(day), guideIcon: flow.step === 5 ? guideCalendarIcon(day) : undefined },
+        { name: 'calendar', label: tabs.calendar, icon: calendarTabIcon(day) },
         { name: 'bible', label: tabs.bible, icon: tabIcons.bible },
-        { name: 'churches', label: tabs.churches, icon: tabIcons.churches, guideIcon: flow.step === 6 ? guideChurchIcon : undefined },
+        { name: 'churches', label: tabs.churches, icon: tabIcons.churches },
         { name: 'more', label: tabs.more, icon: tabIcons.more },
       ]}
     />

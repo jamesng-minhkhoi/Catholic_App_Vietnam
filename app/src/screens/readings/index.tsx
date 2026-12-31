@@ -16,8 +16,7 @@ import { PageFrame } from '@/primitives/page-frame';
 import { ScrollList } from '@/primitives/scroll-list';
 import { SoftEdge } from '@/primitives/soft-edge';
 import { Spinner } from '@/primitives/spinner';
-import { GuideCoach } from '@/primitives/guide-coach';
-import { useGuideFlow } from '@/primitives/parts/use-guide-flow';
+import { GuideCoach, useGuideFlow } from '@/primitives/guide-coach';
 
 function back() {
   if (router.canGoBack()) router.back();

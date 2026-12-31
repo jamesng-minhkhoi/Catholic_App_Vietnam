@@ -1,5 +1,5 @@
-import { useEffect } from 'react';
-import { AccessibilityInfo } from 'react-native';
+import { useEffect, type ReactNode } from 'react';
+import { AccessibilityInfo, ScrollView } from 'react-native';
 import { AppText } from './app-text';
 import { Button } from './button';
 import { GlassSurface } from './glass-surface';
@@ -22,7 +22,14 @@ export type GuidePanelProps = {
   onClose: () => void;
   done?: boolean;
   embedded?: boolean;
+  maxHeight?: number;
 };
+
+function withSurface(content: ReactNode, finish: ReactNode, props: GuidePanelProps, large: boolean) {
+  if (props.embedded) return content;
+  const scroll = props.maxHeight ? <ScrollView bounces={false} style={{ maxHeight: props.maxHeight }} keyboardShouldPersistTaps="handled">{content}</ScrollView> : content;
+  return <GlassSurface variant="panel" readableTint={large}>{scroll}{large && finish ? <Stack padX="s16" padY="s12">{finish}</Stack> : null}</GlassSurface>;
+}
 
 export function GuidePanel(props: GuidePanelProps) {
   const large = useLargeText();
@@ -32,15 +39,16 @@ export function GuidePanel(props: GuidePanelProps) {
   const ring = <GuideProgress current={props.current} label={props.progressLabel} valueLabel={props.valueLabel} done={props.done} />;
   const close = <RoundButton icon="close" label={props.closeLabel} onPress={props.onClose} variant={mode === 'dark' ? 'onBlack' : 'light'} />;
   const copy = <Stack gap="s4" fill={!large}>
-    <AppText type="section" tone="textOnGlass" role="header">{headline}</AppText>
+    {large ? null : <AppText type="section" tone="textOnGlass" role="header">{headline}</AppText>}
     <AppText type="body" tone="textOnGlass">{props.action}</AppText>
-    {props.location ? <AppText type="label" tone="textQuietOnGlass">{props.location}</AppText> : null}
+    {props.location && (!large || props.current !== 1) ? <AppText type="label" tone="textQuietOnGlass">{props.location}</AppText> : null}
   </Stack>;
+  const finish = props.done ? <ThemeScope mode="light"><Button label={props.doneLabel} fullWidth onPress={props.onClose} /></ThemeScope> : null;
   const content = <Stack pad="s16" gap="s12">
       {large ? <>
         <Stack direction="row" align="center" justify="space-between">{ring}{close}</Stack>{copy}
       </> : <Stack direction="row" align="center" gap="s12">{ring}{copy}{close}</Stack>}
-      {props.done ? <ThemeScope mode="light"><Button label={props.doneLabel} fullWidth onPress={props.onClose} /></ThemeScope> : null}
+      {large ? null : finish}
     </Stack>;
-  return props.embedded ? content : <GlassSurface variant="panel">{content}</GlassSurface>;
+  return withSurface(content, finish, props, large);
 }
