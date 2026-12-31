@@ -3,7 +3,6 @@ import Animated, {
   cancelAnimation,
   useAnimatedStyle,
   useSharedValue,
-  withRepeat,
   withSequence,
   withTiming,
 } from 'react-native-reanimated';
@@ -51,13 +50,10 @@ export function Skeleton({ shape = 'group', active = true }: SkeletonProps) {
       pulse.set(1);
       return undefined;
     }
-    pulse.set(withRepeat(
-      withSequence(
-        withTiming(SKELETON_PULSE_MIN_OPACITY, timingConfig(tokens.motion.slowMs)),
-        withTiming(1, timingConfig(tokens.motion.slowMs)),
-      ),
-      -1,
-      false,
+    pulse.set(1);
+    pulse.set(withSequence(
+      withTiming(SKELETON_PULSE_MIN_OPACITY, timingConfig(tokens.motion.slowMs)),
+      withTiming(1, timingConfig(tokens.motion.slowMs)),
     ));
     return () => cancelAnimation(pulse);
   }, [active, pulse, reducedMotion]);

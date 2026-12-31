@@ -29,6 +29,7 @@ export function Photo({ source, shape = 'photo', label }: PhotoProps) {
       fallbackIcon="church"
       fallbackSize="iconNoPhoto"
       fallbackTone="iconMuted"
+      fadeInMs={theme.motion.slowMs}
     />
   );
 }

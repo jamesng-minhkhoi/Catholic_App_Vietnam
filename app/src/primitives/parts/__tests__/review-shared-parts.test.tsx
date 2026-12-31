@@ -2,6 +2,7 @@ import { describe, expect, jest, test } from '@jest/globals';
 import { StyleSheet, type StyleProp, type ViewStyle } from 'react-native';
 import { fireEvent, render, screen } from '@testing-library/react-native';
 
+import { Photo } from '@/primitives/photo';
 import { Picture } from '@/primitives/parts/picture';
 import { RaisedSurface } from '@/primitives/parts/raised-surface';
 import { tokens } from '@/theme/tokens.generated';
@@ -61,6 +62,11 @@ describe('review shared part extraction', () => {
     await render(<Picture source="photo.jpg" label="Anh" accessible frame={{}} {...fallback} />);
     expect(screen.getByTestId('expo-image')).toBeOnTheScreen();
     expect(screen.getByLabelText('Anh')).toBeOnTheScreen();
+  });
+
+  test('Photo uses the locked image reveal duration', async () => {
+    await render(<Photo source="photo.jpg" label="Anh" />);
+    expect(screen.getByTestId('expo-image').props.transition).toBe(tokens.motion.slowMs);
   });
 
   test('RaisedSurface passes press, radius and background through', async () => {

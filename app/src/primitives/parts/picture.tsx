@@ -16,6 +16,7 @@ export type PictureInput = {
   fallbackIcon: IconName;
   fallbackSize: IconSizeName;
   fallbackTone: ColorName;
+  fadeInMs?: number;
 };
 
 export function Picture({
@@ -26,6 +27,7 @@ export function Picture({
   fallbackIcon,
   fallbackSize,
   fallbackTone,
+  fadeInMs,
 }: PictureInput) {
   const [failedSource, setFailedSource] = useState<PictureSource | null>(null);
   const showImage = Boolean(source) && failedSource !== source;
@@ -36,6 +38,7 @@ export function Picture({
         <Image
           source={source}
           contentFit="cover"
+          transition={fadeInMs}
           style={StyleSheet.absoluteFill}
           accessible={false}
           onError={() => setFailedSource(source ?? null)}
