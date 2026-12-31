@@ -10,6 +10,7 @@ import type { PictureSource } from './picture';
 export type PhotoFillProps = {
   focal?: keyof typeof crops;
   source?: PictureSource;
+  contain?: boolean;
   gradient?: GradientName;
 };
 
@@ -32,7 +33,7 @@ const crops = {
   motherAndChild: crop(328, -58, 0, 700, 340),
 };
 
-export function PhotoFill({ source, focal, gradient }: PhotoFillProps) {
+export function PhotoFill({ source, focal, gradient, contain }: PhotoFillProps) {
   const theme = useTheme();
   const [failedSource, setFailedSource] = useState<PictureSource | null>(null);
   const showImage = source != null && source !== '' && failedSource !== source;
@@ -44,12 +45,12 @@ export function PhotoFill({ source, focal, gradient }: PhotoFillProps) {
       accessible={false}
       accessibilityElementsHidden
       importantForAccessibility="no-hide-descendants"
-      style={[StyleSheet.absoluteFill, { overflow: 'hidden', backgroundColor: theme.color.photoBackdrop }]}
+      style={[StyleSheet.absoluteFill, { overflow: 'hidden', backgroundColor: contain ? theme.color.page : theme.color.photoBackdrop }]}
     >
       {showImage ? (
         <Image
           source={source}
-          contentFit="cover"
+          contentFit={contain ? 'contain' : 'cover'}
           style={focal ? crops[focal] : StyleSheet.absoluteFill}
           accessible={false}
           onError={() => setFailedSource(source ?? null)}

@@ -40,9 +40,7 @@ export type MonthGridProps = {
 function renderDay(day: MonthGridDay | null, onChooseDay: (key: string) => void) {
   if (!day) return null;
   return (
-    <DayCell
-      day={day.day}
-      label={day.label}
+    <DayCell day={day.day} label={day.label}
       today={day.today}
       chosen={day.chosen}
       greatFeast={day.greatFeast}
@@ -105,6 +103,7 @@ function foldedWeek(weeks: MonthGridProps['weeks']) {
 
 export function MonthGrid(props: MonthGridProps) {
   const large = useLargeText();
+  const heading = monthHeading(props, large);
   const kept = foldedWeek(props.weeks)[0];
   const { onToggleFold, foldLabel } = props;
   const handle = onToggleFold || foldLabel ? (guard: DragGuard) => (
@@ -120,7 +119,7 @@ export function MonthGrid(props: MonthGridProps) {
       weeks={(guard) => props.weeks.map((week, index) => renderWeek(week, chooseWith(guard), index))}>
       <Stack gap="row">
         <Stack direction={large ? "column" : "row"} align={large ? "stretch" : "center"} justify="space-between" gap={large ? "item" : undefined}>
-          {monthHeading(props, large)}
+          {heading}
           <Stack direction="row" align="center" gap="s8">
             <RoundButton
               label={props.previousLabel}

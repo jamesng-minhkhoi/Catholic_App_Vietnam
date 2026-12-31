@@ -25,6 +25,7 @@ function useHourReader() {
   const part = data?.parts[index];
   const last = !data || index >= data.parts.length - 1;
   const dark = office === 'compline';
+
   const mode = dark ? 'dark' as const : 'light' as const;
   const round = dark ? 'onBlack' as const : 'light' as const;
   const next = async () => {
@@ -33,11 +34,11 @@ function useHourReader() {
   };
   const tabs = data?.parts.map((step, i) => ({ key: String(i), label: step.titleVi })) ?? [];
   const available = Boolean(data?.textAvailable && part);
-  return { available, common, nightPrayer, textSize, e1, textStep, data, status, index, select, busy, failed, weekday, back, part, last, dark, mode, round, next, tabs };
+  return { available, common, nightPrayer, textSize, e1, textStep, data, status, index, select, busy, failed, weekday, back, part, last, dark,  mode, round, next, tabs };
 }
 
 export default function HourReaderScreen() {
-  const { available, common, nightPrayer, textSize, e1, textStep, data, status, index, select, busy, failed, weekday, back, part, last, dark, mode, round, next, tabs } = useHourReader();
+  const { available, common, nightPrayer, textSize, e1, textStep, data, status, index, select, busy, failed, weekday, back, part, last, dark,  mode, round, next, tabs } = useHourReader();
   return <PageFrame variant={dark ? 'nightPrayer' : 'dayPrayer'}>
     <Stack direction="row" justify="space-between" align="center">
       <RoundButton label={common.close} icon="close" variant={round} onPress={back} />
