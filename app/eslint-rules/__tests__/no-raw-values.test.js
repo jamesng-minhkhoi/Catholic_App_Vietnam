@@ -4,6 +4,10 @@ const rule = require('../rules/no-raw-values');
 createTester().run('no-raw-values', rule, {
   valid: [
     {
+      code: 'export const A = ({ now }) => <AppText tone={now ? "red" : "text"} />;',
+      filename: 'src/components/hour-row.tsx',
+    },
+    {
       code: 'export const tokens = { color: "#D42F17", width: 12 };',
       filename: 'src/theme/tokens.generated.ts',
     },
@@ -37,6 +41,16 @@ createTester().run('no-raw-values', rule, {
     },
   ],
   invalid: [
+    {
+      code: 'const TONE = `red`; export const A = () => <AppText tone={TONE} />;',
+      filename: 'src/components/hour-row.tsx',
+      errors: 1,
+    },
+    {
+      code: 'export const A = () => <AppText color="red" />;',
+      filename: 'src/components/hour-row.tsx',
+      errors: 1,
+    },
     {
       code: 'export const box = { color: "#D42F17" };',
       filename: 'src/screens/home/index.tsx',

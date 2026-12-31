@@ -36,6 +36,16 @@ const isAllowedNumber = (value, key) => FLEX_KEYS.has(key) || value === 0 || val
 
 const isTypePosition = (node) => node.parent && node.parent.type === 'TSLiteralType';
 
+// `tone="red"` names the approved red token, it is not the CSS colour.
+const isToneToken = (node) => {
+  if (node.value !== 'red') return false;
+  let current = node.parent;
+  while (current && ['ConditionalExpression', 'LogicalExpression', 'JSXExpressionContainer'].includes(current.type)) {
+    current = current.parent;
+  }
+  return Boolean(current) && current.type === 'JSXAttribute' && current.name.name === 'tone';
+};
+
 const templateStart = (node) => {
   const first = node.quasis[0];
   if (!first) return '';
@@ -77,12 +87,12 @@ module.exports = {
         constants = collectNumericConstants(node);
       },
       Literal(node) {
-        if (isTypePosition(node)) return;
+        if (isTypePosition(node) || isToneToken(node)) return;
         if (typeof node.value === 'string' && isColorValue(node.value)) reportColor(node, node.value);
       },
       TemplateLiteral(node) {
         const start = templateStart(node);
-        if (HEX_TEMPLATE.test(start)) reportColor(node, start);
+        if (HEX_TEMPLATE.test(start) || (node.expressions.length === 0 && isColorValue(start))) reportColor(node, start);
       },
       Property(node) {
         checkKeyValue(node, propertyKey(node), node.value);

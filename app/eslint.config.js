@@ -21,18 +21,10 @@ const NODE_TEST_GLOBALS = {
   afterEach: 'readonly',
 };
 
-const sampleDataPatterns = [
-  '@/data/sample',
-  '@/data/sample/**',
-  '**/data/sample',
-  '**/data/sample/**',
-  '../data/sample',
-  '../data/sample/**',
-  '../../data/sample',
-  '../../data/sample/**',
-  '../../../data/sample',
-  '../../../data/sample/**',
-];
+const sampleDataPatterns = ['@', '**', '..', '../..', '../../..'].flatMap((root) => [
+  `${root}/data/sample`,
+  `${root}/data/sample/**`,
+]);
 
 module.exports = [
   ...expoConfig,
@@ -135,6 +127,11 @@ module.exports = [
         },
       ],
     },
+  },
+  {
+    // Tests sit beside the components they check. Test files only.
+    files: ['src/components/__tests__/*.test.tsx'],
+    rules: { 'contract/listed-parts-only': 'off', 'contract/imports-allowlist': 'off' },
   },
   {
     // The development-only parts page. Two named files, nothing else.
