@@ -1,4 +1,5 @@
 import { useEffect } from 'react';
+import { StyleSheet } from 'react-native';
 import Animated, {
   cancelAnimation,
   useAnimatedStyle,
@@ -11,7 +12,7 @@ import { timingConfig, useReducedMotionSafe } from '@/theme/motion';
 import { tokens } from '@/theme/tokens.generated';
 import { useTheme, type Theme } from '@/theme/use-theme';
 
-export type SkeletonShape = 'photo' | 'churchPhoto' | 'group' | 'line' | 'circle';
+export type SkeletonShape = 'fill' | 'photo' | 'churchPhoto' | 'group' | 'line' | 'circle';
 
 export const SKELETON_PULSE_MIN_OPACITY = 0.4;
 
@@ -21,6 +22,7 @@ export type SkeletonProps = {
 };
 
 function shapeStyle(shape: SkeletonShape, theme: Theme) {
+  if (shape === 'fill') return StyleSheet.absoluteFill;
   if (shape === 'circle') {
     const side = theme.size.avatar;
     return { width: side, height: side, borderRadius: theme.radius.circle };
