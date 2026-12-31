@@ -6,7 +6,7 @@ The design contract is in `../DESIGN.md` and `../design/`. It is frozen. If a va
 
 | Folder | Holds | May import |
 |---|---|---|
-| `src/app` | Route files. Each only opens one screen, under 20 lines | screens, navigation setup in `src/app/_layout*` may use primitives |
+| `src/app` | Route files. Each only opens one screen, under 20 lines | screens, navigation setup in `src/app/_layout*` may also use primitives, `src/theme/use-theme`, `src/data/provider` and `src/i18n/use-words` |
 | `src/screens/<name>` | Puts shared components together. No styles, no numbers, no raw words | components, data hooks, i18n |
 | `src/components` | The "Shared components" list in `COMPONENTS.md`, one file per name | primitives, theme, i18n types |
 | `src/primitives` | The "Primitives" and "Base primitives" lists, one file per name. The only place for raw React Native, Expo UI and Reanimated views | theme, services |

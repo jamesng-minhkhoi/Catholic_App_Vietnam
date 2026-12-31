@@ -1,0 +1,51 @@
+import type { ReactNode } from 'react';
+import { Pressable, StyleSheet, type PressableProps, type StyleProp, type ViewStyle } from 'react-native';
+import { LinearGradient } from 'expo-linear-gradient';
+import Animated from 'react-native-reanimated';
+
+import type { GradientValue, ShadowValue } from '@/theme/use-theme';
+
+export type RaisedSurfaceInput = {
+  children?: ReactNode;
+  radius: number;
+  backgroundColor?: string;
+  gradient?: GradientValue | null;
+  shadow?: ShadowValue | null;
+  focusOutline?: StyleProp<ViewStyle> | null;
+  animated?: unknown;
+  pressableStyle?: StyleProp<ViewStyle>;
+  pressableProps: PressableProps;
+};
+
+export function RaisedSurface({
+  children,
+  radius,
+  backgroundColor,
+  gradient,
+  shadow,
+  focusOutline,
+  animated,
+  pressableStyle,
+  pressableProps,
+}: RaisedSurfaceInput) {
+  return (
+    <Animated.View style={[shadow ? { boxShadow: shadow } : null, { borderRadius: radius }, focusOutline, animated as StyleProp<ViewStyle>]}>
+      <Pressable {...pressableProps} style={[styles.pressable, pressableStyle, { borderRadius: radius, backgroundColor }]}>
+        {gradient ? (
+          <LinearGradient
+            colors={gradient.colors}
+            locations={gradient.locations}
+            start={gradient.start}
+            end={gradient.end}
+            style={StyleSheet.absoluteFill}
+          />
+        ) : null}
+        {children}
+      </Pressable>
+    </Animated.View>
+  );
+}
+
+const styles = StyleSheet.create({
+  pressable: { overflow: 'hidden' },
+});
