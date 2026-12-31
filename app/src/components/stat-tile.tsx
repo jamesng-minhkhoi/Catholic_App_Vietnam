@@ -1,3 +1,4 @@
+import { useLargeText } from '@/primitives/parts/use-large-text';
 import { AppText } from '@/primitives/app-text';
 import { RaisedSurface } from '@/primitives/parts/raised-surface';
 import { spoken } from '@/primitives/parts/spoken';
@@ -13,6 +14,7 @@ export type StatTileProps = {
 };
 
 export function StatTile({ value, label, highlight, spokenLabel, onPress }: StatTileProps) {
+  const large = useLargeText();
   const theme = useTheme();
   const spokenText = spokenLabel ?? spoken(label, value);
   const tap = useTappable({ label: spokenText, onPress });
@@ -37,7 +39,7 @@ export function StatTile({ value, label, highlight, spokenLabel, onPress }: Stat
       pressableProps={pressableProps}
     >
       {value ? (
-        <AppText type="number" tone={highlight ? 'red' : 'text'}>{value}</AppText>
+        <AppText type="number" fitNumber={large} tone={highlight ? 'red' : 'text'}>{value}</AppText>
       ) : null}
       <AppText type="label" tone="textQuiet">{label}</AppText>
     </RaisedSurface>

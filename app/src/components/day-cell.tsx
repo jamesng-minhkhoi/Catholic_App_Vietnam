@@ -1,3 +1,4 @@
+import { useLargeText } from '@/primitives/parts/use-large-text';
 import { Box } from '@/primitives/parts/box';
 import { useTheme, type ColorName } from '@/theme/use-theme';
 
@@ -34,6 +35,14 @@ function backgroundFor(chosen?: boolean, current?: boolean): ColorName | undefin
   return undefined;
 }
 
+type CellSizes = { side: 'chapterCell' | 'dayCellHeight'; circle: 'chapterCell' | 'dayCirclePicker' | 'dayCircle' };
+
+/** Large text gets the biggest round cell, which still fits seven across. The number shrinks to stay whole. */
+function sizesFor(large: boolean, chapter?: boolean, picker?: boolean): CellSizes {
+  if (large || chapter) return { side: 'chapterCell', circle: 'chapterCell' };
+  return { side: 'dayCellHeight', circle: picker ? 'dayCirclePicker' : 'dayCircle' };
+}
+
 export function DayCell({
   day,
   label,
@@ -47,6 +56,7 @@ export function DayCell({
   chapter,
   disabled,
 }: DayCellProps) {
+  const large = useLargeText();
   const theme = useTheme();
   const { animatedStyle, focusStyle, pressableProps } = useTappable({
     label,
@@ -55,12 +65,11 @@ export function DayCell({
     scale: 'round',
     onPress,
   });
-  const side = chapter ? theme.size.chapterCell : theme.size.dayCellHeight;
-  const circle = chapter ? 'chapterCell' : picker ? 'dayCirclePicker' : 'dayCircle';
+  const { side, circle } = sizesFor(large, chapter, picker);
 
   return (
     <RaisedSurface
-      side={side}
+      side={theme.size[side]}
       radius={theme.radius.circle}
       focusOutline={focusStyle}
       animated={animatedStyle}
@@ -70,7 +79,7 @@ export function DayCell({
       <Stack direction="column" align="center" gap="pairTight">
         <Box width={circle} height={circle} radius="circle" align="center" justify="center"
           background={today && !chosen && !current ? 'red' : backgroundFor(chosen, current)}>
-          <AppText type={chapter ? 'section' : 'calendarDay'} tone={toneFor(chosen, today, otherMonth, current)} align="center">
+          <AppText fitNumber={large} type={chapter ? 'section' : 'calendarDay'} tone={toneFor(chosen, today, otherMonth, current)} align="center">
             {day}
           </AppText>
         </Box>

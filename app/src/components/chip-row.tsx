@@ -1,3 +1,4 @@
+import { useLargeText } from '@/primitives/parts/use-large-text';
 import { ChoiceChip, type ChoiceChipRole } from '@/primitives/choice-chip';
 import { SideScroll } from '@/primitives/parts/side-scroll';
 import { Stack } from '@/primitives/stack';
@@ -27,6 +28,7 @@ export function ChipRow({
   fade,
   disabledKey,
 }: ChipRowProps) {
+  const large = useLargeText();
   const chips = items.map((item) => (
     <ChoiceChip
       key={item.key}
@@ -42,7 +44,7 @@ export function ChipRow({
   ));
   return (
     <Stack padY="s2">
-      {fade ? <SideScroll fade>{chips}</SideScroll> : <Stack direction="row" gap="groupTight">{chips}</Stack>}
+      {fade || large ? <SideScroll fade>{chips}</SideScroll> : <Stack direction="row" gap="groupTight">{chips}</Stack>}
     </Stack>
   );
 }

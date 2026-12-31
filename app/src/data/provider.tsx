@@ -20,3 +20,5 @@ export function useRepositories(): Repositories {
   if (!value) throw new Error('missing-data-provider');
   return value;
 }
+
+export { useToday } from './hooks/use-today';

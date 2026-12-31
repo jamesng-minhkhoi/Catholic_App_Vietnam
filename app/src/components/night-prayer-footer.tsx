@@ -1,3 +1,4 @@
+import { useLargeText } from '@/primitives/parts/use-large-text';
 import { AppText } from '@/primitives/app-text';
 import { Button } from '@/primitives/button';
 import { Box } from '@/primitives/parts/box';
@@ -34,6 +35,7 @@ export function NightPrayerFooter({
   busy,
   busyLabel,
 }: NightPrayerFooterProps) {
+  const large = useLargeText();
   return (
     <ThemeScope mode="dark">
       <Box
@@ -46,8 +48,8 @@ export function NightPrayerFooter({
         justify="space-between"
       >
         <Stack direction="row" gap="rowAccessory">{renderSegments(total, current)}</Stack>
-        <Stack direction="row" align="center" justify="space-between" gap="item">
-          <Stack fill direction="column" gap="pairTight">
+        <Stack direction={large ? "column" : "row"} align={large ? "stretch" : "center"} justify="space-between" gap="item">
+          <Stack fill={!large} direction="column" gap="pairTight">
             <AppText type="section" tone="text">{stepTitle}</AppText>
             <AppText type="label" tone="textQuiet">{stepCounter}</AppText>
           </Stack>

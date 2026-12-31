@@ -1,3 +1,5 @@
+import { LabelValue } from '@/primitives/parts/label-value';
+import { useLargeText } from '@/primitives/parts/use-large-text';
 import { AppText } from '@/primitives/app-text';
 import { Avatar, type PictureSource } from '@/primitives/avatar';
 import { RaisedSurface } from '@/primitives/parts/raised-surface';
@@ -33,6 +35,7 @@ export function ResultRow({
   soonest,
   onPress,
 }: ResultRowProps) {
+  const large = useLargeText();
   const theme = useTheme();
   const { animatedStyle, focusStyle, pressableProps } = useTappable({
     label: spokenLabel ?? spoken(name, address, time ? spoken(timeLabel, time) : noTimeLabel),
@@ -56,20 +59,21 @@ export function ResultRow({
       pressableProps={pressableProps}
     >
       <Avatar source={photo} size="avatar" label={photoLabel} />
-      <Stack fill gap="pairTight">
+      <LabelValue value={
+        <Stack align={large ? "stretch" : "flex-end"} gap="pairTight">
+          {time ? (
+            <AppText type="body" tone={soonest ? 'red' : 'text'}>{time}</AppText>
+          ) : (
+            <AppText type="body" tone="textQuiet">{noTimeLabel}</AppText>
+          )}
+          {time && timeLabel ? (
+            <AppText type="label" tone="textQuiet">{timeLabel}</AppText>
+          ) : null}
+        </Stack>
+      }>
         <AppText type="body" tone="text">{name}</AppText>
         <AppText type="label" tone="textQuiet">{address}</AppText>
-      </Stack>
-      <Stack align="flex-end" gap="pairTight">
-        {time ? (
-          <AppText type="body" tone={soonest ? 'red' : 'text'}>{time}</AppText>
-        ) : (
-          <AppText type="body" tone="textQuiet">{noTimeLabel}</AppText>
-        )}
-        {time && timeLabel ? (
-          <AppText type="label" tone="textQuiet">{timeLabel}</AppText>
-        ) : null}
-      </Stack>
+      </LabelValue>
     </RaisedSurface>
   );
 }

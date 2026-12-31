@@ -1,3 +1,4 @@
+import { useLargeText } from '@/primitives/parts/use-large-text';
 import { AppText } from '@/primitives/app-text';
 import { GlassSurface } from '@/primitives/glass-surface';
 import type { IconName } from '@/primitives/icon';
@@ -71,6 +72,7 @@ export function VerseActions({
   copyDisabled,
   visible = true,
 }: VerseActionsProps) {
+  const large = useLargeText();
   if (!visible) return null;
 
   const actions: VerseAction[] = [
@@ -91,7 +93,7 @@ export function VerseActions({
             {hint ? <AppText type="label" tone="textQuietOnGlass">{hint}</AppText> : null}
           </Stack>
         </Stack>
-        <Stack direction="row" align="flex-start" justify="space-between">
+        <Stack direction="row" align="flex-start" wrap={large} justify="space-between">
           {actions.map(renderAction)}
         </Stack>
       </Stack>

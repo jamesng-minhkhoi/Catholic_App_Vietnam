@@ -1,3 +1,4 @@
+import { useLargeText } from '@/primitives/parts/use-large-text';
 import { AppText } from '@/primitives/app-text';
 import { Icon } from '@/primitives/icon';
 import { Press } from '@/primitives/press';
@@ -46,25 +47,25 @@ function accessoryFor(props: DownloadRowProps) {
 
 export function DownloadRow(props: DownloadRowProps) {
   const { title, detail, state = 'done', progress, progressLabel, divider } = props;
+  const large = useLargeText();
   const active = state === 'downloading';
 
   return (
     <Box
-      direction="row"
-      align="center"
+      direction={large ? "column" : "row"} align={large ? "stretch" : "center"}
       gap="row"
       padY="s8"
       minHeight={active ? 'rowDownloadActiveMin' : 'rowTallMin'}
       border={divider ? 'divider' : 'none'}
     >
-      <Stack fill gap="pairTight">
+      <Stack fill={!large} gap="pairTight">
         <AppText type="body" tone="text">{title}</AppText>
         {detail ? <AppText type="label" tone="textQuiet">{detail}</AppText> : null}
         {active && progress !== undefined ? (
           <ProgressBar value={progress} label={progressLabel} />
         ) : null}
       </Stack>
-      <Stack align="flex-end">{accessoryFor(props)}</Stack>
+      <Stack align={large ? "flex-start" : "flex-end"}>{accessoryFor(props)}</Stack>
     </Box>
   );
 }

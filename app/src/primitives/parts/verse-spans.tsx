@@ -1,3 +1,4 @@
+import { useLargeText } from '@/primitives/parts/use-large-text';
 import { Pressable, StyleSheet, Text, View, type TextStyle } from 'react-native';
 
 import { useTheme, type Theme } from '@/theme/use-theme';
@@ -92,6 +93,7 @@ const styles = StyleSheet.create({ target: { flex: 1 } });
 
 export function VerseSpans(props: VerseSpansProps) {
   const theme = useTheme();
+  const large = useLargeText();
   if (!props.dropCap) return paragraph(theme, props);
 
   // The number stands two reading lines tall. A shorter line would cut off its top on iOS.
@@ -99,9 +101,9 @@ export function VerseSpans(props: VerseSpansProps) {
   const dropCapStyle: TextStyle = { ...theme.type.dropCap, lineHeight, color: theme.color.textLargeGrey };
 
   return (
-    <Stack direction="row" align="flex-start" gap="s8">
+    <Stack direction={large ? "column" : "row"} align={large ? "stretch" : "flex-start"} gap="s8">
       <Text style={dropCapStyle} allowFontScaling>{props.dropCap}</Text>
-      <Stack fill>{paragraph(theme, props)}</Stack>
+      <Stack fill={!large}>{paragraph(theme, props)}</Stack>
     </Stack>
   );
 }

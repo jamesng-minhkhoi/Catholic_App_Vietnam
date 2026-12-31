@@ -1,3 +1,4 @@
+import { useLargeText } from '@/primitives/parts/use-large-text';
 import { Stack } from '@/primitives/stack';
 
 import { DayCell } from '@/components/day-cell';
@@ -10,11 +11,12 @@ export type ChapterGridProps = {
 };
 
 const COLUMNS = 5;
+const LARGE_COLUMNS = 3;
 
-function rowsOf(chapters: readonly number[]): number[][] {
+function rowsOf(chapters: readonly number[], columns: number): number[][] {
   const rows: number[][] = [];
-  for (let index = 0; index < chapters.length; index += COLUMNS) {
-    rows.push(chapters.slice(index, index + COLUMNS));
+  for (let index = 0; index < chapters.length; index += columns) {
+    rows.push(chapters.slice(index, index + columns));
   }
   return rows;
 }
@@ -41,9 +43,10 @@ function renderRow(
 }
 
 export function ChapterGrid(props: ChapterGridProps) {
+  const columns = useLargeText() ? LARGE_COLUMNS : COLUMNS;
   return (
     <Stack direction="column" gap="s8">
-      {rowsOf(props.chapters).map((row, index) => renderRow(row, props, index))}
+      {rowsOf(props.chapters, columns).map((row, index) => renderRow(row, props, index))}
     </Stack>
   );
 }

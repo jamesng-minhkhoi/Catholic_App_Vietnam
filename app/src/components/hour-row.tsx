@@ -1,10 +1,10 @@
+import { LabelValue } from '@/primitives/parts/label-value';
 import { Box } from '@/primitives/parts/box';
 import { RailLine } from '@/primitives/parts/rail-line';
 import { AppText } from '@/primitives/app-text';
 import { Icon } from '@/primitives/icon';
 import { RaisedSurface } from '@/primitives/parts/raised-surface';
 import { useTappable } from '@/primitives/parts/use-tappable';
-import { Stack } from '@/primitives/stack';
 import { useTheme } from '@/theme/use-theme';
 
 export type HourRowProps = {
@@ -43,10 +43,9 @@ export function HourRow({ name, timeLabel, label, now, onPress, first, last, dis
         <RailLine hidden={last} />
       </Box>
       <Box fill direction="row" align="center" gap="row" padY="s16">
-        <Stack fill><AppText type="body">{name}</AppText></Stack>
-        {now ? <AppText type="body" tone="red">{timeLabel}</AppText> : (
-          <AppText type="body" tone="textQuiet">{timeLabel}</AppText>
-        )}
+        <LabelValue value={<AppText type="body" tone={now ? 'red' : 'textQuiet'}>{timeLabel}</AppText>}>
+          <AppText type="body">{name}</AppText>
+        </LabelValue>
         <Icon name="chevron-right" size="iconChevron" tone="iconMuted" />
       </Box>
     </RaisedSurface>

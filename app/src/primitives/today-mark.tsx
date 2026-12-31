@@ -4,11 +4,22 @@ import { useTheme } from '@/theme/use-theme';
 
 export type TodayMarkProps = {
   day: string;
+  variant?: 'today' | 'weekday' | 'day';
   label?: string;
 };
 
-export function TodayMark({ day, label }: TodayMarkProps) {
+export function TodayMark({ day, label, variant }: TodayMarkProps) {
   const theme = useTheme();
+  if (variant === 'weekday' || variant === 'day') {
+    const weekday = variant === 'weekday';
+    const type = weekday ? theme.type.small : theme.type.timelineDay;
+    const color = weekday ? theme.color.textQuiet : theme.color.text;
+    return (
+      <Text allowFontScaling={false} numberOfLines={1} style={[type, { color, textAlign: 'center' }]}>
+        {day}
+      </Text>
+    );
+  }
   const [width, height] = theme.size.todayShape;
   const [tabWidth, tabHeight] = theme.size.todayTab;
   const bodyHeight = height - tabHeight;

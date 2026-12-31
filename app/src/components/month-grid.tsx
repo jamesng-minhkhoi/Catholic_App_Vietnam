@@ -1,3 +1,4 @@
+import { useLargeText } from '@/primitives/parts/use-large-text';
 import { AppText } from '@/primitives/app-text';
 import { DayCell } from '@/components/day-cell';
 import { GrabHandle } from '@/primitives/grab-handle';
@@ -58,12 +59,12 @@ function renderWeek(days: readonly (MonthGridDay | null)[], onChooseDay: (key: s
   );
 }
 
-function renderWeekdays(weekdays: readonly string[]) {
+function renderWeekdays(weekdays: readonly string[], large: boolean) {
   return (
     <Stack direction="row" align="center">
       {weekdays.map((weekday, index) => (
         <Stack key={index} fill align="center">
-          <AppText type="small" tone="textQuiet" align="center">{weekday}</AppText>
+          <AppText type="small" fitNumber={large} tone="textQuiet" align="center">{weekday}</AppText>
         </Stack>
       ))}
     </Stack>
@@ -79,12 +80,13 @@ function foldedWeek(weeks: MonthGridProps['weeks']) {
 }
 
 export function MonthGrid(props: MonthGridProps) {
+  const large = useLargeText();
   const visibleWeeks = props.folded ? foldedWeek(props.weeks) : props.weeks;
 
   return (
     <Stack direction="column" gap="s12">
-      <Stack direction="row" align="center" justify="space-between" gap="item">
-        <Stack direction="row" align="flex-end" gap="s8" fill wrap>
+      <Stack direction={large ? "column" : "row"} align={large ? "stretch" : "center"} justify="space-between" gap="item">
+        <Stack direction="row" align="flex-end" gap="s8" fill={!large} wrap>
           <AppText type="title">{props.monthLabel}</AppText>
           <AppText type="title" tone="textLargeGrey">{props.yearLabel}</AppText>
         </Stack>
@@ -103,7 +105,7 @@ export function MonthGrid(props: MonthGridProps) {
           />
         </Stack>
       </Stack>
-      {renderWeekdays(props.weekdays)}
+      {renderWeekdays(props.weekdays, large)}
       <Stack direction="column" gap="s4">
         {visibleWeeks.map((week, index) => renderWeek(week, props.onChooseDay, index))}
       </Stack>

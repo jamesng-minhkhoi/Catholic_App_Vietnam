@@ -1,5 +1,5 @@
 import { useState, type ReactNode } from 'react';
-import { ScrollView, StyleSheet, useWindowDimensions, View } from 'react-native';
+import { ScrollView, StyleSheet, View } from 'react-native';
 
 import { useTheme, type SpaceName, type Theme } from '@/theme/use-theme';
 
@@ -50,6 +50,3 @@ const styles = StyleSheet.create({
   },
 });
 
-export function useLargeText() {
-  return useWindowDimensions().fontScale >= 2;
-}

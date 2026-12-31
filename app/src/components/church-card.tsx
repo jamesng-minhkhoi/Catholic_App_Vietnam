@@ -1,3 +1,5 @@
+import { LabelValue } from '@/primitives/parts/label-value';
+import { useLargeText } from '@/primitives/parts/use-large-text';
 import { AppText } from '@/primitives/app-text';
 import { Avatar } from '@/primitives/avatar';
 import { FactChip } from '@/primitives/fact-chip';
@@ -9,7 +11,6 @@ import { useTappable } from '@/primitives/parts/use-tappable';
 import { Skeleton } from '@/primitives/skeleton';
 import { Stack } from '@/primitives/stack';
 import type { PictureSource } from '@/primitives/avatar';
-import type { Theme } from '@/theme/use-theme';
 import { useTheme } from '@/theme/use-theme';
 
 export type ChurchCardProps = {
@@ -57,29 +58,31 @@ function photoFrame(props: ChurchCardProps) {
   );
 }
 
-function infoSection(theme: Theme, props: ChurchCardProps) {
+function infoSection(large: boolean, props: ChurchCardProps) {
   return (
     <Stack direction="row" align="center" gap="item">
       <Avatar source={props.avatar} size="avatar" label={props.avatarLabel} />
-      <Stack fill gap="pairTight">
+      <LabelValue value={
+        <Stack align={large ? "stretch" : "flex-end"} gap="pairTight">
+          {props.time ? (
+            <AppText type="cardTitle" tone={props.soonest ? 'red' : 'text'}>{props.time}</AppText>
+          ) : (
+            <AppText type="body" tone="textQuiet">{props.noTimeLabel}</AppText>
+          )}
+          {props.time && props.timeLabel ? (
+            <AppText type="label" tone="textQuiet">{props.timeLabel}</AppText>
+          ) : null}
+        </Stack>
+      }>
         <AppText type="cardTitle" tone="text">{props.name}</AppText>
         <AppText type="label" tone="textQuiet">{props.address}</AppText>
-      </Stack>
-      <Stack align="flex-end" gap="pairTight">
-        {props.time ? (
-          <AppText type="cardTitle" tone={props.soonest ? 'red' : 'text'}>{props.time}</AppText>
-        ) : (
-          <AppText type="body" tone="textQuiet">{props.noTimeLabel}</AppText>
-        )}
-        {props.time && props.timeLabel ? (
-          <AppText type="label" tone="textQuiet">{props.timeLabel}</AppText>
-        ) : null}
-      </Stack>
+      </LabelValue>
     </Stack>
   );
 }
 
 export function ChurchCard(props: ChurchCardProps) {
+  const large = useLargeText();
   const theme = useTheme();
   const { animatedStyle, focusStyle, pressableProps } = useTappable({
     label: props.spokenLabel ?? spoken(
@@ -99,7 +102,7 @@ export function ChurchCard(props: ChurchCardProps) {
       pressableProps={pressableProps}
     >
       {props.loading ? loadingContent() : photoFrame(props)}
-      {props.loading ? null : infoSection(theme, props)}
+      {props.loading ? null : infoSection(large, props)}
     </RaisedSurface>
   );
 }

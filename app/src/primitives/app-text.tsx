@@ -1,3 +1,4 @@
+import { useLargeText } from '@/primitives/parts/use-large-text';
 import type { ReactNode } from 'react';
 import type { AccessibilityRole } from 'react-native';
 import { Text } from 'react-native';
@@ -9,6 +10,7 @@ export type AppTextProps = {
   type?: TypeName;
   tone?: ColorName;
   align?: 'left' | 'center' | 'right' | 'auto';
+  fitNumber?: boolean;
   lines?: number;
   role?: AccessibilityRole;
   label?: string;
@@ -19,13 +21,16 @@ export function AppText({
   type = 'body',
   tone = 'text',
   align,
+  fitNumber,
   lines,
   role,
   label,
 }: AppTextProps) {
+  const large = useLargeText();
   const theme = useTheme();
   const style = {
     ...theme.type[type],
+    ...(large && (fitNumber || type === 'textSizeLargeGlyph') ? { lineHeight: undefined } : {}),
     color: theme.color[tone],
     textAlign: align,
   };
@@ -33,7 +38,8 @@ export function AppText({
   return (
     <Text
       style={style}
-      numberOfLines={lines}
+      numberOfLines={fitNumber ? 1 : lines}
+      adjustsFontSizeToFit={fitNumber}
       accessibilityRole={role}
       accessibilityLabel={label}
       allowFontScaling

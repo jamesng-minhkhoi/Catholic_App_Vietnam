@@ -1,3 +1,5 @@
+import { LabelValue } from '@/primitives/parts/label-value';
+import { useLargeText } from '@/primitives/parts/use-large-text';
 import { AppText } from '@/primitives/app-text';
 import type { PictureSource } from '@/primitives/avatar';
 import { GlassSurface } from '@/primitives/glass-surface';
@@ -35,6 +37,7 @@ export function MapCard({
   soonest,
   onPress,
 }: MapCardProps) {
+  const large = useLargeText();
   const theme = useTheme();
   const { animatedStyle, focusStyle, pressableProps } = useTappable({
     label: spokenLabel ?? spoken(name, address, time ? spoken(timeLabel, time) : noTimeLabel),
@@ -59,20 +62,21 @@ export function MapCard({
         pressableProps={pressableProps}
       >
         <Thumb source={photo} label={photoLabel} />
-        <Stack fill gap="pairTight">
+        <LabelValue value={
+          <Stack align={large ? "stretch" : "flex-end"} gap="pairTight">
+            {time ? (
+              <AppText type="cardTitle" tone={soonest ? 'red' : 'textOnGlass'}>{time}</AppText>
+            ) : (
+              <AppText type="body" tone="textQuietOnGlass">{noTimeLabel}</AppText>
+            )}
+            {time && timeLabel ? (
+              <AppText type="label" tone="textQuietOnGlass">{timeLabel}</AppText>
+            ) : null}
+          </Stack>
+        }>
           <AppText type="cardTitle" tone="textOnGlass">{name}</AppText>
           <AppText type="label" tone="textQuietOnGlass">{address}</AppText>
-        </Stack>
-        <Stack align="flex-end" gap="pairTight">
-          {time ? (
-            <AppText type="cardTitle" tone={soonest ? 'red' : 'textOnGlass'}>{time}</AppText>
-          ) : (
-            <AppText type="body" tone="textQuietOnGlass">{noTimeLabel}</AppText>
-          )}
-          {time && timeLabel ? (
-            <AppText type="label" tone="textQuietOnGlass">{timeLabel}</AppText>
-          ) : null}
-        </Stack>
+        </LabelValue>
       </RaisedSurface>
     </GlassSurface>
   );

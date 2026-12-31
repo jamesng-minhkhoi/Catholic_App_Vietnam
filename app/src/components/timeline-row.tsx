@@ -31,12 +31,8 @@ export type TimelineRowProps = {
 function renderRail(props: TimelineRowProps) {
   return (
     <Box width="timelineRail" align="center" gap="pairTight">
-      <AppText type="small" tone="textQuiet" align="center">{props.weekday}</AppText>
-      {props.today ? (
-        <TodayMark day={String(props.day)} />
-      ) : (
-        <AppText type="timelineDay" align="center">{String(props.day)}</AppText>
-      )}
+      <TodayMark variant="weekday" day={props.weekday} />
+      <TodayMark variant={props.today ? 'today' : 'day'} day={String(props.day)} />
       {props.last ? null : <RailLine />}
     </Box>
   );

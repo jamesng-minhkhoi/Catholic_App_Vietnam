@@ -1,3 +1,4 @@
+import { useLargeText } from '@/primitives/parts/use-large-text';
 
 import { AppText } from '@/primitives/app-text';
 import { Press } from '@/primitives/press';
@@ -11,12 +12,12 @@ export type MessageProps = {
 };
 
 export function Message({ message, actionLabel, onAction, visible = true }: MessageProps) {
+  const large = useLargeText();
   if (!visible) return null;
 
   return (
     <Box
-      direction="row"
-      align="center"
+      padY={large ? 's16' : undefined} direction={large ? 'column' : 'row'} align={large ? 'flex-start' : 'center'}
       justify="space-between"
       gap="item"
       minHeight="messageHeight"

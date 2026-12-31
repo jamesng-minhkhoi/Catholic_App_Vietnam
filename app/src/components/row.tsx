@@ -1,3 +1,4 @@
+import { LabelValue } from '@/primitives/parts/label-value';
 import { AppText } from '@/primitives/app-text';
 import { Icon, type IconName } from '@/primitives/icon';
 import { Box } from '@/primitives/parts/box';
@@ -23,7 +24,6 @@ export type RowProps = {
   divider?: boolean; onGlass?: boolean;
 };
 
-type Tap = ReturnType<typeof useTappable>;
 
 function ignoreSwitch() {}
 
@@ -50,10 +50,6 @@ function styleFor(theme: Theme, detail: string | undefined, divider: boolean | u
   };
 }
 
-function pressableFor(tap: Tap, disabled: boolean | undefined, reason: string | undefined) {
-  return { ...tap.pressableProps, accessibilityHint: disabled ? reason : undefined };
-}
-
 function switchFor(props: RowProps) {
   return () => props.onSwitchChange?.(!props.switchValue);
 }
@@ -73,31 +69,36 @@ function languageFlag(variant: RowVariant, flag?: string) {
   return <FlagGlyph flag={flag} />;
 }
 
-function accessoryFor(props: RowProps, quiet: ColorName, chevron: boolean) {
-  const { variant = 'link', loading, chosen, value, flag } = props;
+function accessoryFor(props: RowProps, value: React.ReactNode, chevron: boolean) {
+  const { variant = 'link', loading, chosen, flag } = props;
   if (loading) return <Spinner active />;
   if (variant === 'switch') return switchAccessory(props);
   if (variant === 'choice') return <RadioMark checked={Boolean(chosen)} />;
   return (
     <Stack direction="row" align="center" gap="rowAccessory">
       {languageFlag(variant, flag)}
-      {value ? <AppText type="body" tone={quiet}>{value}</AppText> : null}
+      {value}
       {chevron ? <Icon name="chevron-right" size="iconChevron" tone="iconMuted" /> : null}
     </Stack>
   );
 }
 
+function shownValue({ loading, variant, value }: RowProps) {
+  return loading || variant === 'choice' || variant === 'switch' ? undefined : value;
+}
+
 function contentFor(props: RowProps, quiet: ColorName, chevron: boolean) {
+  const value = shownValue(props);
   const showFlagLeft = props.flag && props.variant !== 'language';
   return (
     <>
       {showFlagLeft ? <FlagGlyph flag={props.flag ?? ''} /> : null}
       {props.icon ? <Icon name={props.icon} size="iconLarge" tone={props.iconTone ?? 'textQuiet'} /> : null}
-      <Stack fill gap="pairTight">
+      <LabelValue value={value ? <AppText type="body" tone={quiet}>{value}</AppText> : null}
+        accessory={(inline) => accessoryFor(props, inline, chevron)}>
         <AppText type="body" tone="text">{props.label}</AppText>
         {props.detail ? <AppText type="label" tone={quiet}>{props.detail}</AppText> : null}
-      </Stack>
-      {accessoryFor(props, quiet, chevron)}
+      </LabelValue>
     </>
   );
 }
@@ -132,9 +133,7 @@ export function Row(props: RowProps) {
   });
   const chevron = chevronFor(variant, showChevron);
 
-  if (!tappable) {
-    return valueRow(props, quiet, chevron, baseLabel);
-  }
+  if (!tappable) return valueRow(props, quiet, chevron, baseLabel);
 
   return (
     <RaisedSurface
@@ -142,7 +141,7 @@ export function Row(props: RowProps) {
       focusOutline={tap.focusStyle}
       animated={tap.animatedStyle}
       pressableStyle={styleFor(theme, detail, props.divider)}
-      pressableProps={pressableFor(tap, props.disabled, props.unavailableReason)}
+      pressableProps={{ ...tap.pressableProps, accessibilityHint: props.disabled ? props.unavailableReason : undefined }}
     >
       {contentFor(props, quiet, chevron)}
     </RaisedSurface>

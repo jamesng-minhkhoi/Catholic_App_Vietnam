@@ -1,4 +1,4 @@
-import { useLargeText } from '@/primitives/parts/side-scroll';
+import { useLargeText } from '@/primitives/parts/use-large-text';
 import { Button } from '@/primitives/button';
 import { Stack } from '@/primitives/stack';
 

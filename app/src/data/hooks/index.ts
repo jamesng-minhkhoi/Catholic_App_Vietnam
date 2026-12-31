@@ -1,3 +1,4 @@
+export { useToday } from './use-today';
 export type { Loadable } from './use-loadable';
 export { useDay, useMonth } from './use-day';
 export { useReading, useReadingSet } from './use-reading';
