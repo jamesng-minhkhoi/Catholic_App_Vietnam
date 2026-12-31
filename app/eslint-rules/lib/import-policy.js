@@ -1,5 +1,7 @@
 const RELATIVE_PATH = /^\.{1,2}\//;
 const ALIAS_PATH = /^@\//;
+// Colours and sizes reach parts through useTheme() only, never from the raw values file.
+const RAW_VALUES = /(?:^|\/)tokens(?:\.generated)?(?:\.ts)?$/;
 const LAYOUT_PACKAGES = new Set([
   'expo-font',
   'expo-splash-screen',
@@ -16,6 +18,7 @@ const isLayoutSource = (folder, source, isLayout) => folder === 'app' && isLayou
 
 const allowedSource = (folder, source, isLayout) => {
   if (source === 'react') return true;
+  if (RAW_VALUES.test(source)) return false;
   if (isRelative(source) || isAlias(source)) return true;
   if (folder === 'screens') return source === 'expo-router';
   if (folder === 'components') return false;

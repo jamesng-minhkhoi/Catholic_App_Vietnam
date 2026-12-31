@@ -46,6 +46,16 @@ createTester().run('imports-allowlist', rule, {
   ],
   invalid: [
     {
+      code: "import { tokens } from '@/theme/tokens.generated'; export const a = tokens;",
+      filename: 'src/components/row.tsx',
+      errors: 1,
+    },
+    {
+      code: "import { tokens } from '../../theme/tokens.generated'; export const a = tokens;",
+      filename: 'src/screens/home/index.tsx',
+      errors: 1,
+    },
+    {
       code: 'import { View } from "react-native"; export const A = () => null;',
       filename: 'src/components/row.tsx',
       errors: 1,

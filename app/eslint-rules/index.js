@@ -12,6 +12,7 @@ const rules = {
   'route-files-thin': require('./rules/route-files-thin'),
   'imports-allowlist': require('./rules/imports-allowlist'),
   'no-create-element': require('./rules/no-create-element'),
+  'no-type-casts': require('./rules/no-type-casts'),
 };
 
 module.exports = { rules };

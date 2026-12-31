@@ -80,6 +80,7 @@ module.exports = [
       'contract/route-files-thin': 'error',
       'contract/imports-allowlist': 'error',
       'contract/no-create-element': 'error',
+      'contract/no-type-casts': 'error',
       'no-restricted-imports': [
         'error',
         {
