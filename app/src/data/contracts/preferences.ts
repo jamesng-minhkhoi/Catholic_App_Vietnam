@@ -1,5 +1,5 @@
 export type Preferences = {
-  readonly language: 'vi' | 'en';
+  readonly language: 'vi' | 'en' | 'fr';
   readonly theme: 'light' | 'dark' | 'system';
   readonly textStep: number;
   readonly welcomeSeen: boolean;

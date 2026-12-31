@@ -3,7 +3,7 @@ import { useAppVersion } from '@/data/hooks/use-app-version';
 import { useReminderPreferences } from '@/data/hooks/use-reminders';
 import { useSource } from '@/data/hooks/use-sources';
 import { usePreferences } from '@/data/hooks/use-preferences';
-import { useWords } from '@/i18n/use-words';
+import { languageOptions, useWords } from '@/i18n/use-words';
 import { TopBar } from '@/components/top-bar';
 import { Row } from '@/components/row';
 import { Group } from '@/primitives/group';
@@ -13,8 +13,10 @@ import { Stack } from '@/primitives/stack';
 import { ScrollList } from '@/primitives/scroll-list';
 
 export default function SettingsScreen() {
-  const { common, settings, textSize, e1 } = useWords();
+  const words = useWords();
+  const { common, settings, textSize } = words;
   const prefs = usePreferences();
+  const selected = languageOptions(words)[prefs.language];
   const version = useAppVersion();
   const reminderSettings = useReminderPreferences();
   const reminderCount = reminderSettings.data ? [reminderSettings.data.daily_reading, reminderSettings.data.night_prayer].filter(item => item.enabled).length : undefined;
@@ -33,7 +35,7 @@ export default function SettingsScreen() {
         <Row label={settings.bibleTranslation} value={edition.data?.editionVi} onPress={() => openChoice('translation')} />
       </Group>
       <Group>
-        <Row variant="language" flag={prefs.language === 'vi' ? e1.vietnamFlag : e1.englishFlag} label={settings.language} value={prefs.language === 'vi' ? common.languageVietnamese : common.languageEnglish} onPress={() => openChoice('language')} divider />
+        <Row variant="language" flag={selected.flag} label={settings.language} value={selected.label} onPress={() => openChoice('language')} divider />
         <Row label={settings.diocese} value={settings.generalCalendar} onPress={() => openChoice('diocese')} />
       </Group>
       <Group>

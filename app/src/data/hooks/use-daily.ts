@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useState } from 'react';
-import { formatDottedDate, fromIsoDate, toIsoDate } from '../../logic/date';
+import { fromIsoDate, toIsoDate, weekdayIndex } from '../../logic/date';
 import { nextFeast } from '../../logic/agenda';
 import type { NetworkStatus } from '../../services/network';
 import { useNetwork, useRepositories } from '../provider';
@@ -60,7 +60,7 @@ function useUpcoming(today: ReturnType<typeof useToday>) {
   const next = useFeasts(today.year + 1);
   const feast = nextFeast(today, [...current.data ?? [], ...next.data ?? []]);
   const date = feast && fromIsoDate(feast.date);
-  return feast && date ? { ...feast, value: formatDottedDate(date) } : undefined;
+  return feast && date ? feast : undefined;
 }
 
 export function useDaily() {
@@ -72,7 +72,7 @@ export function useDaily() {
   const pack = useDownloadPack('pack-calendar-readings');
   const updated = pack.data?.updatedOn;
   return {
-    ...record, iso, church, mass, feast: useUpcoming(today), offline: useOffline(),
+    ...record, iso, civil: { ...today, weekday: weekdayIndex(today) }, church, mass, feast: useUpcoming(today), offline: useOffline(),
     savedOn: updated && fromIsoDate(updated),
     focal: heroFocal(record.day?.heroAsset),
     photo: picture(record.day?.heroAsset),

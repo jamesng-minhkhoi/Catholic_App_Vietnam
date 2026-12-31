@@ -29,7 +29,7 @@ export default function TodayScreen() {
   const { revision, focused } = useTabReset();
   const betaFixture = useBetaFixtureBuild();
   const { today, common, sources } = useWords();
-  const { day, photo, focal, iso, meta, church, mass, feast, offline, savedOn, failed, loading, refreshing, refresh } = useDaily();
+  const { day, civil, photo, focal, iso, meta, church, mass, feast, offline, savedOn, failed, loading, refreshing, refresh } = useDaily();
   if (!day?.titleVi) return (
     <PageFrame>
       {loading ? <Spinner /> : (
@@ -43,14 +43,15 @@ export default function TodayScreen() {
   const openChurch = () => church
     ? router.push({ pathname: '/church/[id]', params: { id: church.churchId } })
     : router.navigate('/churches');
+  const dateLabel = common.timelineAria(civil.weekday, civil.day, civil.month, false);
   const massLabel = mass.status === 'missing' || mass.status === 'error' ? common.noMassTime : today.nearestMass;
   return (
     <PageFrame variant="edgeToEdge" lightStatus={focused}>
       <ScrollList key={String(revision)} variant="photo" data={[day]} refreshing={refreshing} onRefresh={refresh}
         renderItem={(_, __, scrollOffset) => (
           <>
-            <PhotoHeader variant="hero" focal={focal} scrollOffset={scrollOffset} label={day.civilDateLabelVi} source={photo} title={day.titleVi ?? undefined}
-              subtitle={day.civilDateLabelVi} meta={meta} />
+            <PhotoHeader variant="hero" focal={focal} scrollOffset={scrollOffset} label={dateLabel} source={photo} title={day.titleVi ?? undefined}
+              subtitle={dateLabel} meta={meta} />
             <WhiteSheet hero>
               <Stack gap="s20">
                 {betaFixture && <SavedNotice title={today.betaFixtureNotice} />}
@@ -62,7 +63,7 @@ export default function TodayScreen() {
                       <StatTile value={mass.data?.time} highlight label={church ? massLabel : today.findMass} onPress={openChurch} />
                     </Stack>
                     {feast && <Stack fill stackAtLargeText>
-                      <StatTile value={feast.value} label={feast.nameVi}
+                      <StatTile value={common.shortDate(feast.dayOfMonth, feast.month)} label={feast.nameVi}
                         onPress={() => router.push({ pathname: '/day/[date]', params: { date: feast.date } })} />
                     </Stack>}
                   </Stack>
