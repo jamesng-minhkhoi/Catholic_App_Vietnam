@@ -1,0 +1,12 @@
+appId: host.exp.Exponent
+---
+- assertVisible: 'Chương 3'
+- tapOn: 'Nội dung mẫu cho câu mười sáu.*'
+- extendedWaitUntil:
+    visible: 'Ghi chú'
+    timeout: 12000
+- assertVisible: 'Sao chép'
+- tapOn: 'Ghi chú'
+- extendedWaitUntil:
+    visible: 'Tự lưu, chỉ nằm trên máy này.*'
+    timeout: 12000

@@ -24,7 +24,7 @@ function Pages() {
   const { welcomeSeen } = usePreferences();
   const theme = useTheme();
   const page = { backgroundColor: theme.color.page };
-  const clear = { backgroundColor: 'transparent' };
+  const clear = { backgroundColor: theme.color.transparent };
   const sheet = { presentation: 'formSheet', sheetGrabberVisible: false, sheetCornerRadius: theme.radius.sheet } as const;
 
   return (

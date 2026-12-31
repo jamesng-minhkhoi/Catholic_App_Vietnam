@@ -1,6 +1,10 @@
 // Made by scripts/build-tokens.mjs from design/tokens.json. Do not edit.
 export const tokens = {
   "color": {
+    "transparent": {
+      "light": "transparent",
+      "dark": "transparent"
+    },
     "red": {
       "light": "#D42F17",
       "dark": "#FF6A4D"

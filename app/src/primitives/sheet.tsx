@@ -27,6 +27,10 @@ function glassRadiusFor(size: SheetSize) {
   return size === 'short' ? 'floatingSheet' : 'sheet';
 }
 
+function solidStyle(short: boolean) {
+  return short ? styles.solid : [styles.solid, styles.tall];
+}
+
 export function Sheet({
   children,
   size = 'tall',
@@ -69,7 +73,7 @@ export function Sheet({
   return (
     <View
       style={[
-        styles.solid,
+        solidStyle(short),
         {
           borderTopLeftRadius: radius,
           borderTopRightRadius: radius,
@@ -87,5 +91,6 @@ export function Sheet({
 
 const styles = StyleSheet.create({
   solid: { width: '100%', overflow: 'hidden' },
+  tall: { flex: 1 },
   handle: { alignItems: 'center' },
 });

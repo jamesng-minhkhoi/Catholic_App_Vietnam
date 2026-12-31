@@ -1,0 +1,7 @@
+appId: host.exp.Exponent
+---
+- tapOn: 'Kinh Thánh.*'
+- extendedWaitUntil:
+    visible: 'Tân Ước.*'
+    timeout: 12000
+- assertVisible: 'Cựu Ước.*'
