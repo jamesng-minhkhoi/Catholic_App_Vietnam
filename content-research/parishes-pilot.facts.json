@@ -1,0 +1,966 @@
+{
+  "schemaVersion": 1,
+  "purpose": "RESEARCH CANDIDATES ONLY. Factual observations from public diocesan listings, not verified production records.",
+  "observedOn": "2026-12-31",
+  "timeZone": "Asia/Ho_Chi_Minh",
+  "isoWeekday": "Monday=1 through Sunday=7",
+  "coverage": "8 Hà Nội and 10 TP. Hồ Chí Minh institutional locations; selected pilot only, not exhaustive.",
+  "restrictions": [
+    "No bulk copied content, text excerpts, images, private contact details or inferred coordinates.",
+    "Each record requires separate second-source confirmation, freshness/rights check and release approval before production inclusion.",
+    "Schedule effective date unknown; listed recurring times are not a guarantee of a holiday, current, or regular celebration.",
+    "Null language means unspecified by publisher. Unspecified Saturday morning/evening services must not be inferred to be vigil Mass.",
+    "Source date is the date of web search observation, not source publication/update date."
+  ],
+  "records": [
+    {
+      "id": "hn-chinh-toa",
+      "name": "Nhà thờ Chính Tòa Hà Nội",
+      "address": "40 Nhà Chung, phường Hoàn Kiếm, Hà Nội",
+      "diocese": "Tổng Giáo phận Hà Nội",
+      "sourceUrl": "https://www.tonggiaophanhanoi.org/gio-le-tai-ha-noi-xep-theo-thu-tu-ten-nha-tho/",
+      "observedOn": "2026-12-31",
+      "effectiveFrom": null,
+      "freshness": "pending_confirmation",
+      "secondSourceStatus": "pending",
+      "coordinates": null,
+      "productionApproved": false,
+      "notes": "English schedule section lists entrance at 1 Nhà Thờ; French Mass is at different venue, not included.",
+      "schedules": [
+        {
+          "isoWeekdays": [
+            1,
+            2,
+            3,
+            4,
+            5
+          ],
+          "timesLocal": [
+            "05:30",
+            "18:30"
+          ],
+          "language": "vi",
+          "serviceType": "mass"
+        },
+        {
+          "isoWeekdays": [
+            6
+          ],
+          "timesLocal": [
+            "05:30",
+            "18:00"
+          ],
+          "language": "vi",
+          "serviceType": "mass"
+        },
+        {
+          "isoWeekdays": [
+            7
+          ],
+          "timesLocal": [
+            "05:00",
+            "07:00",
+            "08:30",
+            "10:00",
+            "16:00",
+            "18:00",
+            "20:00"
+          ],
+          "language": "vi",
+          "serviceType": "mass"
+        },
+        {
+          "isoWeekdays": [
+            7
+          ],
+          "timesLocal": [
+            "11:30"
+          ],
+          "language": "en",
+          "serviceType": "mass"
+        }
+      ]
+    },
+    {
+      "id": "hn-ham-long",
+      "name": "Nhà thờ Hàm Long",
+      "address": "21 Hàm Long, phường Cửa Nam, Hà Nội",
+      "diocese": "Tổng Giáo phận Hà Nội",
+      "sourceUrl": "https://www.tonggiaophanhanoi.org/gio-le-tai-ha-noi-xep-theo-thu-tu-ten-nha-tho/",
+      "observedOn": "2026-12-31",
+      "effectiveFrom": null,
+      "freshness": "pending_confirmation",
+      "secondSourceStatus": "pending",
+      "coordinates": null,
+      "productionApproved": false,
+      "notes": null,
+      "schedules": [
+        {
+          "isoWeekdays": [
+            1
+          ],
+          "timesLocal": [
+            "05:30"
+          ],
+          "language": "vi",
+          "serviceType": "mass"
+        },
+        {
+          "isoWeekdays": [
+            2,
+            3,
+            4,
+            5,
+            6
+          ],
+          "timesLocal": [
+            "05:30",
+            "19:00"
+          ],
+          "language": "vi",
+          "serviceType": "mass"
+        },
+        {
+          "isoWeekdays": [
+            7
+          ],
+          "timesLocal": [
+            "06:30",
+            "08:30",
+            "16:30",
+            "18:30",
+            "20:00"
+          ],
+          "language": "vi",
+          "serviceType": "mass"
+        }
+      ]
+    },
+    {
+      "id": "hn-cua-bac",
+      "name": "Nhà thờ Cửa Bắc",
+      "address": "56 Phan Đình Phùng, phường Ba Đình, Hà Nội",
+      "diocese": "Tổng Giáo phận Hà Nội",
+      "sourceUrl": "https://www.tonggiaophanhanoi.org/gio-le-tai-ha-noi-xep-theo-thu-tu-ten-nha-tho/",
+      "observedOn": "2026-12-31",
+      "effectiveFrom": null,
+      "freshness": "pending_confirmation",
+      "secondSourceStatus": "pending",
+      "coordinates": null,
+      "productionApproved": false,
+      "notes": null,
+      "schedules": [
+        {
+          "isoWeekdays": [
+            1,
+            2,
+            3,
+            4,
+            5
+          ],
+          "timesLocal": [
+            "19:00"
+          ],
+          "language": "vi",
+          "serviceType": "mass"
+        },
+        {
+          "isoWeekdays": [
+            6
+          ],
+          "timesLocal": [
+            "06:30",
+            "19:00"
+          ],
+          "language": "vi",
+          "serviceType": "mass"
+        },
+        {
+          "isoWeekdays": [
+            7
+          ],
+          "timesLocal": [
+            "06:30",
+            "08:30",
+            "19:00"
+          ],
+          "language": "vi",
+          "serviceType": "mass"
+        },
+        {
+          "isoWeekdays": [
+            7
+          ],
+          "timesLocal": [
+            "10:30"
+          ],
+          "language": "en",
+          "serviceType": "mass"
+        }
+      ]
+    },
+    {
+      "id": "hn-giang-vo",
+      "name": "Nhà thờ Giảng Võ",
+      "address": "766 đường La Thành, phường Giảng Võ, Hà Nội",
+      "diocese": "Tổng Giáo phận Hà Nội",
+      "sourceUrl": "https://www.tonggiaophanhanoi.org/gio-le-tai-ha-noi-xep-theo-thu-tu-ten-nha-tho/",
+      "observedOn": "2026-12-31",
+      "effectiveFrom": null,
+      "freshness": "pending_confirmation",
+      "secondSourceStatus": "pending",
+      "coordinates": null,
+      "productionApproved": false,
+      "notes": null,
+      "schedules": [
+        {
+          "isoWeekdays": [
+            1,
+            2,
+            3,
+            4,
+            5
+          ],
+          "timesLocal": [
+            "19:00"
+          ],
+          "language": "vi",
+          "serviceType": "mass"
+        },
+        {
+          "isoWeekdays": [
+            6
+          ],
+          "timesLocal": [
+            "06:00",
+            "19:30"
+          ],
+          "language": "vi",
+          "serviceType": "mass"
+        },
+        {
+          "isoWeekdays": [
+            7
+          ],
+          "timesLocal": [
+            "07:30",
+            "16:00",
+            "18:00",
+            "20:00"
+          ],
+          "language": "vi",
+          "serviceType": "mass"
+        }
+      ]
+    },
+    {
+      "id": "hn-thai-ha",
+      "name": "Nhà thờ Thái Hà",
+      "address": "180/2 Nguyễn Lương Bằng, phường Đống Đa, Hà Nội",
+      "diocese": "Tổng Giáo phận Hà Nội",
+      "sourceUrl": "https://www.tonggiaophanhanoi.org/gio-le-tai-ha-noi-xep-theo-thu-tu-ten-nha-tho/",
+      "observedOn": "2026-12-31",
+      "effectiveFrom": null,
+      "freshness": "pending_confirmation",
+      "secondSourceStatus": "pending",
+      "coordinates": null,
+      "productionApproved": false,
+      "notes": null,
+      "schedules": [
+        {
+          "isoWeekdays": [
+            1,
+            2,
+            3,
+            4,
+            5
+          ],
+          "timesLocal": [
+            "05:30",
+            "18:30"
+          ],
+          "language": "vi",
+          "serviceType": "mass"
+        },
+        {
+          "isoWeekdays": [
+            6
+          ],
+          "timesLocal": [
+            "05:30",
+            "10:00",
+            "12:00",
+            "18:00",
+            "20:00"
+          ],
+          "language": "vi",
+          "serviceType": "mass"
+        },
+        {
+          "isoWeekdays": [
+            7
+          ],
+          "timesLocal": [
+            "05:30",
+            "08:00",
+            "10:00",
+            "16:00",
+            "18:00",
+            "20:00"
+          ],
+          "language": "vi",
+          "serviceType": "mass"
+        }
+      ]
+    },
+    {
+      "id": "hn-hang-bot",
+      "name": "Nhà thờ Hàng Bột",
+      "address": "162A Tôn Đức Thắng, phường Ô Chợ Dừa, Hà Nội",
+      "diocese": "Tổng Giáo phận Hà Nội",
+      "sourceUrl": "https://www.tonggiaophanhanoi.org/gio-le-tai-ha-noi-xep-theo-thu-tu-ten-nha-tho/",
+      "observedOn": "2026-12-31",
+      "effectiveFrom": null,
+      "freshness": "pending_confirmation",
+      "secondSourceStatus": "pending",
+      "coordinates": null,
+      "productionApproved": false,
+      "notes": null,
+      "schedules": [
+        {
+          "isoWeekdays": [
+            1
+          ],
+          "timesLocal": [
+            "05:30"
+          ],
+          "language": "vi",
+          "serviceType": "mass"
+        },
+        {
+          "isoWeekdays": [
+            2,
+            3,
+            4,
+            5,
+            6
+          ],
+          "timesLocal": [
+            "05:30",
+            "18:30"
+          ],
+          "language": "vi",
+          "serviceType": "mass"
+        },
+        {
+          "isoWeekdays": [
+            7
+          ],
+          "timesLocal": [
+            "06:00",
+            "08:00",
+            "17:00",
+            "19:00"
+          ],
+          "language": "vi",
+          "serviceType": "mass"
+        }
+      ]
+    },
+    {
+      "id": "hn-van-thai",
+      "name": "Nhà thờ họ Vạn Thái",
+      "address": "75 Nguyễn Tư Giản, phường Hồng Hà, Hà Nội",
+      "diocese": "Tổng Giáo phận Hà Nội",
+      "sourceUrl": "https://www.tonggiaophanhanoi.org/gio-le-tai-ha-noi-xep-theo-thu-tu-ten-nha-tho/",
+      "observedOn": "2026-12-31",
+      "effectiveFrom": null,
+      "freshness": "pending_confirmation",
+      "secondSourceStatus": "pending",
+      "coordinates": null,
+      "productionApproved": false,
+      "notes": "Source does not list a Sunday Mass; absence is not confirmation none occurs.",
+      "schedules": [
+        {
+          "isoWeekdays": [
+            2,
+            4
+          ],
+          "timesLocal": [
+            "18:30"
+          ],
+          "language": "vi",
+          "serviceType": "mass"
+        },
+        {
+          "isoWeekdays": [
+            6
+          ],
+          "timesLocal": [
+            "18:00"
+          ],
+          "language": "vi",
+          "serviceType": "mass"
+        }
+      ]
+    },
+    {
+      "id": "hn-yen-luong",
+      "name": "Nhà thờ Yên Lương",
+      "address": "11, tổ 5, phường Lĩnh Nam, Hà Nội",
+      "diocese": "Tổng Giáo phận Hà Nội",
+      "sourceUrl": "https://www.tonggiaophanhanoi.org/gio-le-tai-ha-noi-xep-theo-thu-tu-ten-nha-tho/",
+      "observedOn": "2026-12-31",
+      "effectiveFrom": null,
+      "freshness": "pending_confirmation",
+      "secondSourceStatus": "pending",
+      "coordinates": null,
+      "productionApproved": false,
+      "notes": null,
+      "schedules": [
+        {
+          "isoWeekdays": [
+            1,
+            2,
+            3,
+            4,
+            5,
+            6
+          ],
+          "timesLocal": [
+            "19:00"
+          ],
+          "language": "vi",
+          "serviceType": "mass"
+        },
+        {
+          "isoWeekdays": [
+            7
+          ],
+          "timesLocal": [
+            "18:00"
+          ],
+          "language": "vi",
+          "serviceType": "mass"
+        }
+      ]
+    },
+    {
+      "id": "sg-tan-dinh",
+      "name": "Giáo xứ Tân Định",
+      "address": "289 Hai Bà Trưng, phường Xuân Hòa, TP. Hồ Chí Minh",
+      "diocese": "Tổng Giáo phận Sài Gòn",
+      "sourceUrl": "https://tgpsaigon.net/gioi-thieu-giao-xu/tan-dinh-949",
+      "observedOn": "2026-12-31",
+      "effectiveFrom": null,
+      "freshness": "pending_confirmation",
+      "secondSourceStatus": "pending",
+      "coordinates": null,
+      "productionApproved": false,
+      "notes": null,
+      "schedules": [
+        {
+          "isoWeekdays": [
+            1,
+            2,
+            3,
+            4,
+            5,
+            6
+          ],
+          "timesLocal": [
+            "05:00",
+            "06:15",
+            "17:30",
+            "19:00"
+          ],
+          "language": null,
+          "serviceType": "mass"
+        },
+        {
+          "isoWeekdays": [
+            7
+          ],
+          "timesLocal": [
+            "05:00",
+            "06:15",
+            "07:30",
+            "09:00",
+            "16:00",
+            "17:30",
+            "19:00"
+          ],
+          "language": null,
+          "serviceType": "mass"
+        }
+      ]
+    },
+    {
+      "id": "sg-thanh-gia",
+      "name": "Giáo xứ Thánh Gia",
+      "address": "18/2 Trần Quý Khoách, phường Tân Định, TP. Hồ Chí Minh",
+      "diocese": "Tổng Giáo phận Sài Gòn",
+      "sourceUrl": "https://tgpsaigon.net/gioi-thieu-giao-xu/thanh-gia-950",
+      "observedOn": "2026-12-31",
+      "effectiveFrom": null,
+      "freshness": "pending_confirmation",
+      "secondSourceStatus": "pending",
+      "coordinates": null,
+      "productionApproved": false,
+      "notes": null,
+      "schedules": [
+        {
+          "isoWeekdays": [
+            1,
+            2,
+            3,
+            4,
+            5,
+            6
+          ],
+          "timesLocal": [
+            "17:30"
+          ],
+          "language": null,
+          "serviceType": "mass"
+        },
+        {
+          "isoWeekdays": [
+            7
+          ],
+          "timesLocal": [
+            "06:00",
+            "08:00",
+            "17:00"
+          ],
+          "language": null,
+          "serviceType": "mass"
+        }
+      ]
+    },
+    {
+      "id": "sg-phu-nhuan",
+      "name": "Giáo xứ Phú Nhuận",
+      "address": "91 Hoàng Văn Thụ, phường Phú Nhuận, TP. Hồ Chí Minh",
+      "diocese": "Tổng Giáo phận Sài Gòn",
+      "sourceUrl": "https://tgpsaigon.net/gioi-thieu-giao-xu/phu-nhuan-720",
+      "observedOn": "2026-12-31",
+      "effectiveFrom": null,
+      "freshness": "pending_confirmation",
+      "secondSourceStatus": "pending",
+      "coordinates": null,
+      "productionApproved": false,
+      "notes": null,
+      "schedules": [
+        {
+          "isoWeekdays": [
+            1,
+            2,
+            3,
+            4,
+            5,
+            6
+          ],
+          "timesLocal": [
+            "05:00",
+            "17:00"
+          ],
+          "language": null,
+          "serviceType": "mass"
+        },
+        {
+          "isoWeekdays": [
+            7
+          ],
+          "timesLocal": [
+            "05:00",
+            "07:30",
+            "16:00",
+            "18:00"
+          ],
+          "language": null,
+          "serviceType": "mass"
+        }
+      ]
+    },
+    {
+      "id": "sg-thanh-tam",
+      "name": "Giáo xứ Thánh Tâm",
+      "address": "43 Trần Hưng Đạo, phường Tăng Nhơn Phú, TP. Hồ Chí Minh",
+      "diocese": "Tổng Giáo phận Sài Gòn",
+      "sourceUrl": "https://tgpsaigon.net/gioi-thieu-giao-xu/giao-xu-thanh-tam-876",
+      "observedOn": "2026-12-31",
+      "effectiveFrom": null,
+      "freshness": "pending_confirmation",
+      "secondSourceStatus": "pending",
+      "coordinates": null,
+      "productionApproved": false,
+      "notes": "Source explicitly says Saturday 17:30 replaces Sunday Mass; Sunday 07:00 for children. Solemnity times may differ.",
+      "schedules": [
+        {
+          "isoWeekdays": [
+            1,
+            2,
+            3,
+            4,
+            5
+          ],
+          "timesLocal": [
+            "17:30"
+          ],
+          "language": null,
+          "serviceType": "mass"
+        },
+        {
+          "isoWeekdays": [
+            6
+          ],
+          "timesLocal": [
+            "05:30"
+          ],
+          "language": null,
+          "serviceType": "mass"
+        },
+        {
+          "isoWeekdays": [
+            6
+          ],
+          "timesLocal": [
+            "17:30"
+          ],
+          "language": null,
+          "serviceType": "anticipated_sunday_mass"
+        },
+        {
+          "isoWeekdays": [
+            7
+          ],
+          "timesLocal": [
+            "05:30",
+            "07:00",
+            "17:00",
+            "19:00"
+          ],
+          "language": null,
+          "serviceType": "mass"
+        }
+      ]
+    },
+    {
+      "id": "sg-mau-tam",
+      "name": "Giáo xứ Mẫu Tâm",
+      "address": "102 Phan Huy Thực, phường Tân Hưng, TP. Hồ Chí Minh",
+      "diocese": "Tổng Giáo phận Sài Gòn",
+      "sourceUrl": "https://tgpsaigon.net/gioi-thieu-giao-xu/giao-xu-mau-tam-886",
+      "observedOn": "2026-12-31",
+      "effectiveFrom": null,
+      "freshness": "pending_confirmation",
+      "secondSourceStatus": "pending",
+      "coordinates": null,
+      "productionApproved": false,
+      "notes": null,
+      "schedules": [
+        {
+          "isoWeekdays": [
+            1,
+            2,
+            3,
+            4,
+            5,
+            6
+          ],
+          "timesLocal": [
+            "05:15",
+            "18:00"
+          ],
+          "language": null,
+          "serviceType": "mass"
+        },
+        {
+          "isoWeekdays": [
+            7
+          ],
+          "timesLocal": [
+            "05:30",
+            "08:00",
+            "16:30",
+            "18:00"
+          ],
+          "language": null,
+          "serviceType": "mass"
+        }
+      ]
+    },
+    {
+      "id": "sg-ha-noi",
+      "name": "Giáo xứ Hà Nội",
+      "address": "685 Thống Nhất, phường An Hội Đông, TP. Hồ Chí Minh",
+      "diocese": "Tổng Giáo phận Sài Gòn",
+      "sourceUrl": "https://tgpsaigon.net/gioi-thieu-giao-xu/ha-noi-930",
+      "observedOn": "2026-12-31",
+      "effectiveFrom": null,
+      "freshness": "pending_confirmation",
+      "secondSourceStatus": "pending",
+      "coordinates": null,
+      "productionApproved": false,
+      "notes": null,
+      "schedules": [
+        {
+          "isoWeekdays": [
+            1,
+            2,
+            3,
+            4,
+            5
+          ],
+          "timesLocal": [
+            "05:00",
+            "17:30"
+          ],
+          "language": null,
+          "serviceType": "mass"
+        },
+        {
+          "isoWeekdays": [
+            6
+          ],
+          "timesLocal": [
+            "05:00",
+            "17:00"
+          ],
+          "language": null,
+          "serviceType": "mass"
+        },
+        {
+          "isoWeekdays": [
+            7
+          ],
+          "timesLocal": [
+            "05:00",
+            "07:15",
+            "16:30",
+            "19:00"
+          ],
+          "language": null,
+          "serviceType": "mass"
+        }
+      ]
+    },
+    {
+      "id": "sg-tu-dinh",
+      "name": "Giáo xứ Tử Đình",
+      "address": "20/233A Thống Nhất, phường An Hội Đông, TP. Hồ Chí Minh",
+      "diocese": "Tổng Giáo phận Sài Gòn",
+      "sourceUrl": "https://tgpsaigon.net/gioi-thieu-giao-xu/tu-dinh-939",
+      "observedOn": "2026-12-31",
+      "effectiveFrom": null,
+      "freshness": "pending_confirmation",
+      "secondSourceStatus": "pending",
+      "coordinates": null,
+      "productionApproved": false,
+      "notes": null,
+      "schedules": [
+        {
+          "isoWeekdays": [
+            1
+          ],
+          "timesLocal": [
+            "17:00",
+            "19:00"
+          ],
+          "language": null,
+          "serviceType": "mass"
+        },
+        {
+          "isoWeekdays": [
+            2,
+            3,
+            4,
+            5
+          ],
+          "timesLocal": [
+            "05:00",
+            "17:00"
+          ],
+          "language": null,
+          "serviceType": "mass"
+        },
+        {
+          "isoWeekdays": [
+            6
+          ],
+          "timesLocal": [
+            "05:00",
+            "17:00",
+            "19:00"
+          ],
+          "language": null,
+          "serviceType": "mass"
+        },
+        {
+          "isoWeekdays": [
+            7
+          ],
+          "timesLocal": [
+            "05:00",
+            "06:30",
+            "17:00",
+            "19:00"
+          ],
+          "language": null,
+          "serviceType": "mass"
+        }
+      ]
+    },
+    {
+      "id": "sg-an-nhon",
+      "name": "Giáo xứ An Nhơn",
+      "address": "153 Lê Hoàng Phái, phường Gò Vấp, TP. Hồ Chí Minh",
+      "diocese": "Tổng Giáo phận Sài Gòn",
+      "sourceUrl": "https://tgpsaigon.net/gioi-thieu-giao-xu/an-nhon-926",
+      "observedOn": "2026-12-31",
+      "effectiveFrom": null,
+      "freshness": "pending_confirmation",
+      "secondSourceStatus": "pending",
+      "coordinates": null,
+      "productionApproved": false,
+      "notes": null,
+      "schedules": [
+        {
+          "isoWeekdays": [
+            1,
+            2,
+            3,
+            4,
+            5,
+            6
+          ],
+          "timesLocal": [
+            "04:45",
+            "18:00"
+          ],
+          "language": null,
+          "serviceType": "mass"
+        },
+        {
+          "isoWeekdays": [
+            7
+          ],
+          "timesLocal": [
+            "05:00",
+            "06:30",
+            "08:00",
+            "15:30",
+            "17:00",
+            "18:30"
+          ],
+          "language": null,
+          "serviceType": "mass"
+        }
+      ]
+    },
+    {
+      "id": "sg-thu-duc",
+      "name": "Giáo xứ Thủ Đức",
+      "address": "51 Võ Văn Ngân, phường Thủ Đức, TP. Hồ Chí Minh",
+      "diocese": "Tổng Giáo phận Sài Gòn",
+      "sourceUrl": "https://tgpsaigon.net/gioi-thieu-giao-xu/thu-duc-966",
+      "observedOn": "2026-12-31",
+      "effectiveFrom": null,
+      "freshness": "pending_confirmation",
+      "secondSourceStatus": "pending",
+      "coordinates": null,
+      "productionApproved": false,
+      "notes": null,
+      "schedules": [
+        {
+          "isoWeekdays": [
+            1,
+            2,
+            3,
+            5,
+            6
+          ],
+          "timesLocal": [
+            "05:00",
+            "17:30"
+          ],
+          "language": null,
+          "serviceType": "mass"
+        },
+        {
+          "isoWeekdays": [
+            4
+          ],
+          "timesLocal": [
+            "05:00",
+            "18:00"
+          ],
+          "language": null,
+          "serviceType": "mass"
+        },
+        {
+          "isoWeekdays": [
+            7
+          ],
+          "timesLocal": [
+            "05:00",
+            "06:30",
+            "08:15",
+            "15:00",
+            "17:00",
+            "19:00"
+          ],
+          "language": null,
+          "serviceType": "mass"
+        }
+      ]
+    },
+    {
+      "id": "sg-ben-cat",
+      "name": "Giáo xứ Bến Cát",
+      "address": "220 Dương Quảng Hàm, phường An Nhơn, TP. Hồ Chí Minh",
+      "diocese": "Tổng Giáo phận Sài Gòn",
+      "sourceUrl": "https://tgpsaigon.net/gioi-thieu-giao-xu/ben-cat-671",
+      "observedOn": "2026-12-31",
+      "effectiveFrom": null,
+      "freshness": "pending_confirmation",
+      "secondSourceStatus": "pending",
+      "coordinates": null,
+      "productionApproved": false,
+      "notes": null,
+      "schedules": [
+        {
+          "isoWeekdays": [
+            1,
+            2,
+            3,
+            4,
+            5,
+            6
+          ],
+          "timesLocal": [
+            "05:00",
+            "18:00"
+          ],
+          "language": null,
+          "serviceType": "mass"
+        },
+        {
+          "isoWeekdays": [
+            7
+          ],
+          "timesLocal": [
+            "05:30",
+            "07:30",
+            "15:00",
+            "17:00",
+            "19:00"
+          ],
+          "language": null,
+          "serviceType": "mass"
+        }
+      ]
+    }
+  ]
+}
