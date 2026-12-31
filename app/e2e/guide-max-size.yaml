@@ -11,11 +11,9 @@ appId: host.exp.Exponent
 - assertVisible: "Cỡ chữ lớn nhất"
 - waitForAnimationToEnd
 - takeScreenshot: guide-max
-- tapOn:
-    point: "28%,65%"
+- tapOn: "Chữ nhỏ hơn"
 - assertVisible: "Phóng to chữ"
 - waitForAnimationToEnd
 - takeScreenshot: guide-max-smaller
-- tapOn:
-    point: "71%,65%"
+- tapOn: "Chữ lớn hơn"
 - assertVisible: "Trở về Hôm nay"

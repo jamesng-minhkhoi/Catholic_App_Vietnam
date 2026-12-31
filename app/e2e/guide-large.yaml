@@ -28,8 +28,7 @@ appId: host.exp.Exponent
 - assertVisible: "Chạm chữ A lớn"
 - waitForAnimationToEnd
 - takeScreenshot: large-sheet
-- tapOn:
-    point: "71%,51%"
+- tapOn: "Chữ lớn hơn"
 - assertVisible: "Chạm mũi tên"
 - waitForAnimationToEnd
 - takeScreenshot: large-step4
