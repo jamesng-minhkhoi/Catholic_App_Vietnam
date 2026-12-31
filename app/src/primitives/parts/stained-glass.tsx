@@ -56,5 +56,5 @@ export function StainedGlass({ photo, small, after }: { photo: WindowPhoto; smal
 }
 
 const styles = StyleSheet.create({
-  space: { flexGrow: 1, overflow: 'hidden', opacity: 0.16 },
+  space: { flexGrow: 1, overflow: 'hidden', opacity: 0.75 },
 });

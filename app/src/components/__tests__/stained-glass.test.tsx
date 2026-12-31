@@ -36,7 +36,7 @@ function luminance(hex: string) {
   return 0.2126 * r + 0.7152 * g + 0.0722 * b;
 }
 
-test('local still is hidden from touch and screen readers, even the brightest pixel preserves contrast', async () => {
+test('a 75% decorative photograph uses its own clipped, noninteractive layout space', async () => {
   await render(windowView());
   const photo = screen.getByTestId('glass-photo', { includeHiddenElements: true });
   expect(photo.props).toMatchObject({ contentFit: 'contain', accessible: false });
@@ -46,13 +46,22 @@ test('local still is hidden from touch and screen readers, even the brightest pi
   expect(frame?.props).toMatchObject({
     pointerEvents: 'none', accessible: false, accessibilityElementsHidden: true, importantForAccessibility: 'no-hide-descendants',
   });
-  const opacity = StyleSheet.flatten(frame?.props.style).opacity;
-  const whiteOnBlack = Math.ceil(opacity * 255);
-  const worst = luminance('#' + whiteOnBlack.toString(16).padStart(2, '0').repeat(3));
-  const ratio = (hex: string) => (luminance(hex) + 0.05) / (worst + 0.05);
+  const style = StyleSheet.flatten(frame?.props.style);
+  expect(style).toMatchObject({ opacity: 0.75, overflow: 'hidden', flexGrow: 1 });
+  expect(style.position).toBeUndefined();
+  // Text is on the independent page surface, not on the decorative photo.
+  const page = luminance(tokens.color.page.dark);
+  const ratio = (hex: string) => (luminance(hex) + 0.05) / (page + 0.05);
   expect(ratio(tokens.color.text.dark)).toBeGreaterThanOrEqual(4.5);
   expect(ratio(tokens.color.textQuiet.dark)).toBeGreaterThanOrEqual(4.5);
   expect(ratio(tokens.color.textLargeGrey.dark)).toBeGreaterThanOrEqual(3);
+});
+
+test('a compact header photo starts after the measured month title, never over its text', async () => {
+  const titleEnd = 148;
+  await render(<ThemeScope mode="dark"><StainedGlass photo="rose" small after={titleEnd} /></ThemeScope>);
+  const frame = screen.getByTestId('glass-photo', { includeHiddenElements: true }).parent?.parent;
+  expect(StyleSheet.flatten(frame?.props.style)).toMatchObject({ left: titleEnd + tokens.space.s4, right: tokens.space.s4, height: tokens.space.s32, opacity: 0.75, overflow: 'hidden' });
 });
 
 test('light theme and large text leave the page plain', async () => {
