@@ -1,5 +1,5 @@
 import { PartsPage } from '@/dev/parts-page';
 
-export default function IndexRoute() {
+export default function DevPartsRoute() {
   return <PartsPage />;
 }

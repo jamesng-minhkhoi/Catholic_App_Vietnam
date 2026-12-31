@@ -50,8 +50,10 @@
     "check:layers": "depcruise src --config .dependency-cruiser.cjs",
     "check:copies": "jscpd src",
     "check:unused": "knip",
+    "check:words": "node scripts/check-words.mjs",
+    "check:suppressions": "node scripts/check-suppressions.mjs",
     "test": "jest",
-    "check": "npm run check:tokens && npm run typecheck && npm run lint && npm run check:layers && npm run check:copies && npm run check:unused && npm test"
+    "check": "npm run check:tokens && npm run typecheck && npm run lint && npm run check:layers && npm run check:copies && npm run check:unused && npm run check:words && npm run check:suppressions && npm test"
   },
   "private": true,
   "jest": {

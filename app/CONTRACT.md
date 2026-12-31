@@ -16,6 +16,8 @@ The design contract is in `../DESIGN.md` and `../design/`. It is frozen. If a va
 | `src/services` | One file per phone feature: haptics, brightness, location, reminders, storage, network, links | theme never, Expo packages yes |
 | `src/i18n` | `vi.ts`, `en.ts` with the same keys, `use-words.ts` | expo-localization |
 
+`src/dev` holds the parts page (route `dev-parts`), for checking parts by eye. It may import primitives, components and theme. Nothing else imports it, and it is removed before release.
+
 Components never import data or services: they get values and callbacks as props. Screens never import primitives or theme.
 
 ## Tokens

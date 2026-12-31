@@ -1,10 +1,7 @@
 import { useEffect } from 'react';
-import { StyleSheet } from 'react-native';
 import { HankenGrotesk_400Regular, HankenGrotesk_500Medium } from '@expo-google-fonts/hanken-grotesk';
 import { useFonts } from 'expo-font';
 import { SplashScreen, Stack } from 'expo-router';
-import { GestureHandlerRootView } from 'react-native-gesture-handler';
-import { SafeAreaProvider } from 'react-native-safe-area-context';
 
 import { DataProvider } from '@/data/provider';
 
@@ -20,16 +17,8 @@ export default function RootLayout() {
   if (!loaded && !error) return null;
 
   return (
-    <GestureHandlerRootView style={styles.root}>
-      <SafeAreaProvider>
-        <DataProvider>
-          <Stack screenOptions={{ headerShown: false }} />
-        </DataProvider>
-      </SafeAreaProvider>
-    </GestureHandlerRootView>
+    <DataProvider>
+      <Stack screenOptions={{ headerShown: false }} />
+    </DataProvider>
   );
 }
-
-const styles = StyleSheet.create({
-  root: { flex: 1 },
-});
