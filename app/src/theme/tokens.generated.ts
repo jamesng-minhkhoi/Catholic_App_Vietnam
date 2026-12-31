@@ -201,8 +201,8 @@ export const tokens = {
       "dark": "#1D1D1F"
     },
     "dayOtherMonth": {
-      "light": "#8E8E93",
-      "dark": "#636366"
+      "light": "#68686D",
+      "dark": "#AEAEB2"
     },
     "dayChosenBg": {
       "light": "#1D1D1F",

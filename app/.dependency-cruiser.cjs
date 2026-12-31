@@ -67,11 +67,11 @@ const forbidden = [
   },
   {
     name: 'screens-layer',
-    comment: 'Screens put components, data hooks and i18n together only.',
+    comment: 'Screens put components, listed primitives, data hooks and i18n together only.',
     severity: 'error',
     from: { path: LAYERS.screens },
     to: {
-      path: [LAYERS.app, LAYERS.primitives, LAYERS.theme, LAYERS.logic, LAYERS.services],
+      path: [LAYERS.app, '^src/primitives/parts/', LAYERS.theme, LAYERS.logic, LAYERS.services],
     },
   },
   {

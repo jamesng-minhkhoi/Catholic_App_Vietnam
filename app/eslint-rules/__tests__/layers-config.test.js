@@ -19,7 +19,7 @@ const ruleMatches = (rule, from, to) => {
 
 const BAD_IMPORTS = [
   ['src/app/home.tsx', 'src/components/row.tsx'],
-  ['src/app/home.tsx', 'src/primitives/app-text.tsx'],
+  ['src/app/home.tsx', 'src/primitives/parts/fold-motion.ts'],
   ['src/screens/home/index.tsx', 'src/primitives/app-text.tsx'],
   ['src/components/row.tsx', 'src/data/hooks/use-today.ts'],
   ['src/primitives/button.tsx', 'src/components/row.tsx'],
@@ -62,6 +62,16 @@ test('layout may import only the approved theme, data and i18n modules', () => {
     );
     expect({ from, to, hit }).toEqual({ from, to, hit: false });
   }
+});
+
+test('screens may import the approved primitives themselves', () => {
+  const hit = config.forbidden.some(
+    (rule) =>
+      rule.name !== 'no-circular' &&
+      rule.name !== 'no-orphans' &&
+      ruleMatches(rule, 'src/screens/home/index.tsx', 'src/primitives/button.tsx'),
+  );
+  expect(hit).toBe(false);
 });
 
 test('layer config includes cycles, orphans and a layout exception', () => {

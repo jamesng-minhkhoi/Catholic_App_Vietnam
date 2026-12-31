@@ -21,6 +21,8 @@ Rule used: DESIGN.md wins over the other files, and the other locked files win o
 - Daytime Giờ Kinh uses the Kinh Tối layout in light colours.
 - Chọn nơi opens from the church search page.
 - PACKAGES.md, tokens.json additions and the parts list.
+- Screens may use the approved primitives directly, but never their helpers in `primitives/parts`, never theme values and never styles.
+- Calendar numbers outside the current month use the quiet text grey (#68686D light, #AEAEB2 dark), so they meet 4.5:1.
 
 ## My review of the parts list
 - Missing base primitives: AppText, Stack, Pressable, Photo, Sheet, Switch, DateWheel, TabBar. Without them shared components would need raw React Native.
