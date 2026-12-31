@@ -25,7 +25,7 @@ export default function SavedScreen() {
     <TopBar insetByParent backLabel={common.back} onBack={back} />
     <AppText type="title" role="header">{saved.title}</AppText>
     {result.status === 'loading' ? <Spinner /> : !data || empty ?
-      <ScrollList windowPhoto="rose" variant="reading" bottomInset="none" data={[saved.empty]}
+      <ScrollList windowPhoto="lancets" variant="reading" bottomInset="none" data={[saved.empty]}
         renderItem={title => <Empty icon="bookmark" title={title} detail={saved.emptyHint} />} /> :
       <ScrollList variant="reading" bottomInset="none" data={[data]} renderItem={item => <Stack gap="s20">
         <SectionHeading title={saved.sectionBible} /><Group>{item.bible.map(entry => <Row key={entry.id}

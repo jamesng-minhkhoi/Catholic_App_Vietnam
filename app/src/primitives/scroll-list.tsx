@@ -1,7 +1,8 @@
 import { StainedGlass, type WindowPhoto } from './parts/stained-glass';
+import { useWindowRegion } from './parts/use-window-region';
 import Animated, { useAnimatedStyle, useSharedValue, type SharedValue } from 'react-native-reanimated';
-import { useState, type ReactElement, type ReactNode } from 'react';
-import { FlatList, StyleSheet, View } from 'react-native';
+import { type ReactElement, type ReactNode } from 'react';
+import { FlatList, StyleSheet, View, type LayoutChangeEvent } from 'react-native';
 
 import { ThemeScope, useTheme, type Theme } from '@/theme/use-theme';
 
@@ -34,12 +35,12 @@ function insetFor(bottomInset: ScrollBottomInset, theme: Theme): number {
   return theme.edge.tabBar.height;
 }
 
-function wrapNode(node: ReactNode): ReactElement | undefined {
-  return node ? <View>{node}</View> : undefined;
+function wrapNode(node: ReactNode, onLayout?: (event: LayoutChangeEvent) => void): ReactElement | undefined {
+  return node ? <View onLayout={onLayout}>{node}</View> : undefined;
 }
 
-function emptyNode(empty: ReactNode, theme: Theme): ReactElement | undefined {
-  return empty ? <View style={{ paddingTop: theme.space.s32 }}>{empty}</View> : undefined;
+function emptyNode(empty: ReactNode, theme: Theme, onLayout?: (event: LayoutChangeEvent) => void): ReactElement | undefined {
+  return empty ? <View onLayout={onLayout} style={{ paddingTop: theme.space.s32 }}>{empty}</View> : undefined;
 }
 
 function contentStyle(variant: ScrollListVariant, isEmpty: boolean, bottom: number, theme: Theme) {
@@ -52,18 +53,16 @@ function contentStyle(variant: ScrollListVariant, isEmpty: boolean, bottom: numb
   ];
 }
 
-function useListFooter(footer: ReactNode, photo: WindowPhoto | undefined, theme: Theme, inset: ScrollBottomInset) {
-  const [pulled, setPulled] = useState(false);
-  if (!photo || !theme.dark) return { ListFooterComponent: wrapNode(footer) };
-  return {
-    ...(inset === 'cta' && {
-      scrollEventThrottle: 16,
-      onScroll: (event: import('react-native').NativeSyntheticEvent<import('react-native').NativeScrollEvent>) =>
-        setPulled(event.nativeEvent.contentOffset.y < 0),
-    }),
-    ListFooterComponentStyle: styles.grow,
-    ListFooterComponent: <>{wrapNode(footer)}{!pulled && <StainedGlass photo={photo} />}</>,
-  };
+function backdrop(photo: WindowPhoto | undefined, region: { top: number; bottom: number } | null) {
+  return photo && region ? <StainedGlass photo={photo} {...region} /> : null;
+}
+
+function measuredItem(node: ReactElement | null, onLayout?: (event: LayoutChangeEvent) => void) {
+  return onLayout ? <View onLayout={onLayout}>{node}</View> : node;
+}
+
+function isWindowEligible(photo: WindowPhoto | undefined, count: number, header: ReactNode, fixedBar: ReactElement | undefined) {
+  return Boolean(photo && count <= 1 && !header && !fixedBar);
 }
 
 function topEdge(variant: ScrollListVariant): ReactElement | undefined {
@@ -94,9 +93,9 @@ export function ScrollList<ItemT>({
 }: ScrollListProps<ItemT>) {
   const theme = useTheme();
   const scrollOffset = useSharedValue(0);
-  const footerProps = useListFooter(footer, windowPhoto, theme, bottomInset);
   const bottom = insetFor(bottomInset, theme);
   const isEmpty = Boolean(empty) && data.length === 0;
+  const window = useWindowRegion(isWindowEligible(windowPhoto, data.length, header, fixedBar), Boolean(footer), bottom, theme.space.s16);
 
   const barHeight = theme.size.roundButton + theme.space.s4 * 2;
   const fade = useAnimatedStyle(() => ({ opacity: Math.min(1, Math.max(0, scrollOffset.get() / barHeight)) }));
@@ -104,18 +103,19 @@ export function ScrollList<ItemT>({
   const margin = theme.size.sideMargin;
   const bleed = variant === 'reading' || Boolean(fixedBar);
   const list = (
-    <View style={[styles.wrap, bleed && { marginHorizontal: -margin }]}>
+    <View onLayout={window.viewport} style={[styles.wrap, bleed && { marginHorizontal: -margin }]}>
+      {backdrop(windowPhoto, window.region)}
       <FlatList<ItemT>
         data={data}
         {...events}
-        renderItem={({ item, index }) => renderItem(item, index, scrollOffset)}
+        renderItem={({ item, index }) => measuredItem(renderItem(item, index, scrollOffset), window.content)}
         keyExtractor={keyExtractor}
         refreshing={refreshing}
         onRefresh={onRefresh}
         keyboardShouldPersistTaps="handled"
         ListHeaderComponent={wrapNode(header)}
-        {...footerProps}
-        ListEmptyComponent={emptyNode(empty, theme)}
+        ListFooterComponent={wrapNode(footer, window.footer)}
+        ListEmptyComponent={emptyNode(empty, theme, window.content)}
         stickyHeaderIndices={stickyHeaderIndices}
         contentContainerStyle={[contentStyle(variant, isEmpty, bottom, theme),
           fixedBar && { paddingTop: barHeight, paddingHorizontal: margin }]}

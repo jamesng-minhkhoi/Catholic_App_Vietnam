@@ -1,3 +1,4 @@
+import { LinearGradient } from 'expo-linear-gradient';
 import { useEffect, useState } from 'react';
 import { AccessibilityInfo, Platform, StyleSheet, View } from 'react-native';
 
@@ -41,20 +42,24 @@ function usePlainBackground() {
   return plain;
 }
 
-export function StainedGlass({ photo, small, after }: { photo: WindowPhoto; small?: boolean; after?: number }) {
+export function StainedGlass({ photo, top, bottom }: { photo: WindowPhoto; top: number; bottom: number }) {
   const theme = useTheme();
   const large = useLargeText();
   const plain = usePlainBackground();
   if (!theme.dark || large || plain) return null;
   return (
     <View pointerEvents="none" accessible={false} accessibilityElementsHidden importantForAccessibility="no-hide-descendants"
-      style={[styles.space, small && { height: theme.space.s32 },
-        after !== undefined && { position: 'absolute', left: after + theme.space.s4, right: theme.space.s4, top: 0 }]}>
-      <PhotoFill source={photos[photo]} contain />
+      style={[styles.backdrop, { top, bottom }]}>
+      <View style={styles.artwork}><PhotoFill source={photos[photo]} contain /></View>
+      <LinearGradient
+        {...theme.gradient.stainedGlassBackdrop}
+        style={StyleSheet.absoluteFill}
+      />
     </View>
   );
 }
 
 const styles = StyleSheet.create({
-  space: { flexGrow: 1, overflow: 'hidden', opacity: 0.75 },
+  backdrop: { ...StyleSheet.absoluteFill, overflow: 'hidden' },
+  artwork: { ...StyleSheet.absoluteFill, opacity: 0.75 },
 });

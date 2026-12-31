@@ -23,7 +23,9 @@ Status: locked by James on 31 December 2026. `../DESIGN.md` wins over this file.
 ## Decorative stained-glass photographs (dark mode)
 
 - `app/assets/photos/chartres-rose.webp` and `chartres-lancets.webp`: photographic crops of the north transept rose and five lancets, Chartres Cathedral (bay 121, c. 1230). Photo: Urban, 18 June 2006; dedicated to the public domain by its author. [Original file and licence](https://commons.wikimedia.org/wiki/File:Chartres2006_030.jpg); [historic monument record](https://pop.culture.gouv.fr/notice/palissy/IM28000460). Checked 1 January 2027. Decorative only, hidden from assistive technology. Vietnamese descriptions for reference: “Cửa sổ hoa hồng kính màu Nhà thờ Đức Bà Chartres”; “Năm ô cửa kính màu Nhà thờ Đức Bà Chartres”.
-- Approval scope: dark mode only; James revised decorative opacity to 75% on 1 January 2027. Place the photo in its own clipped space, never behind or over text, icons, buttons or tabs. Exclude under increased contrast/transparency settings or enlarged reading text.
+- Approval scope: dark mode only; James revised decorative opacity to 75% on 1 January 2027. Revision after the rejected 75% preview: use an absolute non-interactive backdrop rather than a footer or title decoration; keep calendar and Bible-reader headers clean, and do not add a second photo to the Prayers screen. Artwork uses 75% opacity beneath a contrast-preserving dark scrim. Verify adaptive layout and contrast on actual devices before merge. Exclude under increased contrast/transparency settings or enlarged reading text.
+
+- Background PR proposal: use the five lancets at 75% artwork opacity, full composition (contain). The artwork is absolute and pointer-transparent and fits only the measured spare region after the short empty-state content and footer, above any reserved CTA/tab bar area. Less than 150pt spare space, populated lists, readers, light mode, large text, or reduced transparency/high contrast: no decoration. Preserve the existing original photo header; no duplicated footer image.
 
 ## Still needed
 

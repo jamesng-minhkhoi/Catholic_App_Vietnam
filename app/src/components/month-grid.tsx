@@ -1,5 +1,3 @@
-import { useState } from 'react';
-import { StainedGlass } from '@/primitives/parts/stained-glass';
 import { FoldCalendar, type DragGuard } from '@/primitives/parts/fold-calendar';
 import { useLargeText } from '@/primitives/parts/use-large-text';
 import { AppText } from '@/primitives/app-text';
@@ -21,7 +19,6 @@ export type MonthGridDay = {
 };
 
 export type MonthGridProps = {
-  windowPhoto?: boolean;
   monthLabel: string;
   yearLabel: string;
   onPick?: () => void;
@@ -65,8 +62,7 @@ function renderWeek(days: readonly (MonthGridDay | null)[], onChooseDay: (key: s
   );
 }
 
-function useMonthHeading(props: MonthGridProps, large: boolean) {
-  const [titleEnd, setTitleEnd] = useState<number>();
+function monthHeading(props: MonthGridProps, large: boolean) {
   const title = (
     <Stack direction="row" align="center" gap="s4" wrap={large}>
       <AppText type="title">
@@ -76,14 +72,11 @@ function useMonthHeading(props: MonthGridProps, large: boolean) {
       {props.onPick && <Icon name="chevron-right" down size="iconClear" tone="textQuiet" />}
     </Stack>
   );
-  const measure = props.windowPhoto && !large;
   return (
     <Stack fill={!large} align="flex-start">
       {props.onPick ? (
-        <Press label={props.pickLabel ?? props.monthLabel} onPress={props.onPick}
-          onBounds={measure ? rect => setTitleEnd(rect.x + rect.width) : undefined}>{title}</Press>
+        <Press label={props.pickLabel ?? props.monthLabel} onPress={props.onPick}>{title}</Press>
       ) : title}
-      {measure && titleEnd !== undefined && <StainedGlass photo="rose" small after={titleEnd} />}
     </Stack>
   );
 }
@@ -110,7 +103,7 @@ function foldedWeek(weeks: MonthGridProps['weeks']) {
 
 export function MonthGrid(props: MonthGridProps) {
   const large = useLargeText();
-  const heading = useMonthHeading(props, large);
+  const heading = monthHeading(props, large);
   const kept = foldedWeek(props.weeks)[0];
   const { onToggleFold, foldLabel } = props;
   const handle = onToggleFold || foldLabel ? (guard: DragGuard) => (

@@ -23,7 +23,7 @@ export default function PrayersScreen() {
   const back = () => router.canGoBack() ? router.back() : router.replace('/more');
   const open = (id: string) => router.push({ pathname: '/prayers/[id]', params: { id } });
   return <PageFrame variant="edgeToEdge" lightStatus photoBar={<TopBar onPhoto backLabel={common.back} onBack={back} />}>
-    <ScrollList windowPhoto={result.status === 'ready' ? 'lancets' : undefined} variant="photo" bottomInset="none" data={[prayerList.title]} renderItem={title => <>
+    <ScrollList variant="photo" bottomInset="none" data={[prayerList.title]} renderItem={title => <>
       <PhotoHeader variant="day" label={title} title={title} source={picture('places/night-light-standin')}>
         {featured && <HeroContinueRow label={featured.titleVi} title={featured.titleVi} subtitle={featured.featuredLabelVi ?? undefined} onPress={() => open(featured.id)} />}
       </PhotoHeader>

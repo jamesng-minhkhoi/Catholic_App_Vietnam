@@ -32,7 +32,7 @@ export default function BibleReaderScreen() {
     void position.record(number);
     router.push({ pathname: '/verse-actions', params: { book, chapter: String(chapter), verse: String(number), reference: `${metadata.nameVi} ${chapter},${number}` } });
   }
-  const bar = <TopBar windowPhoto insetByParent backLabel={common.back} onBack={back} reader={{ fontLabel: textSize.title,
+  const bar = <TopBar insetByParent backLabel={common.back} onBack={back} reader={{ fontLabel: textSize.title,
     fontGlyph: e1.previewGlyph, onFont: () => router.push('/text-settings'), saveLabel: common.save,
     savedLabel: common.saved, selected: bookmark.saved, disabled: bookmark.busy || !metadata, onSave: () => bookmark.toggle('bookmark', common.saved) }} />;
   return <PageFrame variant="reading">

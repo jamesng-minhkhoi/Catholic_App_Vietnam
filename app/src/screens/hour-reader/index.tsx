@@ -7,7 +7,7 @@ import { Empty } from '@/components/empty';
 import { Row } from '@/components/row';
 import { StepTabs } from '@/components/step-tabs';
 import { NightPrayerFooter } from '@/components/night-prayer-footer';
-import { PageFrame, usePageMode } from '@/primitives/page-frame';
+import { PageFrame } from '@/primitives/page-frame';
 import { AppText } from '@/primitives/app-text';
 import { Stack } from '@/primitives/stack';
 import { ScrollList } from '@/primitives/scroll-list';
@@ -25,7 +25,7 @@ function useHourReader() {
   const part = data?.parts[index];
   const last = !data || index >= data.parts.length - 1;
   const dark = office === 'compline';
-  const nightWindow = usePageMode() === 'dark' && dark;
+
   const mode = dark ? 'dark' as const : 'light' as const;
   const round = dark ? 'onBlack' as const : 'light' as const;
   const next = async () => {
@@ -34,11 +34,11 @@ function useHourReader() {
   };
   const tabs = data?.parts.map((step, i) => ({ key: String(i), label: step.titleVi })) ?? [];
   const available = Boolean(data?.textAvailable && part);
-  return { available, common, nightPrayer, textSize, e1, textStep, data, status, index, select, busy, failed, weekday, back, part, last, dark, nightWindow, mode, round, next, tabs };
+  return { available, common, nightPrayer, textSize, e1, textStep, data, status, index, select, busy, failed, weekday, back, part, last, dark,  mode, round, next, tabs };
 }
 
 export default function HourReaderScreen() {
-  const { available, common, nightPrayer, textSize, e1, textStep, data, status, index, select, busy, failed, weekday, back, part, last, dark, nightWindow, mode, round, next, tabs } = useHourReader();
+  const { available, common, nightPrayer, textSize, e1, textStep, data, status, index, select, busy, failed, weekday, back, part, last, dark,  mode, round, next, tabs } = useHourReader();
   return <PageFrame variant={dark ? 'nightPrayer' : 'dayPrayer'}>
     <Stack direction="row" justify="space-between" align="center">
       <RoundButton label={common.close} icon="close" variant={round} onPress={back} />
@@ -48,7 +48,7 @@ export default function HourReaderScreen() {
       <Stack fill>
         {failed && <AppText>{common.actionFailed}</AppText>}
         {available && <StepTabs mode={mode} tabs={tabs} activeKey={String(index)} onSelect={key => select(Number(key))} />}
-        <ScrollList windowPhoto={nightWindow ? 'rose' : undefined} variant="reading" bottomInset="none" key={String(index)} data={[data]} renderItem={item => <Stack gap="s20" padY="s32">
+        <ScrollList variant="reading" bottomInset="none" key={String(index)} data={[data]} renderItem={item => <Stack gap="s20" padY="s32">
           <Stack gap="s4" padY="s32">
             <AppText type="title" role="header" align="center">{item.titleVi}</AppText>
             {weekday !== undefined && <AppText type="title" align="center" tone="textQuiet">{common.weekdayLong(weekday)}</AppText>}
