@@ -2,6 +2,7 @@ import { AppText } from '@/primitives/app-text';
 import { Press } from '@/primitives/press';
 import { Box } from '@/primitives/parts/box';
 import { ThemeScope } from '@/theme/use-theme';
+import { GuideHighlight } from '@/primitives/guide-highlight';
 
 export type TextSizeStepperVariant = 'light' | 'dark';
 
@@ -43,9 +44,9 @@ export function TextSizeStepper({
           width="timelineLine"
           height="iconLarge"
         />
-        <Press label={largerLabel} disabled={largerDisabled} onPress={onLarger} fill>
+        <GuideHighlight step={3} fill><Press label={largerLabel} disabled={largerDisabled} onPress={onLarger} fill>
           <AppText type="textSizeLargeGlyph" tone={largerDisabled ? 'textQuiet' : 'text'}>{glyph}</AppText>
-        </Press>
+        </Press></GuideHighlight>
       </Box>
     </ThemeScope>
   );

@@ -16,6 +16,8 @@ import { PageFrame } from '@/primitives/page-frame';
 import { ScrollList } from '@/primitives/scroll-list';
 import { SoftEdge } from '@/primitives/soft-edge';
 import { Spinner } from '@/primitives/spinner';
+import { GuideCoach } from '@/primitives/guide-coach';
+import { useGuideFlow } from '@/primitives/parts/use-guide-flow';
 
 function back() {
   if (router.canGoBack()) router.back();
@@ -25,18 +27,22 @@ function back() {
 export default function ReadingsScreen() {
   const { date, part: initial } = useLocalSearchParams<{ date: string; part?: string }>();
   const { textStep } = usePreferences();
-  const { common, reading, textSize, e1 } = useWords();
+  const { common, reading, textSize, e1, guide } = useWords();
+  const flow = useGuideFlow();
   const [selected, select] = useState(initial);
   const { data, part, verses, status, chips } = useReadingPart(date, selected);
   const bookmark = useReadingBookmark(data?.id);
-  const goBack = { insetByParent: true, backLabel: common.back, onBack: back };
+  const goBack = { insetByParent: true, backLabel: common.back, backGuideStep: 4 as const, onBack: () => {
+    if (flow.step === 4) { flow.complete('back'); router.dismissTo('/'); } else { if (flow.step === 2) flow.dismiss(); back(); }
+  } };
   if (!part || !data) return (
     <PageFrame variant="reading">
       {status === 'loading' ? <><TopBar {...goBack} /><Spinner /></> : (
         <Stack padY="s20">
-          <Empty icon="book-open" title={reading.readingNotFound} actionLabel={common.back} onAction={back} />
+          <Empty icon="book-open" title={reading.readingNotFound} actionLabel={common.back} onAction={goBack.onBack} />
         </Stack>
       )}
+      <GuideCoach scene="reading" words={guide} doneLabel={common.done} />
     </PageFrame>
   );
   function openVerse(number: number) {
@@ -47,7 +53,7 @@ export default function ReadingsScreen() {
     } });
   }
   const bar = (
-      <TopBar {...goBack} reader={{ fontLabel: textSize.title, fontGlyph: e1.previewGlyph, onFont: () => router.push('/text-settings'),
+      <TopBar {...goBack} reader={{ fontLabel: textSize.title, fontGlyph: e1.previewGlyph, fontGuideStep: 2, onFont: () => { flow.complete('font'); router.push('/text-settings'); },
         saveLabel: common.save, savedLabel: common.saved, selected: bookmark.selected, disabled: bookmark.disabled, onSave: bookmark.toggle }} />
   );
   return (
@@ -70,6 +76,7 @@ export default function ReadingsScreen() {
           )} />
         <SoftEdge variant="textFade" placement="bottom" />
       </Stack>
+      <GuideCoach scene="reading" words={guide} doneLabel={common.done} />
     </PageFrame>
   );
 }

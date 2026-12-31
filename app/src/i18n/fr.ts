@@ -373,6 +373,16 @@ export const fr: Words = {
     chooseProvince: 'Choisir une province ou une ville',
     locationOff: 'La localisation est désactivée.',
   },
+  guide: {
+    open: 'Voir le guide', close: 'Fermer le guide', progress: 'Progression du guide', step: (n: number) => `Étape ${n} sur 6`,
+    read: { title: 'Lire les lectures du jour', action: 'Touchez Lire', location: 'Grand bouton au centre de l’écran' },
+    font: { title: 'Ajuster la taille du texte', action: 'Touchez Aa', location: 'En haut, à droite' },
+    larger: { title: 'Agrandir le texte', action: 'Touchez le grand A', location: 'Panneau du bas, à droite' },
+    back: { title: 'Revenir à Aujourd’hui', action: 'Touchez la flèche de retour', location: 'En haut, à gauche' },
+    calendar: { title: 'Voir le calendrier liturgique', action: 'Touchez Calendrier', location: 'Barre du bas, deuxième onglet' },
+    churches: { title: 'Trouver une église', action: 'Touchez Églises', location: 'Barre du bas, quatrième onglet' },
+    done: { title: 'Vous connaissez le chemin', action: 'Retrouvez le guide dans Réglages' },
+  },
   more: {
     title: 'Plus',
     pray: 'Prier',

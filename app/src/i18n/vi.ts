@@ -363,6 +363,16 @@ export const vi = {
     chooseProvince: 'Chọn tỉnh, thành',
     locationOff: 'Chưa bật vị trí',
   },
+  guide: {
+    open: 'Xem hướng dẫn', close: 'Đóng hướng dẫn', progress: 'Tiến độ hướng dẫn', step: (n: number) => `Bước ${n} trên 6`,
+    read: { title: 'Đọc bài hôm nay', action: 'Chạm nút Đọc bài', location: 'Nút lớn ở giữa màn hình' },
+    font: { title: 'Chỉnh cỡ chữ', action: 'Chạm nút Aa', location: 'Góc trên, bên phải' },
+    larger: { title: 'Phóng to chữ', action: 'Chạm chữ A lớn', location: 'Bảng dưới, bên phải' },
+    back: { title: 'Trở về Hôm nay', action: 'Chạm mũi tên', location: 'Góc trên, bên trái' },
+    calendar: { title: 'Xem lịch lễ', action: 'Chạm Lịch', location: 'Thanh dưới, nút thứ hai' },
+    churches: { title: 'Tìm nhà thờ', action: 'Chạm Nhà thờ', location: 'Thanh dưới, nút thứ tư' },
+    done: { title: 'Bạn đã biết cách sử dụng', action: 'Bạn có thể xem lại hướng dẫn trong Cài đặt' },
+  },
   more: {
     title: 'Thêm',
     pray: 'Cầu nguyện',

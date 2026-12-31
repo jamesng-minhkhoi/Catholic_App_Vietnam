@@ -12,13 +12,15 @@ export type TabBarItem = {
   icon: TabBarIcon;
   badge?: string;
   accessibilityLabel?: string;
+  guideIcon?: number;
 };
 
 export type TabBarProps = {
   items: readonly TabBarItem[];
+  onTabPress?: (name: string) => void;
 };
 
-export function TabBar({ items }: TabBarProps) {
+export function TabBar({ items, onTabPress }: TabBarProps) {
   const theme = useTheme();
   const ios = Platform.OS === 'ios';
   const color = ios
@@ -27,6 +29,7 @@ export function TabBar({ items }: TabBarProps) {
 
   return (
     <NativeTabs
+      screenListeners={({ route }) => ({ tabPress: () => onTabPress?.(route.name) })}
       tintColor={color}
       iconColor={color}
       labelStyle={{ color }}
@@ -39,7 +42,8 @@ export function TabBar({ items }: TabBarProps) {
           accessibilityLabel={item.accessibilityLabel ?? item.label}
           disableAutomaticContentInsets
         >
-          <NativeTabs.Trigger.Icon src={item.icon} />
+          <NativeTabs.Trigger.Icon src={item.guideIcon ? { default: item.guideIcon, selected: item.icon.selected } : item.icon}
+            renderingMode={item.guideIcon ? { default: 'original', selected: 'template' } : undefined} />
           <NativeTabs.Trigger.Label>{item.label}</NativeTabs.Trigger.Label>
           {item.badge ? <NativeTabs.Trigger.Badge>{item.badge}</NativeTabs.Trigger.Badge> : null}
         </NativeTabs.Trigger>

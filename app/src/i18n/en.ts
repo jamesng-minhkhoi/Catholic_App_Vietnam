@@ -381,6 +381,16 @@ export const en: Words = {
     chooseProvince: 'Choose province or city',
     locationOff: 'Location is off',
   },
+  guide: {
+    open: 'View guide', close: 'Close guide', progress: 'Guide progress', step: (n: number) => `Step ${n} of 6`,
+    read: { title: 'Read today’s readings', action: 'Tap Read readings', location: 'Large button in the middle of the screen' },
+    font: { title: 'Adjust text size', action: 'Tap Aa', location: 'Top right' },
+    larger: { title: 'Make text larger', action: 'Tap the large A', location: 'Lower panel, on the right' },
+    back: { title: 'Return to Today', action: 'Tap the back arrow', location: 'Top left' },
+    calendar: { title: 'View the liturgical calendar', action: 'Tap Calendar', location: 'Bottom bar, second tab' },
+    churches: { title: 'Find a church', action: 'Tap Churches', location: 'Bottom bar, fourth tab' },
+    done: { title: 'You know your way around', action: 'You can reopen the guide in Settings' },
+  },
   more: {
     title: 'More',
     pray: 'Pray',

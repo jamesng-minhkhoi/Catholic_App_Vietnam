@@ -11,10 +11,12 @@ import { PageFrame } from '@/primitives/page-frame';
 import { AppText } from '@/primitives/app-text';
 import { Stack } from '@/primitives/stack';
 import { ScrollList } from '@/primitives/scroll-list';
+import { useGuideFlow } from '@/primitives/parts/use-guide-flow';
 
 export default function SettingsScreen() {
   const words = useWords();
-  const { common, settings, textSize } = words;
+  const { common, settings, textSize, guide } = words;
+  const flow = useGuideFlow();
   const prefs = usePreferences();
   const selected = languageOptions(words)[prefs.language];
   const version = useAppVersion();
@@ -43,6 +45,7 @@ export default function SettingsScreen() {
         <Row label={settings.downloadedContent} onPress={() => router.push('/settings/downloads')} divider />
         <Row label={settings.yourData} onPress={() => router.push('/settings/data')} />
       </Group>
+      <Group><Row label={guide.open} onPress={() => { flow.start(); router.dismissAll(); router.navigate('/'); }} /></Group>
       {version && <AppText type="label" tone="textQuiet">{settings.footer(version)}</AppText>}
     </Stack>} />
   </PageFrame>;

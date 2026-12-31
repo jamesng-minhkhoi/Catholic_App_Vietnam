@@ -159,6 +159,11 @@ One name per P0 part. `BeadRing` (S6) is P1 and omitted here.
 - `MapCanvas`
 - `PageFrame`
 - `ProgressBar`
+- Session-local `useGuideFlow` hook (ephemeral, opt-in tutorial state; no automatic welcome flow)
+- `GuideHighlight` (paired 2/2.5 pt focus outline, decorative and pointer-transparent)
+- `GuideCoach` (positioned GuidePanel, 10% dim on screen; step 3 inline above actual controls)
+- `GuidePanel` (approved glass tutorial card, section/body/label hierarchy, 44 pt close, large text reflow; uses GuideProgress)
+- `GuideProgress` (approved V5-B: six determinate segments, 52 pt / 96 pt large text, 4 pt stroke, trackFill/trackOff, one accessible progressbar with fraction and completion check)
 - `RadioMark`
 - `RoundButton`
 - `ScrollList`

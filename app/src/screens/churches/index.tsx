@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { router, useLocalSearchParams } from 'expo-router';
+import { router, useIsFocused, useLocalSearchParams } from 'expo-router';
 import { useChurchDirectory } from '@/data/hooks/use-churches';
 import { picture } from '@/data/hooks/pictures';
 import { useWords } from '@/i18n/use-words';
@@ -14,14 +14,18 @@ import { Stack } from '@/primitives/stack';
 import { ScrollList } from '@/primitives/scroll-list';
 import { Spinner } from '@/primitives/spinner';
 import { Empty } from '@/components/empty';
+import { GuideCoach } from '@/primitives/guide-coach';
+import { useGuideArrival, useGuideFlow } from '@/primitives/parts/use-guide-flow';
 
 export default function ChurchesScreen() {
-  const { common, churches, churchDetail, tabs } = useWords();
+  const { common, churches, churchDetail, tabs, guide } = useWords();
+  useGuideArrival('churches', useIsFocused());
+  const flow = useGuideFlow();
   const { place: id } = useLocalSearchParams<{ place?: string }>();
   const [filter, setFilter] = useState('');
   const { rows, place, coverage, status } = useChurchDirectory(id, filter);
   const chips = [{ key: 'nearby', label: churches.nearYou }, { key: 'evening', label: churches.eveningMass }, { key: 'sunday', label: churches.sundayChip }];
-  return <PageFrame floatingTabAction={<FloatingMapButton label={common.map} onPress={() => router.push('/churches/map')} />}>
+  return <PageFrame floatingTabAction={flow.step === 7 ? undefined : <FloatingMapButton label={common.map} onPress={() => router.push('/churches/map')} />}>
     <AppText type="title" role="header">{tabs.churches}</AppText>
     <TopBar insetByParent search={{ value: '', placeholder: churches.searchPlaceholder, clearLabel: common.clearSearch,
       onChangeText: query => router.push({ pathname: '/churches/search', params: { query } }) }} />
@@ -33,5 +37,6 @@ export default function ChurchesScreen() {
       renderItem={item => <Stack padY="s8"><ChurchCard name={item.nameVi} address={item.addressVi}
         photo={picture(item.photoAsset)} avatar={picture(item.patronAvatarAsset)} photoLabel={item.nameVi} noTimeLabel={churchDetail.unverifiedTimes}
         onPress={() => router.push({ pathname: '/church/[id]', params: { id: item.id } })} /></Stack>} />}
+    <GuideCoach scene="churches" words={guide} doneLabel={common.done} />
   </PageFrame>;
 }
