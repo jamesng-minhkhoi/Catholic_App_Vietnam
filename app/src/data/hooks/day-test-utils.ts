@@ -12,6 +12,7 @@ jest.mock('expo-network', () => ({
   NetworkStateType: { UNKNOWN: 'UNKNOWN', NONE: 'NONE' },
 }));
 jest.mock('expo-router', () => ({
+  Redirect: jest.fn(() => null),
   router: { push: jest.fn(), replace: jest.fn(), navigate: jest.fn(), canGoBack: jest.fn(), back: jest.fn() },
   useLocalSearchParams: jest.fn(),
   useIsFocused: () => true,
@@ -82,3 +83,16 @@ afterEach(() => {
   jest.clearAllMocks();
   jest.useRealTimers();
 });
+
+export const mockOpen = jest.fn();
+jest.mock('expo-linking', () => ({ openURL: (url: string) => mockOpen(url) }));
+
+export const mockPicker = jest.fn<(_: { value: Date; onValueChange: (event: object, date: Date) => void }) => null>(() => null);
+jest.mock('@react-native-community/datetimepicker', () => (props: Parameters<typeof mockPicker>[0]) => mockPicker(props));
+
+export const mockWrite = jest.fn<() => Promise<void>>();
+jest.mock('expo-brightness', () => ({
+  isAvailableAsync: async () => true,
+  getBrightnessAsync: async () => 0.5,
+  setBrightnessAsync: () => mockWrite(),
+}));

@@ -1,5 +1,5 @@
 import { useContext, type ReactNode } from 'react';
-import { StyleSheet, View } from 'react-native';
+import { ScrollView, StyleSheet, View } from 'react-native';
 import { SafeAreaInsetsContext } from 'react-native-safe-area-context';
 
 import { useTheme, type RadiusName, type Theme } from '@/theme/use-theme';
@@ -23,6 +23,10 @@ function radiusFor(short: boolean, glass: boolean, theme: Theme): number {
   return short && glass ? theme.radius.floatingSheet : theme.radius.sheet;
 }
 
+function glassRadiusFor(size: SheetSize) {
+  return size === 'short' ? 'floatingSheet' : 'sheet';
+}
+
 export function Sheet({
   children,
   size = 'tall',
@@ -38,7 +42,7 @@ export function Sheet({
   const short = size === 'short';
   const radius = radiusFor(short, glass, theme);
   const handleVariant = glass ? 'glass' : 'sheet';
-  const glassRadius: RadiusName = short ? 'floatingSheet' : 'sheet';
+  const glassRadius: RadiusName = glassRadiusFor(size);
   const content = (
     <>
       {showHandle ? (
@@ -46,7 +50,7 @@ export function Sheet({
           <GrabHandle variant={handleVariant} label={handleLabel} onPress={onHandlePress} />
         </View>
       ) : null}
-      {children}
+      {short ? <ScrollView keyboardShouldPersistTaps="handled">{children}</ScrollView> : children}
     </>
   );
 
@@ -54,7 +58,7 @@ export function Sheet({
     return (
       <View style={{ paddingBottom: bottom }}>
         <GlassSurface variant="shortSheet" radius={glassRadius}>
-          <View style={{ paddingTop: theme.padding.sheetTop, paddingHorizontal: theme.size.sideMargin }}>
+          <View style={{ paddingTop: theme.space.s16, paddingHorizontal: theme.size.sideMargin }}>
             {content}
           </View>
         </GlassSurface>

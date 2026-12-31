@@ -1,6 +1,8 @@
+import { toIsoDate } from '../../logic/date';
+import { useToday } from './use-today';
 import { useCallback } from 'react';
 import type { HourOffice, HourOfficeKey } from '../contracts/hours';
-import { useRepositories } from '../provider';
+import { useRepositories, useSelection } from '../provider';
 import { useLoadable } from './use-loadable';
 import type { Loadable } from './use-loadable';
 
@@ -20,4 +22,12 @@ export function useHourById(officeId: string): Loadable<HourOffice> {
   const { hours } = useRepositories();
   const load = useCallback(() => hours.getById(officeId), [hours, officeId]);
   return useLoadable(load);
+}
+
+export function useSelectedHours() {
+  const [selected] = useSelection();
+  const today = useToday();
+  const date = selected ?? today;
+  const iso = toIsoDate(date);
+  return { date, iso, ...useHours(iso) };
 }

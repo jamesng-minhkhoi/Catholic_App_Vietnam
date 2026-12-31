@@ -1,11 +1,12 @@
 import { useEffect, useReducer } from 'react';
-import { router, useIsFocused, useNavigation } from 'expo-router';
+import { router, useLocalSearchParams, useIsFocused, useNavigation } from 'expo-router';
 import { useAgenda, picture } from '@/data/hooks/use-agenda';
 import { useWords } from '@/i18n/use-words';
 import { MonthGrid } from '@/components/month-grid';
 import { TimelineRow } from '@/components/timeline-row';
 import { FeastCard } from '@/components/feast-card';
 import { MonthBreak } from '@/components/month-break';
+import { AppText } from '@/primitives/app-text';
 import { Stack } from '@/primitives/stack';
 import { PageFrame } from '@/primitives/page-frame';
 import { Press } from '@/primitives/press';
@@ -49,11 +50,13 @@ function rowInfo(item: Day, words: ReturnType<typeof useWords>) {
 
 export default function CalendarScreen() {
   const words = useWords();
+  const { invalidDay } = useLocalSearchParams<{ invalidDay?: string }>();
   const { common, calendar, datePicker } = words;
   const grid = useCalendar();
   const { date, rows } = grid;
   return (
     <PageFrame variant="calendar">
+      {invalidDay && <AppText>{words.day.dayNotFound}</AppText>}
       <Stack padX="s16">
         <MonthGrid monthLabel={common.monthTitle(date.month)} yearLabel={String(date.year)}
           pickLabel={datePicker.chooseDate} onPick={() => router.push('/pick-date')}

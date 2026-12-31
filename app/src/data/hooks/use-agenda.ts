@@ -1,3 +1,4 @@
+import { useSelection } from '../provider';
 import { useState } from 'react';
 import { adjacentMonth, agendaDates, weeksFor } from '../../logic/agenda';
 import { fromIsoDate, toIsoDate, toMonthKey, weekdayIndex, type CalendarDate } from '../../logic/date';
@@ -5,22 +6,7 @@ import { useMonth } from './use-day';
 import { useToday } from './use-today';
 import { useFeasts } from './use-feasts';
 
-const churchField = 'seasons/giang-sinh-standin';
-
-export function heroFocal(asset?: string | null) {
-  return asset === churchField ? 'churchField' as const : undefined;
-}
-
-const pictures = new Map<string, number>([
-  [churchField, require('../../../assets/photos/hero.jpg')],
-  ['feasts/giang-sinh-square.webp', require('../../../assets/photos/thumb-nativity.jpg')],
-  ['feasts/me-thien-chua-wide.webp', require('../../../assets/photos/feast-mary.jpg')],
-  ['feasts/hien-linh-wide.webp', require('../../../assets/photos/feast-epiphany.jpg')],
-]);
-
-export function picture(asset?: string | null) {
-  return asset ? pictures.get(asset) : undefined;
-}
+export { picture, heroFocal } from './pictures';
 
 function useRecords(date: CalendarDate) {
   const next = adjacentMonth(date, true);
@@ -38,7 +24,7 @@ function useRecords(date: CalendarDate) {
 
 export function useAgenda() {
   const today = useToday();
-  const [choice, choose] = useState<CalendarDate>();
+  const [choice, choose] = useSelection();
   const [folded, fold] = useState(false);
   const date = choice ?? today;
   const { records, loading, great } = useRecords(date);

@@ -1,4 +1,4 @@
-import { useSharedValue, type SharedValue } from 'react-native-reanimated';
+import Animated, { useAnimatedStyle, useSharedValue, type SharedValue } from 'react-native-reanimated';
 import type { ReactElement, ReactNode } from 'react';
 import { FlatList, StyleSheet, View } from 'react-native';
 
@@ -18,6 +18,7 @@ export type ScrollListProps<ItemT> = {
   refreshing?: boolean;
   onRefresh?: () => void;
   empty?: ReactNode;
+  fixedBar?: ReactElement;
   header?: ReactNode;
   footer?: ReactNode;
   bottomInset?: ScrollBottomInset;
@@ -53,6 +54,15 @@ function topEdge(variant: ScrollListVariant): ReactElement | undefined {
   return variant === 'sticky' ? <SoftEdge variant="statusBar" placement="top" /> : undefined;
 }
 
+function scrollEvents(variant: ScrollListVariant, bar: ReactElement | undefined, offset: SharedValue<number>) {
+  if (variant !== 'photo' && !bar) return {};
+  return {
+    scrollEventThrottle: 16,
+    onScroll: (event: import('react-native').NativeSyntheticEvent<import('react-native').NativeScrollEvent>) =>
+      offset.set(event.nativeEvent.contentOffset.y),
+  };
+}
+
 export function ScrollList<ItemT>({
   data,
   renderItem,
@@ -61,7 +71,7 @@ export function ScrollList<ItemT>({
   refreshing = false,
   onRefresh,
   empty,
-  header,
+  fixedBar, header,
   footer,
   bottomInset = 'tabBar',
   stickyHeaderIndices,
@@ -71,12 +81,15 @@ export function ScrollList<ItemT>({
   const bottom = insetFor(bottomInset, theme);
   const isEmpty = Boolean(empty) && data.length === 0;
 
+  const barHeight = theme.size.roundButton + theme.space.s4 * 2;
+  const fade = useAnimatedStyle(() => ({ opacity: Math.min(1, Math.max(0, scrollOffset.get() / barHeight)) }));
+  const events = scrollEvents(variant, fixedBar, scrollOffset);
+  const margin = theme.size.sideMargin;
   const list = (
-    <View style={styles.wrap}>
+    <View style={[styles.wrap, fixedBar && { marginHorizontal: -margin }]}>
       <FlatList<ItemT>
         data={data}
-        scrollEventThrottle={variant === 'photo' ? 16 : undefined}
-        onScroll={variant === 'photo' ? event => scrollOffset.set(event.nativeEvent.contentOffset.y) : undefined}
+        {...events}
         renderItem={({ item, index }) => renderItem(item, index, scrollOffset)}
         keyExtractor={keyExtractor}
         refreshing={refreshing}
@@ -86,9 +99,16 @@ export function ScrollList<ItemT>({
         ListFooterComponent={wrapNode(footer)}
         ListEmptyComponent={emptyNode(empty, theme)}
         stickyHeaderIndices={stickyHeaderIndices}
-        contentContainerStyle={contentStyle(variant, isEmpty, bottom, theme)}
+        contentContainerStyle={[contentStyle(variant, isEmpty, bottom, theme),
+          fixedBar && { paddingTop: barHeight, paddingHorizontal: margin }]}
       />
       {topEdge(variant)}
+      {fixedBar && <>
+        <Animated.View pointerEvents="none" style={[StyleSheet.absoluteFill, fade]}>
+          <SoftEdge variant="statusBar" placement="top" />
+        </Animated.View>
+        <View pointerEvents="box-none" style={[styles.bar, { paddingHorizontal: margin }]}>{fixedBar}</View>
+      </>}
     </View>
   );
   if (variant !== 'timeline') return list;
@@ -96,6 +116,7 @@ export function ScrollList<ItemT>({
 }
 
 const styles = StyleSheet.create({
+  bar: { position: 'absolute', top: 0, left: 0, right: 0 },
   wrap: { flex: 1 },
   content: { flexGrow: 1 },
   grow: { flexGrow: 1 },

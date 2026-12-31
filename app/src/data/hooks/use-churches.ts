@@ -1,4 +1,5 @@
 import { useCallback } from 'react';
+import { matchesSearch } from '../../logic/search';
 import type { Church, ChurchCoverage, ChurchPlace } from '../contracts/churches';
 import { useRepositories } from '../provider';
 import { useLoadable } from './use-loadable';
@@ -26,4 +27,16 @@ export function useChurchCoverage(): Loadable<ChurchCoverage> {
   const { churches } = useRepositories();
   const load = useCallback(() => churches.getCoverage(), [churches]);
   return useLoadable(load);
+}
+
+export function useChurchSearch(query: string) {
+  const { data, status } = useChurches();
+  const rows = (data ?? []).filter(item => !query.trim() || matchesSearch([item.nameVi, item.addressVi, item.wardVi, item.provinceVi].join(' '), query));
+  return { rows, status };
+}
+
+export function usePlaceSearch(query: string) {
+  const { data, status } = usePlaces();
+  const rows = (data ?? []).filter(item => !query.trim() || matchesSearch([item.nameVi, item.parentVi, ...item.legacyAliases].filter(Boolean).join(' '), query));
+  return { rows, status };
 }

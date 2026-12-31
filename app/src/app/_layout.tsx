@@ -3,26 +3,42 @@ import { HankenGrotesk_400Regular, HankenGrotesk_500Medium } from '@expo-google-
 import { useFonts } from 'expo-font';
 import { SplashScreen, Stack } from 'expo-router';
 
-import { DataProvider } from '@/data/provider';
-import { useTheme } from '@/theme/use-theme';
+import { LanguageContext } from '@/i18n/use-words';
+import { DataProvider, phoneStorage, usePreferences } from '@/data/provider';
+import { ThemeScope, useTheme } from '@/theme/use-theme';
 
 void SplashScreen.preventAutoHideAsync();
 
 export const unstable_settings = { initialRouteName: '(tabs)' };
 
-const shortSheets = ['text-settings', 'source/[id]', 'verse-actions', 'pick-date'];
+const glassSheets = ['text-settings', 'source/[id]', 'verse-actions'];
+const solidSheets = ['pick-date'];
 const tallSheets = ['note/[id]', 'church/[id]/report', 'churches/place'];
-const fullScreens = ['welcome', 'hours/[date]/[office]'];
+const fullScreens = ['hours/[date]/[office]'];
+// Every page is named here: a page left out stays open to readers who have not seen the welcome page.
+const pushed = ['bible/[book]/index', 'bible/[book]/[chapter]', 'church/[id]/index', 'churches/map', 'day/[date]', 'dev-parts', 'feasts',
+  'feedback', 'hours/index', 'prayers/index', 'prayers/[id]', 'readings/[date]', 'saved', 'settings/index', 'settings/[choice]',
+  'settings/data', 'settings/downloads', 'settings/reminders', 'sources'];
 
 function Pages() {
+  const { welcomeSeen } = usePreferences();
   const theme = useTheme();
   const page = { backgroundColor: theme.color.page };
+  const clear = { backgroundColor: 'transparent' };
   const sheet = { presentation: 'formSheet', sheetGrabberVisible: false, sheetCornerRadius: theme.radius.sheet } as const;
 
   return (
     <Stack screenOptions={{ headerShown: false, contentStyle: page }}>
+      <Stack.Protected guard={!welcomeSeen}>
+        <Stack.Screen name="welcome" />
+      </Stack.Protected>
+      <Stack.Protected guard={welcomeSeen}>
       <Stack.Screen name="(tabs)" />
-      {shortSheets.map((name) => (
+      {pushed.map((name) => <Stack.Screen key={name} name={name} />)}
+      {glassSheets.map((name) => (
+        <Stack.Screen key={name} name={name} options={{ ...sheet, sheetAllowedDetents: 'fitToContents', contentStyle: clear }} />
+      ))}
+      {solidSheets.map((name) => (
         <Stack.Screen key={name} name={name} options={{ ...sheet, sheetAllowedDetents: 'fitToContents' }} />
       ))}
       {tallSheets.map((name) => (
@@ -31,6 +47,7 @@ function Pages() {
       {fullScreens.map((name) => (
         <Stack.Screen key={name} name={name} options={{ presentation: 'fullScreenModal' }} />
       ))}
+      </Stack.Protected>
     </Stack>
   );
 }
@@ -38,15 +55,20 @@ function Pages() {
 export default function RootLayout() {
   const [loaded, error] = useFonts({ HankenGrotesk_400Regular, HankenGrotesk_500Medium });
 
-  useEffect(() => {
-    if (loaded || error) void SplashScreen.hideAsync();
-  }, [loaded, error]);
-
   if (!loaded && !error) return null;
+  return <DataProvider storage={phoneStorage}><ReadyPages /></DataProvider>;
+}
+
+function ReadyPages() {
+  const { ready, theme, language } = usePreferences();
+  useEffect(() => {
+    if (ready) void SplashScreen.hideAsync();
+  }, [ready]);
+  if (!ready) return null;
 
   return (
-    <DataProvider>
-      <Pages />
-    </DataProvider>
+    <LanguageContext.Provider value={language}>
+      <ThemeScope mode={theme}><Pages /></ThemeScope>
+    </LanguageContext.Provider>
   );
 }

@@ -1,5 +1,6 @@
 import { useState } from 'react';
 import { router, useLocalSearchParams } from 'expo-router';
+import { usePreferences } from '@/data/hooks/use-preferences';
 import { useReadingPart } from '@/data/hooks/use-reading';
 import { useReadingBookmark } from '@/data/hooks/use-saved';
 import { useWords } from '@/i18n/use-words';
@@ -22,9 +23,10 @@ function back() {
 }
 
 export default function ReadingsScreen() {
-  const { date } = useLocalSearchParams<{ date: string }>();
+  const { date, part: initial } = useLocalSearchParams<{ date: string; part?: string }>();
+  const { textStep } = usePreferences();
   const { common, reading, textSize, e1 } = useWords();
-  const [selected, select] = useState<string>();
+  const [selected, select] = useState(initial);
   const { data, part, verses, status, chips } = useReadingPart(date, selected);
   const bookmark = useReadingBookmark(data?.id);
   const goBack = { insetByParent: true, backLabel: common.back, onBack: back };
@@ -44,21 +46,21 @@ export default function ReadingsScreen() {
       date, part: part.id, reference: part.reference, verse: verse.marker ?? String(number),
     } });
   }
+  const bar = (
+      <TopBar {...goBack} reader={{ fontLabel: textSize.title, fontGlyph: e1.previewGlyph, onFont: () => router.push('/text-settings'),
+        saveLabel: common.save, savedLabel: common.saved, selected: bookmark.selected, disabled: bookmark.disabled, onSave: bookmark.toggle }} />
+  );
   return (
     <PageFrame variant="reading">
-      <TopBar {...goBack} actions={[
-        { key: textSize.title, label: textSize.title, icon: 'text-size', glyph: e1.previewGlyph, onPress: () => router.push('/text-settings') },
-        { key: common.save, label: bookmark.selected ? common.saved : common.save,
-          icon: bookmark.selected ? 'bookmark-solid' : 'bookmark', selected: bookmark.selected,
-          disabled: bookmark.disabled, onPress: bookmark.toggle },
-      ]} />
-      {bookmark.failed && <AppText type="body">{common.actionFailed}</AppText>}
-      <ChipRow reading items={chips} selectedKey={part.id} onChoose={select} fade />
       <Stack fill>
-        <ScrollList key={part.id} variant="reading" bottomInset="textFade" data={[part]}
+        <ScrollList key={part.id} variant="reading" bottomInset="textFade" data={[part]} fixedBar={bar}
+          header={<>
+            {bookmark.failed && <AppText type="body">{common.actionFailed}</AppText>}
+            <ChipRow reading items={chips} selectedKey={part.id} onChoose={select} fade />
+          </>}
           renderItem={item => (
             <Stack padX="s4" gap="s20">
-              <ReadingText heading={item.labelVi} reference={item.reference} dropCap={item.chapterDropCap ?? undefined}
+              <ReadingText textStep={textStep} heading={item.labelVi} reference={item.reference} dropCap={item.chapterDropCap ?? undefined}
                 verses={verses} missingText={common.unlicensedText} onChoose={openVerse} onMark={openVerse} />
               <Group>
                 <Row tall icon="info" label={verses.length ? common.sourceText : common.openSource}

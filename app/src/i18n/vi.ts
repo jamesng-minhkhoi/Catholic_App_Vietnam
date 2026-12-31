@@ -53,6 +53,9 @@ export const vi = {
     more: 'Thêm',
   },
   e1: {
+    glyph: 'A',
+    vietnamFlag: '🇻🇳',
+    englishFlag: '🇬🇧',
     language: 'Ngôn ngữ',
     fontSize: 'Cỡ chữ',
     skip: 'Bỏ qua',
@@ -100,6 +103,7 @@ export const vi = {
     churchNotFound: 'Không tìm thấy nhà thờ này',
   },
   day: {
+    calendarSource: 'Nguồn lịch mẫu',
     saveDay: 'Lưu ngày này',
     remindMe: 'Nhắc tôi',
     dayNotFound: 'Không tìm thấy ngày này',

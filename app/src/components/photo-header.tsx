@@ -2,13 +2,14 @@ import { Box } from '@/primitives/parts/box';
 import type { ReactNode } from 'react';
 
 import type { PictureSource } from '@/primitives/avatar';
+import type { PhotoFillProps } from '@/primitives/parts/photo-fill';
 import { AppText } from '@/primitives/app-text';
-import { PhotoBackdrop, type PhotoOffset } from '@/primitives/parts/photo-backdrop';
+import { PhotoBackdrop, type PhotoOffset, type PhotoVariant } from '@/primitives/parts/photo-backdrop';
 import { SoftEdge } from '@/primitives/soft-edge';
 
 export type PhotoHeaderProps = {
-  variant?: 'hero' | 'church';
-  focal?: 'churchField';
+  variant?: PhotoVariant;
+  focal?: PhotoFillProps['focal'];
   source?: PictureSource;
   label: string;
   title?: string;
@@ -33,7 +34,7 @@ export function PhotoHeader({
   const hero = variant === 'hero';
   return (
     <PhotoBackdrop focal={focal} variant={variant} source={source} label={label} scrollOffset={scrollOffset} smallTitle={title}>
-      <SoftEdge variant="photoWords" placement="bottom" />
+      {variant === 'welcome' || variant === 'day' ? null : <SoftEdge variant="photoWords" placement="bottom" />}
       <Box padX="s20" padY={hero ? undefined : 's24'} gap={hero ? 'rowAccessory' : 'pairTight'}>
         <Box gap={hero ? undefined : 'pairTight'}>
           {title ? <AppText type="title" tone="onPhoto">{title}</AppText> : null}

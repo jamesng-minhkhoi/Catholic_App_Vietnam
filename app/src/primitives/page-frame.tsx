@@ -9,6 +9,8 @@ export type PageFrameVariant = 'page' | 'edgeToEdge' | 'calendar' | 'reading';
 
 export type PageFrameProps = {
   children?: ReactNode;
+  photoBar?: ReactNode;
+  footer?: ReactNode;
   lightStatus?: boolean;
   variant?: PageFrameVariant;
 };
@@ -29,15 +31,23 @@ function layoutFor(variant: PageFrameVariant, theme: Theme, insets: Insets) {
   };
 }
 
-export function PageFrame({ children, lightStatus, variant = 'page' }: PageFrameProps) {
+export function PageFrame({ children, photoBar, footer, lightStatus, variant = 'page' }: PageFrameProps) {
   const theme = useTheme();
   const insets = useContext(SafeAreaInsetsContext);
   return <View style={[styles.page, layoutFor(variant, theme, insets)]}>
     {lightStatus && <StatusBar style="light" />}
     {children}
+    {photoBar && <View style={[styles.overlay, { top: Math.max(insets?.top ?? 0, theme.size.statusBar) }]}>{photoBar}</View>}
+    {footer && <View style={{ paddingHorizontal: theme.size.sideMargin, paddingVertical: theme.space.s8,
+      paddingBottom: Math.max(insets?.bottom ?? 0, theme.space.s16) }}>{footer}</View>}
   </View>;
 }
 
 const styles = StyleSheet.create({
+  overlay: { position: 'absolute', left: 0, right: 0 },
   page: { flex: 1 },
 });
+
+export function usePageMode() {
+  return useTheme().dark ? 'dark' : 'light';
+}

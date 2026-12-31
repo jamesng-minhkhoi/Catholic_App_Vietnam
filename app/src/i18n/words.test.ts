@@ -1,3 +1,4 @@
+import { renderHook } from '@testing-library/react-native';
 import { describe, expect, it } from '@jest/globals';
 import { en } from './en';
 import { useWords, languages, wordsFor } from './use-words';
@@ -59,11 +60,12 @@ describe('language selection', () => {
     expect(wordsFor('en')).toBe(en);
   });
 
-  it('starts in Vietnamese and switches only by preference', () => {
-    const choose = useWords;
-    expect(choose()).toBe(vi);
-    expect(choose(null)).toBe(vi);
-    expect(choose('vi')).toBe(vi);
-    expect(choose('en')).toBe(en);
+  it('starts in Vietnamese and switches only by preference', async () => {
+    const { result } = await renderHook(() => [useWords(), useWords(null), useWords('vi'), useWords('en')]);
+    const [initial, missing, vietnamese, english] = result.current;
+    expect(initial).toBe(vi);
+    expect(missing).toBe(vi);
+    expect(vietnamese).toBe(vi);
+    expect(english).toBe(en);
   });
 });

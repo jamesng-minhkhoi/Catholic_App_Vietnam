@@ -11,12 +11,10 @@ export function useSaved(): Loadable<SavedData> {
   return useLoadable(load, saved.subscribe);
 }
 
-type WithReadings = SavedData & { readonly readingIds?: readonly string[] };
-
-export function useReadingBookmark(id?: string) {
+export function useReadingBookmark(id?: string, field: 'readingIds' | 'dayIds' = 'readingIds') {
   const { saved } = useRepositories();
   const snapshot = useSaved();
-  const data: WithReadings | null = snapshot.data;
+  const data: SavedData | null = snapshot.data;
   const [busy, setBusy] = useState(false);
   const [failed, setFailed] = useState(false);
   async function toggle() {
@@ -24,10 +22,10 @@ export function useReadingBookmark(id?: string) {
     setBusy(true);
     setFailed(false);
     try {
-      const latest: WithReadings = await saved.getSaved();
-      const ids = latest.readingIds ?? [];
+      const latest: SavedData = await saved.getSaved();
+      const ids = latest[field] ?? [];
       const readingIds = ids.includes(id) ? ids.filter(key => key !== id) : [...ids, id];
-      const next: WithReadings = { ...latest, readingIds };
+      const next: SavedData = { ...latest, [field]: readingIds };
       await saved.replace(next);
       void haptic('tap');
     } catch {
@@ -38,6 +36,30 @@ export function useReadingBookmark(id?: string) {
   }
   return {
     toggle, disabled: busy || !data, failed: failed || snapshot.status === 'error',
-    selected: Boolean(id && data?.readingIds?.includes(id)),
+    selected: Boolean(id && data?.[field]?.includes(id)),
   };
+}
+
+export function useBibleMark(bookId: string, chapter: number, verseRange: string, reference: string) {
+  const { saved } = useRepositories();
+  const snapshot = useSaved();
+  const [busy, setBusy] = useState(false);
+  const [failed, setFailed] = useState(false);
+  const match = (item: SavedData['bible'][number], kind: 'bookmark' | 'highlight') =>
+    item.kind === kind && item.bookId === bookId && item.chapter === chapter && item.verseRange === verseRange;
+  async function toggle(kind: 'bookmark' | 'highlight', label: string) {
+    if (busy || !snapshot.data || !bookId || !reference || !Number.isInteger(chapter) || chapter < 1) return;
+    setBusy(true);
+    setFailed(false);
+    try {
+      const latest = await saved.getSaved();
+      const exists = latest.bible.some(item => match(item, kind));
+      const item = { id: [kind, bookId, chapter, verseRange].join(':'), sample: true as const, kind,
+        bookId, chapter, verseRange, referenceVi: reference, statusLabelVi: label, savedOn: new Date().toISOString(), removedFromPack: false };
+      const bible = exists ? latest.bible.filter(value => !match(value, kind)) : [...latest.bible, item];
+      await saved.replace({ ...latest, bible });
+    } catch { setFailed(true); } finally { setBusy(false); }
+  }
+  return { toggle, busy, failed, saved: Boolean(snapshot.data?.bible.some(item => match(item, 'bookmark'))),
+    highlighted: Boolean(snapshot.data?.bible.some(item => match(item, 'highlight'))) };
 }

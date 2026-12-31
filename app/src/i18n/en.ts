@@ -71,6 +71,9 @@ export const en: Words = {
     more: 'More',
   },
   e1: {
+    glyph: 'A',
+    vietnamFlag: '🇻🇳',
+    englishFlag: '🇬🇧',
     language: 'Language',
     fontSize: 'Text size',
     skip: 'Skip',
@@ -118,6 +121,7 @@ export const en: Words = {
     churchNotFound: 'Church not found',
   },
   day: {
+    calendarSource: 'Source',
     saveDay: 'Save this date',
     remindMe: 'Remind me',
     dayNotFound: 'This date was not found',

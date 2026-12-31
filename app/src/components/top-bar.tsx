@@ -28,7 +28,21 @@ export type TopBarSearch = {
   autoFocus?: boolean;
 };
 
+type ReaderControls = {
+  fontLabel: string; fontGlyph: string; onFont: () => void;
+  saveLabel: string; savedLabel: string; selected: boolean; disabled: boolean; onSave: () => void;
+};
+
+function readerActions(reader: ReaderControls): TopBarAction[] {
+  return [
+    { key: reader.fontLabel, label: reader.fontLabel, icon: 'text-size', glyph: reader.fontGlyph, onPress: reader.onFont },
+    { key: reader.saveLabel, label: reader.selected ? reader.savedLabel : reader.saveLabel,
+      icon: reader.selected ? 'bookmark-solid' : 'bookmark', selected: reader.selected, disabled: reader.disabled, onPress: reader.onSave },
+  ];
+}
+
 export type TopBarProps = {
+  reader?: ReaderControls;
   insetByParent?: boolean;
   backLabel?: string;
   onBack?: () => void;
@@ -104,6 +118,7 @@ function renderCompactTitle(title?: string, scrolled?: boolean) {
 
 export function TopBar(props: TopBarProps) {
   if (props.search) return renderSearchBar(props);
+  const actions = props.reader ? readerActions(props.reader) : props.actions;
 
   return (
     <Stack direction="column" gap="s4">
@@ -119,8 +134,8 @@ export function TopBar(props: TopBarProps) {
             onPress={props.onSkip}
           />
         ) : null}
-        {props.actions?.length ? (
-          <Stack direction="row" align="center" gap="s8">{renderActions(props.actions, props.onPhoto)}</Stack>
+        {actions?.length ? (
+          <Stack direction="row" align="center" gap="s8">{renderActions(actions, props.onPhoto)}</Stack>
         ) : null}
       </Stack>
     </Stack>

@@ -59,6 +59,8 @@ export type RecentHistoryItem = {
 };
 
 export type SavedData = {
+  readonly readingIds?: readonly string[];
+  readonly dayIds?: readonly string[];
   readonly schema: 'saved.v1';
   readonly sample: true;
   readonly note: string;

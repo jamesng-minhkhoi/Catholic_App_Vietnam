@@ -5,11 +5,13 @@ import { Pressable, StyleSheet, Text, View, useWindowDimensions, type TextProps,
 
 import { useTheme, type Theme } from '@/theme/use-theme';
 
+import { readingStyle } from '../app-text';
 import { Stack } from '../stack';
 
 export type { VerseSpan };
 
 export type VerseSpansProps = {
+  textStep?: number;
   verses: readonly VerseSpan[];
   dropCap?: string;
   onPress?: (number: number) => void;
@@ -58,7 +60,7 @@ function VerseTargets(props: VerseSpansProps) {
 function paragraph(theme: Theme, props: VerseSpansProps, runs: readonly VerseRun[], measure?: TextProps['onTextLayout']) {
   return (
       <Text onTextLayout={measure}
-        style={{ ...theme.type.reading, color: theme.color.text }}
+        style={{ ...readingStyle(theme, props.textStep), color: theme.color.text }}
         accessible={false}
         accessibilityElementsHidden
         importantForAccessibility="no-hide-descendants"
@@ -69,7 +71,7 @@ function paragraph(theme: Theme, props: VerseSpansProps, runs: readonly VerseRun
             <Text key={verse.number} onPress={handlers.onPress} onLongPress={handlers.onLongPress}>
               {index > 0 ? ' ' : null}
               {!verse.continued && <Text style={{ color: theme.color.textLargeGrey,
-                fontSize: verse.marker ? theme.type.small.fontSize : theme.type.reading.fontSize }}>
+                fontSize: verse.marker ? theme.type.small.fontSize : readingStyle(theme, props.textStep).fontSize }}>
                 {prefix(verse.number, verse.marker)}
               </Text>}
               <Text style={verseStyle(theme, verse)}>{verse.text}</Text>
@@ -93,7 +95,7 @@ function Opening({ props }: { props: VerseSpansProps }) {
   }, [lines]);
   const { head, tail } = splitVerses(props.verses, lines ?? []);
   const measure: TextProps['onTextLayout'] = event => setLines(event.nativeEvent.lines);
-  const lineHeight = Math.max(theme.type.dropCap.lineHeight, theme.type.reading.lineHeight * 2);
+  const lineHeight = Math.max(theme.type.dropCap.lineHeight, readingStyle(theme, props.textStep).lineHeight * 2);
   const dropCapStyle: TextStyle = { ...theme.type.dropCap, lineHeight, color: theme.color.textLargeGrey };
   return (
     <View style={lines || fallback ? undefined : styles.pending}>
@@ -113,7 +115,7 @@ export function VerseSpans(props: VerseSpansProps) {
   const large = useLargeText();
   const { fontScale } = useWindowDimensions();
   const [width, setWidth] = useState(0);
-  const key = props.dropCap && JSON.stringify([width, fontScale, props.dropCap, props.verses.map(v => [v.number, v.text])]);
+  const key = props.dropCap && JSON.stringify([width, fontScale, props.textStep, props.dropCap, props.verses.map(v => [v.number, v.text])]);
   return (
     <View style={{ minHeight: theme.size.touchMin * props.verses.length }}
       onLayout={props.dropCap ? event => setWidth(event.nativeEvent.layout.width) : undefined}>

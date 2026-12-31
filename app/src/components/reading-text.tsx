@@ -5,6 +5,7 @@ import { Stack } from '@/primitives/stack';
 export type ReadingVerse = VerseSpan & { startsParagraph?: boolean };
 
 export type ReadingTextProps = {
+  textStep?: number;
   heading?: string;
   reference?: string;
   dropCap?: string;
@@ -34,10 +35,10 @@ export function ReadingText(props: ReadingTextProps) {
         </Stack>
       ) : null}
       {props.verses.length ? null : (
-        <AppText type="reading" tone="textQuiet">{props.missingText}</AppText>
+        <AppText type="reading" textStep={props.textStep} tone="textQuiet">{props.missingText}</AppText>
       )}
       {paragraphsOf(props.verses).map((verses, index) => (
-        <VerseSpans key={verses[0]?.number} verses={verses} dropCap={index === 0 ? props.dropCap : undefined}
+        <VerseSpans textStep={props.textStep} key={verses[0]?.number} verses={verses} dropCap={index === 0 ? props.dropCap : undefined}
           onPress={props.onChoose} onLongPress={props.onMark} />
       ))}
     </Stack>

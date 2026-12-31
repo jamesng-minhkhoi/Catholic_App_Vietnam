@@ -3,9 +3,17 @@ import type { ReactNode } from 'react';
 import type { AccessibilityRole } from 'react-native';
 import { Text } from 'react-native';
 
-import { useTheme, type ColorName, type TypeName } from '@/theme/use-theme';
+import { useTheme, type ColorName, type TypeName, type Theme } from '@/theme/use-theme';
+
+export function readingStyle(theme: Theme, step = 0) {
+  const { reading, cardTitle, section } = theme.type;
+  if (!step) return reading;
+  const fontSize = step < 0 ? cardTitle.fontSize : section.fontSize;
+  return { ...reading, fontSize, lineHeight: reading.lineHeight * fontSize / reading.fontSize };
+}
 
 export type AppTextProps = {
+  textStep?: number;
   children?: ReactNode;
   type?: TypeName;
   tone?: ColorName;
@@ -17,7 +25,7 @@ export type AppTextProps = {
 };
 
 export function AppText({
-  children,
+  children, textStep,
   type = 'body',
   tone = 'text',
   align,
@@ -29,7 +37,7 @@ export function AppText({
   const large = useLargeText();
   const theme = useTheme();
   const style = {
-    ...theme.type[type],
+    ...(type === 'reading' ? readingStyle(theme, textStep) : theme.type[type]),
     ...(large && (fitNumber || type === 'textSizeLargeGlyph') ? { lineHeight: undefined } : {}),
     top: type === 'number' && !large ? (theme.type.number.lineHeight - theme.type.number.fontSize) / 2 : undefined,
     color: theme.color[tone],

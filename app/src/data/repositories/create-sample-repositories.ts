@@ -1,3 +1,6 @@
+import { createMemoryStorage, type Storage } from '../../services/storage';
+import type { PreferencesRepository } from '../contracts/preferences';
+import { preferencesRepository } from './preferences-repository';
 import { SampleBibleBooksRepository } from './bible-books-repository';
 import type { BibleBooksRepository } from './bible-books-repository';
 import { SampleBibleChaptersRepository } from './bible-chapters-repository';
@@ -35,13 +38,14 @@ export interface Repositories {
   readonly feasts: FeastsRepository;
   readonly hours: HoursRepository;
   readonly notes: NotesRepository;
+  readonly preferences: PreferencesRepository;
   readonly prayers: PrayersRepository;
   readonly readings: ReadingsRepository;
   readonly saved: SavedRepository;
   readonly sources: SourcesRepository;
 }
 
-export function createSampleRepositories(): Repositories {
+export function createSampleRepositories(storage: Storage = createMemoryStorage()): Repositories {
   return {
     bibleBooks: new SampleBibleBooksRepository(),
     bibleChapters: new SampleBibleChaptersRepository(),
@@ -51,10 +55,11 @@ export function createSampleRepositories(): Repositories {
     downloads: new SampleDownloadsRepository(),
     feasts: new SampleFeastsRepository(),
     hours: new SampleHoursRepository(),
-    notes: new SampleNotesRepository(),
+    notes: new SampleNotesRepository(storage),
     prayers: new SamplePrayersRepository(),
     readings: new SampleReadingsRepository(),
-    saved: new SampleSavedRepository(),
+    preferences: preferencesRepository(storage),
+    saved: new SampleSavedRepository(storage),
     sources: new SampleSourcesRepository(),
   };
 }

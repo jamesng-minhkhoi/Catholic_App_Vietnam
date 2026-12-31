@@ -30,3 +30,4 @@ Rule used: DESIGN.md wins over the other files, and the other locked files win o
 
 ## Measured from an approved drawing, 31 December 2026
 - `heroPhotoHeight` 492 comes from E2 and T1 (Hôm nay). It was drawn but missing from tokens.json.
+- `welcomeSheetTop` 290 and `photoWelcomeScrim` come from E1 (Mở lần đầu). `daySheetTop` 300 and `photoDayScrim` come from S7 (Một ngày). The photo reaches under the sheet by `sheetOverlapMin`. The photo positions of both screens are kept as the drawn rectangles.

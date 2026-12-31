@@ -31,3 +31,15 @@ export class MemoryStorage implements Storage {
 export function createMemoryStorage(initial?: Readonly<Record<string, string>>): Storage {
   return new MemoryStorage(initial);
 }
+
+export const phoneStorage: Storage = {
+  async getItem(key) {
+    return (await import('expo-sqlite/kv-store')).default.getItem(key);
+  },
+  async setItem(key, value) {
+    return (await import('expo-sqlite/kv-store')).default.setItem(key, value);
+  },
+  async removeItem(key) {
+    return (await import('expo-sqlite/kv-store')).default.removeItem(key);
+  },
+};

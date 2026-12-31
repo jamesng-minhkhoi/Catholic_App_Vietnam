@@ -1,1 +1,1 @@
-export { NotBuiltScreen as default } from '@/screens/not-built';
+export { default } from '@/screens/sources';

@@ -9,8 +9,21 @@ import { AppText } from '../app-text';
 
 export type PhotoOffset = SharedValue<number>;
 
+export type PhotoVariant = 'hero' | 'church' | 'welcome' | 'day';
+
+function frame(theme: ReturnType<typeof useTheme>, variant?: PhotoVariant) {
+  const { size, edge } = theme;
+  switch (variant) {
+    case 'hero': return { minHeight: size.heroPhotoHeight, scrim: 'photoHeroScrim' } as const;
+    case 'church': return { minHeight: size.churchPhotoHeight, scrim: 'photoHeroScrim' } as const;
+    case 'welcome': return { minHeight: size.welcomeSheetTop + size.sheetOverlapMin, scrim: 'photoWelcomeScrim' } as const;
+    case 'day': return { minHeight: size.daySheetTop + size.sheetOverlapMin, scrim: 'photoDayScrim' } as const;
+    default: return { minHeight: edge.photoWordsHeight, scrim: 'photoHeroScrim' } as const;
+  }
+}
+
 type BackdropProps = PhotoFillProps & {
-  variant?: 'hero' | 'church';
+  variant?: PhotoVariant;
   label: string;
   children: ReactNode;
   scrollOffset?: PhotoOffset;
@@ -21,8 +34,7 @@ export function PhotoBackdrop({ variant, source, focal, label, children, scrollO
   const theme = useTheme();
   const top = useContext(SafeAreaInsetsContext)?.top ?? 0;
   const hero = variant === 'hero';
-  const minHeight = hero ? theme.size.heroPhotoHeight
-    : variant === 'church' ? theme.size.churchPhotoHeight : theme.edge.photoWordsHeight;
+  const { minHeight, scrim } = frame(theme, variant);
   const paddingBottom = hero ? heroOverlap(theme) + theme.space.s24 + theme.gap.tabIconLabel : theme.size.sheetOverlapMin;
   const reduced = useReducedMotionSafe();
   const height = theme.edge.photoWordsHeight;
@@ -36,7 +48,7 @@ export function PhotoBackdrop({ variant, source, focal, label, children, scrollO
   return (
     <View style={{ minHeight, justifyContent: 'flex-end', paddingTop: hero ? top : 0, paddingBottom }}>
       <Animated.View pointerEvents="none" accessible accessibilityRole="image" accessibilityLabel={label} style={[StyleSheet.absoluteFill, photo]}>
-        <PhotoFill focal={focal} source={source} gradient="photoHeroScrim" />
+        <PhotoFill focal={focal} source={source} gradient={scrim} />
       </Animated.View>
       {children}
       {scrollOffset && smallTitle ? (

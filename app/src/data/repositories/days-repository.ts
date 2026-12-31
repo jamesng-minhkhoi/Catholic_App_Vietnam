@@ -4,11 +4,16 @@ import type { DayRecord, DaysData } from '../contracts/days';
 const data = daysJson as unknown as DaysData;
 
 export interface DaysRepository {
+  sourceFor(date: string): string | undefined;
   getDay(date: string): Promise<DayRecord | null>;
   getMonth(month: string): Promise<readonly DayRecord[] | null>;
 }
 
 export class SampleDaysRepository implements DaysRepository {
+  sourceFor(date: string) {
+    return data.items.find(item => item.date === date)?.sourceId;
+  }
+
   getDay(date: string): Promise<DayRecord | null> {
     const found = data.items.find((item) => item.date === date && item.hasData) ?? null;
     return Promise.resolve(found);

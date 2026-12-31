@@ -8,18 +8,28 @@ import { useTheme, type GradientName } from '@/theme/use-theme';
 import type { PictureSource } from './picture';
 
 export type PhotoFillProps = {
-  focal?: 'churchField';
+  focal?: keyof typeof crops;
   source?: PictureSource;
   gradient?: GradientName;
 };
 
-// E2 image bounds relative to its 390 × 492 clipping frame.
-const churchField: ImageStyle = {
-  position: 'absolute',
-  left: `${-110 / 390 * 100}%`,
-  top: `${-186 / 492 * 100}%`,
-  width: `${540 / 390 * 100}%`,
-  height: `${720 / 492 * 100}%`,
+const drawnWidth = 390;
+
+// The photo rectangle of a drawing, relative to its visible frame.
+function crop(frameHeight: number, left: number, top: number, width: number, height: number): ImageStyle {
+  return {
+    position: 'absolute',
+    left: `${left / drawnWidth * 100}%`,
+    top: `${top / frameHeight * 100}%`,
+    width: `${width / drawnWidth * 100}%`,
+    height: `${height / frameHeight * 100}%`,
+  };
+}
+
+const crops = {
+  churchField: crop(492, -110, -186, 540, 720),
+  welcomeField: crop(318, -130, -200, 540, 720),
+  motherAndChild: crop(328, -58, 0, 700, 340),
 };
 
 export function PhotoFill({ source, focal, gradient }: PhotoFillProps) {
@@ -40,7 +50,7 @@ export function PhotoFill({ source, focal, gradient }: PhotoFillProps) {
         <Image
           source={source}
           contentFit="cover"
-          style={focal === 'churchField' ? churchField : StyleSheet.absoluteFill}
+          style={focal ? crops[focal] : StyleSheet.absoluteFill}
           accessible={false}
           onError={() => setFailedSource(source ?? null)}
         />

@@ -4,6 +4,7 @@ import { Slider } from '@/primitives/slider';
 import { Stack } from '@/primitives/stack';
 
 export type FontPreviewCardProps = {
+  textStep?: number;
   sample: string;
   smallGlyph: string;
   largeGlyph: string;
@@ -18,7 +19,7 @@ export type FontPreviewCardProps = {
 };
 
 export function FontPreviewCard({
-  sample,
+  textStep, sample,
   smallGlyph,
   largeGlyph,
   sliderLabel,
@@ -38,7 +39,7 @@ export function FontPreviewCard({
       padY="groupHorizontal"
       gap="item"
     >
-      <AppText type="reading" tone="text">{sample}</AppText>
+      <AppText type="reading" textStep={textStep} tone="text">{sample}</AppText>
       <Stack direction="row" align="center" gap="item">
         <AppText type="body" tone="text">{smallGlyph}</AppText>
         <Stack fill>

@@ -1,0 +1,14 @@
+export type Preferences = {
+  readonly language: 'vi' | 'en';
+  readonly theme: 'light' | 'dark' | 'system';
+  readonly textStep: number;
+  readonly welcomeSeen: boolean;
+};
+
+export const defaults: Preferences = { language: 'vi', theme: 'system', textStep: 0, welcomeSeen: false };
+export const sizes = { min: -1, max: 1, step: 1 };
+
+export interface PreferencesRepository {
+  load(): Promise<Preferences>;
+  save(value: Preferences): Promise<void>;
+}
