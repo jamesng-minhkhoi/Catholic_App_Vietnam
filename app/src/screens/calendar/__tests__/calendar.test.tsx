@@ -3,8 +3,7 @@ import { createSampleRepositories, DataProvider } from '@/data/hooks';
 import CalendarScreen from '../index';
 
 test('offline agenda crosses the year, including the whole feast row', async () => {
-  offline();
-  await render(<DataProvider><CalendarScreen /></DataProvider>);
+  await render(<DataProvider network={offline()}><CalendarScreen /></DataProvider>);
   expect(screen.getByText('Tháng 1, 2027')).toBeOnTheScreen();
   await press('Chọn ngày');
   expect(nav.push).toHaveBeenCalledWith('/pick-date');

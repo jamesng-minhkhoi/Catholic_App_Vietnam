@@ -67,8 +67,10 @@ function renderWeek(days: readonly (MonthGridDay | null)[], onChooseDay: (key: s
 function monthHeading(props: MonthGridProps, large: boolean) {
   const title = (
     <Stack direction="row" align="center" gap="s4" wrap={large}>
-      <AppText type="title">{props.monthLabel}</AppText>
-      <AppText type="title" tone="textLargeGrey">{props.yearLabel}</AppText>
+      <AppText type="title">
+        <AppText type="title">{props.monthLabel}</AppText>{' '}
+        <AppText type="title" tone="textLargeGrey">{props.yearLabel}</AppText>
+      </AppText>
       {props.onPick && <Icon name="chevron-right" down size="iconClear" tone="textQuiet" />}
     </Stack>
   );

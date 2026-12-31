@@ -2,9 +2,15 @@ import { afterEach, beforeEach, jest } from '@jest/globals';
 import { impactAsync } from 'expo-haptics';
 import { router, useLocalSearchParams } from 'expo-router';
 import { fireEvent, screen } from '@testing-library/react-native';
+export { StyleSheet } from 'react-native';
 export { act, fireEvent, render, screen } from '@testing-library/react-native';
 export { expect, jest, test } from '@jest/globals';
 
+jest.mock('expo-network', () => ({
+  getNetworkStateAsync: async () => ({}),
+  addNetworkStateListener: () => ({ remove: jest.fn() }),
+  NetworkStateType: { UNKNOWN: 'UNKNOWN', NONE: 'NONE' },
+}));
 jest.mock('expo-router', () => ({
   router: { push: jest.fn(), replace: jest.fn(), navigate: jest.fn(), canGoBack: jest.fn(), back: jest.fn() },
   useLocalSearchParams: jest.fn(),
@@ -60,7 +66,11 @@ const mockNavigation = {
   },
 };
 export const retap = () => reselect();
-export const offline = () => Object.defineProperty(navigator, 'onLine', { configurable: true, value: false });
+export const offline = (): import('../../services/network').NetworkService => ({
+  getStatus: async () => 'offline',
+  isWifi: async () => false,
+  subscribe: () => () => {},
+});
 export const press = (name: string | RegExp) => fireEvent.press(screen.getByRole('button', { name }));
 
 beforeEach(() => {
@@ -69,7 +79,6 @@ beforeEach(() => {
 });
 
 afterEach(() => {
-  Reflect.deleteProperty(navigator, 'onLine');
   jest.clearAllMocks();
   jest.useRealTimers();
 });

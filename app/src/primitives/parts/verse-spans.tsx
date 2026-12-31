@@ -35,7 +35,7 @@ function verseHandlers(verse: VerseSpan, props: VerseSpansProps) {
 function VerseTargets(props: VerseSpansProps) {
   return (
     <View pointerEvents="box-none" style={StyleSheet.absoluteFill}>
-      {props.verses.map(verse => {
+      {props.verses.map((verse, index) => {
         const handlers = verseHandlers(verse, props);
         return (
           <Pressable
@@ -44,7 +44,7 @@ function VerseTargets(props: VerseSpansProps) {
             accessible
             accessibilityRole={handlers.interactive ? 'button' : 'text'}
             accessibilityLabel={verse.text}
-            accessibilityValue={{ text: verse.marker ?? String(verse.number) }}
+            accessibilityValue={{ text: [index === 0 && props.dropCap, verse.marker ?? String(verse.number)].filter(Boolean).join(' ') }}
             accessibilityState={{ selected: Boolean(verse.marked) }}
             onPress={handlers.onPress}
             onLongPress={handlers.onLongPress}
@@ -68,7 +68,10 @@ function paragraph(theme: Theme, props: VerseSpansProps, runs: readonly VerseRun
           return (
             <Text key={verse.number} onPress={handlers.onPress} onLongPress={handlers.onLongPress}>
               {index > 0 ? ' ' : null}
-              {!verse.continued && <Text style={{ color: theme.color.textLargeGrey }}>{verse.marker ?? prefix(verse.number)}</Text>}
+              {!verse.continued && <Text style={{ color: theme.color.textLargeGrey,
+                fontSize: verse.marker ? theme.type.small.fontSize : theme.type.reading.fontSize }}>
+                {prefix(verse.number, verse.marker)}
+              </Text>}
               <Text style={verseStyle(theme, verse)}>{verse.text}</Text>
             </Text>
           );
@@ -79,25 +82,25 @@ function paragraph(theme: Theme, props: VerseSpansProps, runs: readonly VerseRun
 
 const styles = StyleSheet.create({ target: { flex: 1 }, pending: { opacity: 0 } });
 
-function Opening({ props, large }: { props: VerseSpansProps; large: boolean }) {
+function Opening({ props }: { props: VerseSpansProps }) {
   const theme = useTheme();
   const [lines, setLines] = useState<readonly { text: string }[]>();
   const [fallback, setFallback] = useState(false);
   useEffect(() => {
-    if (large || lines) return;
+    if (lines) return;
     const frame = requestAnimationFrame(() => setFallback(true));
     return () => cancelAnimationFrame(frame);
-  }, [large, lines]);
+  }, [lines]);
   const { head, tail } = splitVerses(props.verses, lines ?? []);
   const measure: TextProps['onTextLayout'] = event => setLines(event.nativeEvent.lines);
   const lineHeight = Math.max(theme.type.dropCap.lineHeight, theme.type.reading.lineHeight * 2);
   const dropCapStyle: TextStyle = { ...theme.type.dropCap, lineHeight, color: theme.color.textLargeGrey };
   return (
-    <View style={large || lines || fallback ? undefined : styles.pending}>
-      <Stack direction={large ? "column" : "row"} align={large ? "stretch" : "flex-start"} gap="s8">
+    <View style={lines || fallback ? undefined : styles.pending}>
+      <Stack direction="row" align="flex-start" gap="s8">
         <Text style={dropCapStyle} allowFontScaling>{props.dropCap}</Text>
-        <Stack fill={!large}>
-          {paragraph(theme, props, head, large || lines ? undefined : measure)}
+        <Stack fill>
+          {paragraph(theme, props, head, lines ? undefined : measure)}
         </Stack>
       </Stack>
       {tail.length > 0 && paragraph(theme, props, tail)}
@@ -114,8 +117,8 @@ export function VerseSpans(props: VerseSpansProps) {
   return (
     <View style={{ minHeight: theme.size.touchMin * props.verses.length }}
       onLayout={props.dropCap ? event => setWidth(event.nativeEvent.layout.width) : undefined}>
-      <VerseTargets {...props} />
-      {props.dropCap ? <Opening key={key} props={props} large={large} /> : paragraph(theme, props, props.verses)}
+      <VerseTargets {...props} dropCap={large ? props.dropCap : undefined} />
+      {props.dropCap && !large ? <Opening key={key} props={props} /> : paragraph(theme, props, props.verses)}
     </View>
   );
 }

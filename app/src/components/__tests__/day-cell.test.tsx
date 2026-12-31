@@ -1,9 +1,14 @@
+import { ThemeScope } from '@/theme/use-theme';
 import { tokens } from '@/theme/tokens.generated';
 import { describe, expect, jest, test } from '@jest/globals';
 import { fireEvent, render, screen } from '@testing-library/react-native';
 
 import { useLargeText } from '@/primitives/parts/use-large-text';
+import { useColorScheme } from 'react-native';
+import { TimelineRow } from '@/components/timeline-row';
 import { DayCell } from '@/components/day-cell';
+
+jest.mock('react-native/Libraries/Utilities/useColorScheme', () => ({ __esModule: true, default: jest.fn() }));
 
 jest.mock('react-native-reanimated', () => {
   const { View, Text } = jest.requireActual<typeof import('react-native')>('react-native');
@@ -48,5 +53,20 @@ test('large calendar days reserve equal space for the feast mark', async () => {
   for (const feast of [true, false]) {
     await render(<DayCell day={30} label="Day" greatFeast={feast} />);
     expect(screen.getByRole('button').parent).toHaveStyle({ width: tokens.size.chapterCell, height: tokens.size.chapterCell + tokens.gap.pairTight + tokens.size.feastDot });
+  }
+});
+
+test.each(['light', 'dark'] as const)('only the agenda mark follows the %s phone', async mode => {
+  const scheme = jest.mocked(useColorScheme).mockReturnValue(mode);
+  try {
+    await render(<ThemeScope mode="dark">
+      <TimelineRow weekday="T4" day={30} label="Day" today title="Title" />
+    </ThemeScope>);
+    const day = screen.getByText('30');
+    expect(day).toHaveStyle({ color: tokens.color.onRed[mode] });
+    expect(day.parent).toHaveStyle({ backgroundColor: tokens.color.red[mode] });
+    expect(screen.getByText('Title')).toHaveStyle({ color: tokens.color.text.dark });
+  } finally {
+    scheme.mockReset();
   }
 });

@@ -17,7 +17,7 @@ type BackdropProps = PhotoFillProps & {
   smallTitle?: string;
 };
 
-export function PhotoBackdrop({ variant, source, label, children, scrollOffset, smallTitle }: BackdropProps) {
+export function PhotoBackdrop({ variant, source, focal, label, children, scrollOffset, smallTitle }: BackdropProps) {
   const theme = useTheme();
   const top = useContext(SafeAreaInsetsContext)?.top ?? 0;
   const hero = variant === 'hero';
@@ -36,7 +36,7 @@ export function PhotoBackdrop({ variant, source, label, children, scrollOffset, 
   return (
     <View style={{ minHeight, justifyContent: 'flex-end', paddingTop: hero ? top : 0, paddingBottom }}>
       <Animated.View pointerEvents="none" accessible accessibilityRole="image" accessibilityLabel={label} style={[StyleSheet.absoluteFill, photo]}>
-        <PhotoFill source={source} gradient="photoHeroScrim" />
+        <PhotoFill focal={focal} source={source} gradient="photoHeroScrim" />
       </Animated.View>
       {children}
       {scrollOffset && smallTitle ? (

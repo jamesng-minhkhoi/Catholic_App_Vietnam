@@ -1,18 +1,28 @@
 import { useState, type ReactNode } from 'react';
 import { Image } from 'expo-image';
 import { LinearGradient } from 'expo-linear-gradient';
-import { StyleSheet, View } from 'react-native';
+import { StyleSheet, View, type ImageStyle } from 'react-native';
 
 import { useTheme, type GradientName } from '@/theme/use-theme';
 
 import type { PictureSource } from './picture';
 
 export type PhotoFillProps = {
+  focal?: 'churchField';
   source?: PictureSource;
   gradient?: GradientName;
 };
 
-export function PhotoFill({ source, gradient }: PhotoFillProps) {
+// E2 image bounds relative to its 390 × 492 clipping frame.
+const churchField: ImageStyle = {
+  position: 'absolute',
+  left: `${-110 / 390 * 100}%`,
+  top: `${-186 / 492 * 100}%`,
+  width: `${540 / 390 * 100}%`,
+  height: `${720 / 492 * 100}%`,
+};
+
+export function PhotoFill({ source, focal, gradient }: PhotoFillProps) {
   const theme = useTheme();
   const [failedSource, setFailedSource] = useState<PictureSource | null>(null);
   const showImage = source != null && source !== '' && failedSource !== source;
@@ -24,13 +34,13 @@ export function PhotoFill({ source, gradient }: PhotoFillProps) {
       accessible={false}
       accessibilityElementsHidden
       importantForAccessibility="no-hide-descendants"
-      style={[StyleSheet.absoluteFill, { backgroundColor: theme.color.photoBackdrop }]}
+      style={[StyleSheet.absoluteFill, { overflow: 'hidden', backgroundColor: theme.color.photoBackdrop }]}
     >
       {showImage ? (
         <Image
           source={source}
           contentFit="cover"
-          style={StyleSheet.absoluteFill}
+          style={focal === 'churchField' ? churchField : StyleSheet.absoluteFill}
           accessible={false}
           onError={() => setFailedSource(source ?? null)}
         />

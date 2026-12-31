@@ -1,10 +1,9 @@
-import { expect, fireEvent, jest, nav, offline, params, press, render, screen, test } from '@/data/hooks/day-test-utils';
+import { StyleSheet, expect, fireEvent, jest, nav, offline, params, press, render, screen, test } from '@/data/hooks/day-test-utils';
 import { createSampleRepositories, DataProvider } from '@/data/hooks';
 import ReadingsScreen from '../index';
 
 test('offline parts, bookmark, settings, source and both verse gestures', async () => {
-  offline();
-  await render(<DataProvider><ReadingsScreen /></DataProvider>);
+  await render(<DataProvider network={offline()}><ReadingsScreen /></DataProvider>);
   expect(screen.getByText('1 Ga 2,12-17')).toBeOnTheScreen();
   await press('Chữ và màu trang');
   expect(nav.push).toHaveBeenCalledWith('/text-settings');
@@ -22,6 +21,9 @@ test('offline parts, bookmark, settings, source and both verse gestures', async 
   await fireEvent.press(screen.getByText('Đáp ca'));
   expect(screen.getByText('Tv 95 (mẫu)')).toBeOnTheScreen();
   expect(screen.getByText('Đ', { includeHiddenElements: true })).toBeOnTheScreen();
+  const response = screen.getByText('Đ', { includeHiddenElements: true });
+  expect(StyleSheet.flatten(response.props.style).fontSize).toBe(13);
+  expect(response.props.children).toBe('Đ\u202f');
   nav.canGoBack.mockReturnValue(true);
   await press('Quay lại');
   expect(nav.back).toHaveBeenCalled();
@@ -43,6 +45,7 @@ test.each([true, false])('error or unknown date, direct link %s', async failed =
   if (failed) jest.spyOn(repositories.readings, 'getReadingSet').mockRejectedValue(new Error());
   await render(<DataProvider repositories={repositories}><ReadingsScreen /></DataProvider>);
   expect(screen.getByText('Không tìm thấy bài đọc cho ngày này')).toBeOnTheScreen();
+  expect(StyleSheet.flatten(screen.getByText('Không tìm thấy bài đọc cho ngày này').parent?.parent?.props.style).gap).toBe(20);
   await press('Quay lại');
   expect(nav.replace).toHaveBeenCalledWith('/');
 });

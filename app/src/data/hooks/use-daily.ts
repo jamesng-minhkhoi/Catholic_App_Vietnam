@@ -2,34 +2,35 @@ import { useCallback, useEffect, useState } from 'react';
 import { formatDottedDate, fromIsoDate, toIsoDate } from '../../logic/date';
 import { nextFeast } from '../../logic/agenda';
 import type { NetworkStatus } from '../../services/network';
-import { useRepositories } from '../provider';
+import { useNetwork, useRepositories } from '../provider';
 import { useToday } from './use-today';
 import { useFeasts } from './use-feasts';
 import { useSaved } from './use-saved';
 import { useNextMass } from './use-next-mass';
 import { useDownloadPack } from './use-downloads';
 import { useDay } from './use-day';
-import { picture } from './use-agenda';
-
-function networkStatus(): NetworkStatus {
-  const online = globalThis.navigator?.onLine;
-  if (online === undefined) return 'unknown';
-  return online ? 'online' : 'offline';
-}
+import { picture, heroFocal } from './use-agenda';
 
 function useOffline() {
-  const read = () => networkStatus() === 'offline';
-  const [offline, setOffline] = useState(read);
+  const network = useNetwork();
+  const [status, setStatus] = useState<NetworkStatus>('unknown');
   useEffect(() => {
-    const update = () => setOffline(read());
-    globalThis.addEventListener?.('online', update);
-    globalThis.addEventListener?.('offline', update);
+    let pending = true;
+    const unsubscribe = network.subscribe(next => {
+      pending = false;
+      setStatus(next);
+    });
+    network.getStatus().then(initial => {
+      if (pending) setStatus(initial);
+    }, () => {
+      // Keep unknown until the first event.
+    });
     return () => {
-      globalThis.removeEventListener?.('online', update);
-      globalThis.removeEventListener?.('offline', update);
+      pending = false;
+      unsubscribe();
     };
-  }, []);
-  return offline;
+  }, [network]);
+  return status === 'offline';
 }
 
 function useDailyRecord(iso: string) {
@@ -73,6 +74,7 @@ export function useDaily() {
   return {
     ...record, iso, church, mass, feast: useUpcoming(today), offline: useOffline(),
     savedOn: updated && fromIsoDate(updated),
+    focal: heroFocal(record.day?.heroAsset),
     photo: picture(record.day?.heroAsset),
     meta: [record.day?.vestmentLabelVi, record.day?.lunarDateLabelVi].filter(Boolean).join(', '),
   };

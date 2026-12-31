@@ -97,7 +97,7 @@ test('calendar gets the biggest round cell and fits two digits', async () => {
   const day = screen.getByText('31');
   expect(day.props.adjustsFontSizeToFit).toBe(true);
   expect(day.parent).toHaveStyle({ width: tokens.size.chapterCell, height: tokens.size.chapterCell });
-  expect(screen.getByText('Month').parent?.parent).toHaveStyle({ flexDirection: 'column' });
+  expect(screen.getByText('Month').parent?.parent?.parent).toHaveStyle({ flexDirection: 'column' });
 });
 
 test.each([1, 2])('chapter columns and drop cap at scale %s', async (fontScale) => {
@@ -106,7 +106,12 @@ test.each([1, 2])('chapter columns and drop cap at scale %s', async (fontScale) 
   expect(screen.root?.children).toHaveLength(fontScale === 1 ? 1 : 2);
   expect(screen.getByText('150').props.adjustsFontSizeToFit).toBe(fontScale === 2);
   await render(<ReadingText dropCap="7" verses={[{ number: 1, text: 'Verse' }]} />);
-  expect(screen.getByText('7').parent).toHaveStyle({ flexDirection: fontScale === 1 ? 'row' : 'column' });
+  if (fontScale === 1) expect(screen.getByText('7').parent).toHaveStyle({ flexDirection: 'row' });
+  else {
+    expect(screen.queryByText('7', { includeHiddenElements: true })).toBeNull();
+    expect(screen.getByLabelText('Verse').props.accessibilityValue.text).toBe('7 1');
+    expect(screen.getByText('Verse', { includeHiddenElements: true }).parent?.parent?.props.onTextLayout).toBeUndefined();
+  }
 });
 
 test('stat time fits one line', async () => {

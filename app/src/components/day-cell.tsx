@@ -48,6 +48,10 @@ function sizesFor(large: boolean, chapter?: boolean, picker?: boolean): CellSize
   return { side: 'dayCellHeight', circle: picker ? 'dayCirclePicker' : 'dayCircle' };
 }
 
+function dotLayout(separate: boolean) {
+  return separate ? { gap: 'pairTight' as const } : { overlap: true };
+}
+
 export function DayCell({
   day,
   label,
@@ -71,6 +75,7 @@ export function DayCell({
     onPress,
   });
   const plainToday = today && chosen === false;
+  const dot = dotLayout(large || Boolean(picker));
   const { side, circle } = sizesFor(large, chapter, picker);
 
   return (
@@ -83,7 +88,7 @@ export function DayCell({
       pressableStyle={{ alignItems: 'center', justifyContent: 'center' }}
       pressableProps={pressableProps}
     >
-      <Stack direction="column" align="center" gap="pairTight">
+      <Stack direction="column" align="center" gap={dot.gap}>
         <Box width={circle} height={circle} radius="circle" align="center" justify="center"
           background={showsTodayCircle(today, chosen, current) ? 'red' : backgroundFor(chosen, current)}>
           <AppText fitNumber={large} type={chapter ? 'section' : 'calendarDay'}
@@ -92,7 +97,7 @@ export function DayCell({
           </AppText>
         </Box>
         {!chapter ? (
-          <Box width="feastDot" height="feastDot" radius="circle" background={greatFeast ? "text" : undefined} />
+          <Box overlapFeastDot={dot.overlap} width="feastDot" height="feastDot" radius="circle" background={greatFeast ? "text" : undefined} />
         ) : null}
       </Stack>
     </RaisedSurface>

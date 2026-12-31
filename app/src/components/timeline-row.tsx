@@ -10,7 +10,7 @@ import { useTappable } from '@/primitives/parts/use-tappable';
 import { Stack } from '@/primitives/stack';
 import { Thumb } from '@/primitives/thumb';
 import { TodayMark } from '@/primitives/today-mark';
-import { useTheme } from '@/theme/use-theme';
+import { ThemeScope, useTheme } from '@/theme/use-theme';
 
 export type TimelineRowProps = {
   weekday: string;
@@ -32,7 +32,8 @@ function renderRail(props: TimelineRowProps) {
   return (
     <Box width="timelineRail" align="center" gap="pairTight">
       <TodayMark variant="weekday" day={props.weekday} />
-      <TodayMark variant={props.today ? 'today' : 'day'} day={String(props.day)} />
+      {props.today ? <ThemeScope mode="system"><TodayMark variant="today" day={String(props.day)} /></ThemeScope>
+        : <TodayMark variant="day" day={String(props.day)} />}
       {props.last ? null : <RailLine />}
     </Box>
   );

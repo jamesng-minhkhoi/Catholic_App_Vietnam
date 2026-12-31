@@ -27,7 +27,7 @@ function useTabReset() {
 export default function TodayScreen() {
   const { revision, focused } = useTabReset();
   const { today, common, sources } = useWords();
-  const { day, photo, iso, meta, church, mass, feast, offline, savedOn, failed, loading, refreshing, refresh } = useDaily();
+  const { day, photo, focal, iso, meta, church, mass, feast, offline, savedOn, failed, loading, refreshing, refresh } = useDaily();
   if (!day?.titleVi) return (
     <PageFrame>
       {loading ? <Spinner /> : (
@@ -47,7 +47,7 @@ export default function TodayScreen() {
       <ScrollList key={String(revision)} variant="photo" data={[day]} refreshing={refreshing} onRefresh={refresh}
         renderItem={(_, __, scrollOffset) => (
           <>
-            <PhotoHeader variant="hero" scrollOffset={scrollOffset} label={day.civilDateLabelVi} source={photo} title={day.titleVi ?? undefined}
+            <PhotoHeader variant="hero" focal={focal} scrollOffset={scrollOffset} label={day.civilDateLabelVi} source={photo} title={day.titleVi ?? undefined}
               subtitle={day.civilDateLabelVi} meta={meta} />
             <WhiteSheet hero>
               <Stack gap="s20">

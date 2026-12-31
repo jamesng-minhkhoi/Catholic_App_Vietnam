@@ -16,7 +16,7 @@ import { useTheme } from '@/theme/use-theme';
 export type RowVariant = 'link' | 'value' | 'choice' | 'language' | 'switch';
 
 export type RowProps = {
-  variant?: RowVariant; label: string; detail?: string; value?: string;
+  tall?: boolean; variant?: RowVariant; label: string; detail?: string; value?: string;
   icon?: IconName; iconTone?: ColorName; flag?: string; chosen?: boolean;
   switchValue?: boolean; onSwitchChange?: (value: boolean) => void;
   loading?: boolean; disabled?: boolean; unavailableReason?: string;
@@ -38,9 +38,9 @@ function checkedFor(variant: RowVariant, chosen?: boolean, switchValue?: boolean
   return variant === 'choice' ? Boolean(chosen) : undefined;
 }
 
-function styleFor(theme: Theme, detail: string | undefined, divider: boolean | undefined) {
+function styleFor(theme: Theme, tall: boolean, divider: boolean | undefined) {
   return {
-    minHeight: detail ? theme.size.rowTallMin : theme.size.rowMin,
+    minHeight: tall ? theme.size.rowTallMin : theme.size.rowMin,
     flexDirection: 'row' as const,
     alignItems: 'center' as const,
     gap: theme.gap.row,
@@ -140,7 +140,7 @@ export function Row(props: RowProps) {
       radius={0}
       focusOutline={tap.focusStyle}
       animated={tap.animatedStyle}
-      pressableStyle={styleFor(theme, detail, props.divider)}
+      pressableStyle={styleFor(theme, Boolean(detail || props.tall), props.divider)}
       pressableProps={{ ...tap.pressableProps, accessibilityHint: props.disabled ? props.unavailableReason : undefined }}
     >
       {contentFor(props, quiet, chevron)}

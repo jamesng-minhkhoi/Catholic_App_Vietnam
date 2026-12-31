@@ -31,6 +31,7 @@ export function AppText({
   const style = {
     ...theme.type[type],
     ...(large && (fitNumber || type === 'textSizeLargeGlyph') ? { lineHeight: undefined } : {}),
+    top: type === 'number' && !large ? (theme.type.number.lineHeight - theme.type.number.fontSize) / 2 : undefined,
     color: theme.color[tone],
     textAlign: align,
   };

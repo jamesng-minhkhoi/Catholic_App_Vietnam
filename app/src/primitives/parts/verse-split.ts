@@ -10,7 +10,8 @@ export type VerseSpan = {
 
 export type VerseRun = VerseSpan & { continued?: boolean };
 
-export function prefix(number: number) {
+export function prefix(number: number, marker?: string) {
+  if (marker) return marker + '\u202f';
   return Array.from(String(number), digit => '⁰¹²³⁴⁵⁶⁷⁸⁹'[Number(digit)]).join('') + '\u202f';
 }
 
@@ -31,14 +32,14 @@ function boundary(source: string, lines: readonly { text: string }[]) {
 export function splitVerses(verses: readonly VerseSpan[], lines: readonly { text: string }[]) {
   const whole = { head: verses, tail: [] };
   if (lines.length <= 2) return whole;
-  const source = verses.map(v => (v.marker ?? prefix(v.number)) + v.text).join(' ');
+  const source = verses.map(v => prefix(v.number, v.marker) + v.text).join(' ');
   const end = boundary(source, lines);
   if (!end) return whole;
   const head: VerseRun[] = [];
   const tail: VerseRun[] = [];
   let offset = 0;
   for (const verse of verses) {
-    offset += (verse.marker ?? prefix(verse.number)).length;
+    offset += prefix(verse.number, verse.marker).length;
     const cut = end - offset;
     if (cut <= 0) tail.push(verse);
     else if (cut >= verse.text.length) head.push(verse);

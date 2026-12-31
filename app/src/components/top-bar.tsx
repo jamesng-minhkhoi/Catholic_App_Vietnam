@@ -10,6 +10,7 @@ export type TopBarAction = {
   key: string;
   label: string;
   icon: IconName;
+  glyph?: string;
   selected?: boolean;
   disabled?: boolean;
   onPress?: () => void;
@@ -46,6 +47,7 @@ function renderActions(actions: readonly TopBarAction[], onPhoto?: boolean) {
       key={action.key}
       label={action.label}
       icon={action.icon}
+      glyph={action.glyph}
       variant={onPhoto ? 'onPhoto' : 'light'}
       selected={action.selected}
       disabled={action.disabled}

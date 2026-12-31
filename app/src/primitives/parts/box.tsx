@@ -29,6 +29,7 @@ export type BoxProps = {
   radiusTop?: RadiusName;
   width?: SizeName;
   height?: SizeName;
+  overlapFeastDot?: boolean;
   minHeight?: SizeName;
   direction?: 'row' | 'column';
   align?: Align;
@@ -91,6 +92,7 @@ function buildStyle(props: BoxProps, theme: Theme): ViewStyle {
     borderRadius: props.radius ? theme.radius[props.radius] : undefined,
     width: numberSize(theme, props.width),
     height: numberSize(theme, props.height),
+    marginTop: props.overlapFeastDot ? -theme.size.feastDot : undefined,
     minHeight: numberSize(theme, props.minHeight),
     flexDirection: props.direction,
     alignItems: props.align,

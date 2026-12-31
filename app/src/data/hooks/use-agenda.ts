@@ -5,8 +5,14 @@ import { useMonth } from './use-day';
 import { useToday } from './use-today';
 import { useFeasts } from './use-feasts';
 
+const churchField = 'seasons/giang-sinh-standin';
+
+export function heroFocal(asset?: string | null) {
+  return asset === churchField ? 'churchField' as const : undefined;
+}
+
 const pictures = new Map<string, number>([
-  ['seasons/giang-sinh-standin', require('../../../assets/photos/hero.jpg')],
+  [churchField, require('../../../assets/photos/hero.jpg')],
   ['feasts/giang-sinh-square.webp', require('../../../assets/photos/thumb-nativity.jpg')],
   ['feasts/me-thien-chua-wide.webp', require('../../../assets/photos/feast-mary.jpg')],
   ['feasts/hien-linh-wide.webp', require('../../../assets/photos/feast-epiphany.jpg')],
