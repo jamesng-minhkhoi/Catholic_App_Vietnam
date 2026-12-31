@@ -1,3 +1,4 @@
+import { TimelineSubtitle, type VestmentVariant } from '@/primitives/parts/timeline-subtitle';
 import { Box } from '@/primitives/parts/box';
 import { RailLine } from '@/primitives/parts/rail-line';
 import type { ReactNode } from 'react';
@@ -20,6 +21,7 @@ export type TimelineRowProps = {
   last?: boolean;
   title?: string;
   subtitle?: string;
+  vestmentVariant?: VestmentVariant;
   thumb?: PictureSource;
   thumbLabel?: string;
   missingText?: string;
@@ -49,7 +51,7 @@ function renderBody(props: TimelineRowProps) {
         ) : (
           <AppText type="body" tone="textQuiet">{props.missingText}</AppText>
         )}
-        {props.subtitle ? <AppText type="label" tone="textQuiet">{props.subtitle}</AppText> : null}
+        {props.subtitle ? <TimelineSubtitle vestmentVariant={props.vestmentVariant} text={props.subtitle} /> : null}
       </Stack>
       {props.chevron ? <Icon name="chevron-right" size="iconChevron" tone="iconMuted" /> : null}
     </Stack>
@@ -80,6 +82,7 @@ export function TimelineRow(props: TimelineRowProps) {
       animated={animatedStyle}
       pressableStyle={{
         width: '100%',
+        minHeight: props.missingText ? theme.size.rowMin : undefined,
         flexDirection: 'row',
         alignItems: 'stretch',
         gap: theme.gap.groupTight,
