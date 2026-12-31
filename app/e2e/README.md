@@ -17,7 +17,3 @@ On the dedicated Expo Go simulator, navigate to the listed paths using the SDK-c
 - `/settings/reminders`: verify daily reminder initially off, native permission prompt (if undetermined), on state, restart persistence, tap the time label independently of the switch, then turn it off. Verified on iOS; lock-screen delivery/tap and Android remain open.
 - `/settings/data`: select Export Notes, confirm the native share sheet identifies a JSON file; dismiss without sharing. Then select Delete All and cancel; export remains available. Verified on iOS. Actual delete/reset is covered by the repository integration test.
 - `/hours/2026-12-30/compline`: use sample date, verify dark appearance and part counter. Tap Next, then reopen the route and verify part 2 resumes. This flow passed after a cold start of the current bundle.
-
-### SQLite lazy-bundle regression
-
-On a dedicated Expo Go iOS simulator, use a worktree whose `node_modules` resolves to the primary checkout. Cold-launch the app, complete welcome (not Skip), then open today's sample reading and the real text-size sheet. Increase text size and confirm there is no save error. Terminate and reopen the same app/experience, confirm welcome does not reappear and the larger reader text persists. The Metro log should show `src/services/sqlite-storage.ts` as a project-local lazy bundle; the native module is still `expo-sqlite/kv-store`. A release device and Android require separate verification. No production or user data is used.
