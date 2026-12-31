@@ -44,7 +44,7 @@ function VerseTargets(props: VerseSpansProps) {
             accessible
             accessibilityRole={handlers.interactive ? 'button' : 'text'}
             accessibilityLabel={verse.text}
-            accessibilityValue={{ text: String(verse.number) }}
+            accessibilityValue={{ text: verse.marker ?? String(verse.number) }}
             accessibilityState={{ selected: Boolean(verse.marked) }}
             onPress={handlers.onPress}
             onLongPress={handlers.onLongPress}
@@ -68,7 +68,7 @@ function paragraph(theme: Theme, props: VerseSpansProps, runs: readonly VerseRun
           return (
             <Text key={verse.number} onPress={handlers.onPress} onLongPress={handlers.onLongPress}>
               {index > 0 ? ' ' : null}
-              {!verse.continued && <Text style={{ color: theme.color.textLargeGrey }}>{prefix(verse.number)}</Text>}
+              {!verse.continued && <Text style={{ color: theme.color.textLargeGrey }}>{verse.marker ?? prefix(verse.number)}</Text>}
               <Text style={verseStyle(theme, verse)}>{verse.text}</Text>
             </Text>
           );
@@ -112,7 +112,8 @@ export function VerseSpans(props: VerseSpansProps) {
   const [width, setWidth] = useState(0);
   const key = props.dropCap && JSON.stringify([width, fontScale, props.dropCap, props.verses.map(v => [v.number, v.text])]);
   return (
-    <View onLayout={props.dropCap ? event => setWidth(event.nativeEvent.layout.width) : undefined}>
+    <View style={{ minHeight: theme.size.touchMin * props.verses.length }}
+      onLayout={props.dropCap ? event => setWidth(event.nativeEvent.layout.width) : undefined}>
       <VerseTargets {...props} />
       {props.dropCap ? <Opening key={key} props={props} large={large} /> : paragraph(theme, props, props.verses)}
     </View>

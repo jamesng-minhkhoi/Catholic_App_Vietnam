@@ -7,6 +7,7 @@ import { PhotoBackdrop, type PhotoOffset } from '@/primitives/parts/photo-backdr
 import { SoftEdge } from '@/primitives/soft-edge';
 
 export type PhotoHeaderProps = {
+  variant?: 'hero' | 'church';
   source?: PictureSource;
   label: string;
   title?: string;
@@ -18,6 +19,7 @@ export type PhotoHeaderProps = {
 };
 
 export function PhotoHeader({
+  variant,
   source,
   label,
   title,
@@ -26,12 +28,15 @@ export function PhotoHeader({
   scrollOffset,
   children,
 }: PhotoHeaderProps) {
+  const hero = variant === 'hero';
   return (
-    <PhotoBackdrop source={source} label={label} scrollOffset={scrollOffset} smallTitle={title}>
+    <PhotoBackdrop variant={variant} source={source} label={label} scrollOffset={scrollOffset} smallTitle={title}>
       <SoftEdge variant="photoWords" placement="bottom" />
-      <Box padX="s20" padY="s24" gap="pairTight">
-        {title ? <AppText type="title" tone="onPhoto">{title}</AppText> : null}
-        {subtitle ? <AppText type="title" tone="onPhotoSecondary">{subtitle}</AppText> : null}
+      <Box padX="s20" padY={hero ? undefined : 's24'} gap={hero ? 'rowAccessory' : 'pairTight'}>
+        <Box gap={hero ? undefined : 'pairTight'}>
+          {title ? <AppText type="title" tone="onPhoto">{title}</AppText> : null}
+          {subtitle ? <AppText type="title" tone="onPhotoSecondary">{subtitle}</AppText> : null}
+        </Box>
         {meta ? <AppText type="label" tone="onPhotoMeta">{meta}</AppText> : null}
         {children}
       </Box>

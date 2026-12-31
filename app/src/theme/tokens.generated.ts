@@ -394,6 +394,7 @@ export const tokens = {
     "userLocationDot": 20,
     "userLocationBorder": 3,
     "churchPhotoHeight": 190,
+    "heroPhotoHeight": 492,
     "feastCardWidth": 310,
     "emptyCircle": 64,
     "dayCellHeight": 46,

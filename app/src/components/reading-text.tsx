@@ -26,7 +26,7 @@ function paragraphsOf(verses: readonly ReadingVerse[]) {
 
 export function ReadingText(props: ReadingTextProps) {
   return (
-    <Stack direction="column" gap="s20">
+    <Stack direction="column" gap="reading">
       {props.heading || props.reference ? (
         <Stack>
           {props.heading ? <AppText type="title" role="header">{props.heading}</AppText> : null}

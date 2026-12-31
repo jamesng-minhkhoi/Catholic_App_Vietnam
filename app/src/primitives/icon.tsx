@@ -25,6 +25,7 @@ export type IconSizeName =
   | 'iconNoPhoto';
 
 export type IconProps = {
+  down?: boolean;
   name: IconName;
   size?: IconSizeName;
   tone?: ColorName;
@@ -55,7 +56,7 @@ function shapeStrokeWidth(shape: { strokeWidth?: string }, name: IconName, scale
   return width * scale;
 }
 
-export function Icon({ name, size = 'icon', tone = 'text', cutoutTone = 'page', label }: IconProps) {
+export function Icon({ down, name, size = 'icon', tone = 'text', cutoutTone = 'page', label }: IconProps) {
   const theme = useTheme();
   const rendered = theme.size[size];
   const color = theme.color[tone];
@@ -65,6 +66,7 @@ export function Icon({ name, size = 'icon', tone = 'text', cutoutTone = 'page', 
 
   return (
     <Svg
+      style={down ? { transform: [{ rotate: '90deg' }] } : undefined}
       width={rendered}
       height={rendered}
       viewBox="0 0 24 24"

@@ -16,6 +16,7 @@ export type ChipRowProps = {
   selectedKey?: string;
   onChoose: (key: string) => void;
   role?: ChoiceChipRole;
+  reading?: boolean;
   fade?: boolean;
   disabledKey?: string;
 };
@@ -25,6 +26,7 @@ export function ChipRow({
   selectedKey,
   onChoose,
   role = 'radio',
+  reading,
   fade,
   disabledKey,
 }: ChipRowProps) {
@@ -42,6 +44,7 @@ export function ChipRow({
       onPress={() => onChoose(item.key)}
     />
   ));
+  if (reading) return <SideScroll fade={fade} inset>{chips}</SideScroll>;
   return (
     <Stack padY="s2">
       {fade || large ? <SideScroll fade>{chips}</SideScroll> : <Stack direction="row" gap="groupTight">{chips}</Stack>}

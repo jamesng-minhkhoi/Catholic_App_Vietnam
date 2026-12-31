@@ -1,16 +1,18 @@
+import { useSharedValue, type SharedValue } from 'react-native-reanimated';
 import type { ReactElement, ReactNode } from 'react';
 import { FlatList, StyleSheet, View } from 'react-native';
 
-import { useTheme, type Theme } from '@/theme/use-theme';
+import { ThemeScope, useTheme, type Theme } from '@/theme/use-theme';
 
+import { PageFrame } from './page-frame';
 import { SoftEdge } from './soft-edge';
 
-export type ScrollListVariant = 'plain' | 'grouped' | 'timeline' | 'sticky';
-export type ScrollBottomInset = 'tabBar' | 'cta' | 'none';
+export type ScrollListVariant = 'plain' | 'grouped' | 'timeline' | 'sticky' | 'photo' | 'reading';
+export type ScrollBottomInset = 'tabBar' | 'cta' | 'none' | 'textFade';
 
 export type ScrollListProps<ItemT> = {
   data: readonly ItemT[];
-  renderItem: (item: ItemT, index: number) => ReactElement | null;
+  renderItem: (item: ItemT, index: number, scrollOffset: SharedValue<number>) => ReactElement | null;
   keyExtractor?: (item: ItemT, index: number) => string;
   variant?: ScrollListVariant;
   refreshing?: boolean;
@@ -23,6 +25,7 @@ export type ScrollListProps<ItemT> = {
 };
 
 function insetFor(bottomInset: ScrollBottomInset, theme: Theme): number {
+  if (bottomInset === 'textFade') return theme.edge.textFade;
   if (bottomInset === 'none') return 0;
   if (bottomInset === 'cta') return theme.edge.tabBar.height + theme.size.button + theme.space.s16;
   return theme.edge.tabBar.height;
@@ -40,7 +43,8 @@ function contentStyle(variant: ScrollListVariant, isEmpty: boolean, bottom: numb
   const gap = variant === 'grouped' ? theme.gap.item : undefined;
   return [
     styles.content,
-    { paddingHorizontal: theme.size.sideMargin, paddingBottom: bottom, gap },
+    variant === 'timeline' && { paddingTop: theme.space.s2 },
+    { paddingHorizontal: variant === 'photo' || variant === 'reading' ? 0 : theme.size.sideMargin, paddingBottom: bottom, gap },
     isEmpty ? styles.grow : null,
   ];
 }
@@ -63,14 +67,17 @@ export function ScrollList<ItemT>({
   stickyHeaderIndices,
 }: ScrollListProps<ItemT>) {
   const theme = useTheme();
+  const scrollOffset = useSharedValue(0);
   const bottom = insetFor(bottomInset, theme);
   const isEmpty = Boolean(empty) && data.length === 0;
 
-  return (
+  const list = (
     <View style={styles.wrap}>
       <FlatList<ItemT>
         data={data}
-        renderItem={({ item, index }) => renderItem(item, index)}
+        scrollEventThrottle={variant === 'photo' ? 16 : undefined}
+        onScroll={variant === 'photo' ? event => scrollOffset.set(event.nativeEvent.contentOffset.y) : undefined}
+        renderItem={({ item, index }) => renderItem(item, index, scrollOffset)}
         keyExtractor={keyExtractor}
         refreshing={refreshing}
         onRefresh={onRefresh}
@@ -84,6 +91,8 @@ export function ScrollList<ItemT>({
       {topEdge(variant)}
     </View>
   );
+  if (variant !== 'timeline') return list;
+  return <ThemeScope mode="dark"><PageFrame variant="edgeToEdge">{list}</PageFrame></ThemeScope>;
 }
 
 const styles = StyleSheet.create({

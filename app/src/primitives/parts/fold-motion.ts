@@ -2,6 +2,7 @@ import { useCallback, useEffect, useState } from 'react';
 import { Gesture } from 'react-native-gesture-handler';
 import { runOnJS, cancelAnimation, useSharedValue, withTiming } from 'react-native-reanimated';
 
+import { haptic } from '@/services/haptics';
 import { durations, timingConfig, useReducedMotionSafe } from '@/theme/motion';
 import { tokens } from '@/theme/tokens.generated';
 
@@ -39,13 +40,19 @@ export function useFoldMotion(folded: boolean, travel: number, toggle?: () => vo
   const [locked, setLocked] = useState(folded);
   const destination = useSharedValue(folded);
 
+  const complete = useCallback((next: boolean) => {
+    setLocked(next);
+    void haptic('tap');
+  }, []);
+
   const settled = useCallback((finished?: boolean) => {
     'worklet';
-    if (finished) runOnJS(setLocked)(progress.get() === 1);
-  }, [progress]);
+    if (finished) runOnJS(complete)(progress.get() === 1);
+  }, [complete, progress]);
 
   useEffect(() => {
-    if (destination.get() === folded && !reduced) return;
+    if (destination.get() === folded) return;
+    if (reduced) void haptic('tap');
     destination.set(folded);
     progress.set(settleFold(folded, reduced, settled));
   }, [destination, folded, progress, reduced, settled]);
@@ -64,6 +71,7 @@ export function useFoldMotion(folded: boolean, travel: number, toggle?: () => vo
 
   function finish(next: boolean) {
     setTimeout(() => { dragged.set(false); }, durations.release);
+    if (reduced) complete(next);
     if (next !== folded) toggle?.();
   }
 

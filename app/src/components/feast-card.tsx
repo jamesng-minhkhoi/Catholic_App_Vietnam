@@ -27,10 +27,11 @@ export function FeastCard({ title, subtitle, source, label, onPress }: FeastCard
       animated={animatedStyle}
       pressableStyle={{
         width: theme.size.feastCardWidth,
+        maxWidth: '100%',
         minHeight: theme.size.feastCard,
         justifyContent: 'flex-end',
       }}
-      pressableProps={pressableProps}
+      pressableProps={onPress ? pressableProps : { accessible: false, pointerEvents: 'none' }}
     >
       <PhotoFill source={source} />
       <SoftEdge variant="feastCard" placement="bottom" />

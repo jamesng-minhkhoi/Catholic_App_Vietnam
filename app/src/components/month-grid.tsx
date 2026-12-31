@@ -4,6 +4,8 @@ import { AppText } from '@/primitives/app-text';
 import { DayCell } from '@/components/day-cell';
 import { GrabHandle } from '@/primitives/grab-handle';
 import { RoundButton } from '@/primitives/round-button';
+import { Press } from '@/primitives/press';
+import { Icon } from '@/primitives/icon';
 import { Stack } from '@/primitives/stack';
 
 export type MonthGridDay = {
@@ -19,6 +21,8 @@ export type MonthGridDay = {
 export type MonthGridProps = {
   monthLabel: string;
   yearLabel: string;
+  onPick?: () => void;
+  pickLabel?: string;
   weekdays: readonly string[];
   weeks: readonly (readonly (MonthGridDay | null)[])[];
   onChooseDay: (key: string) => void;
@@ -60,6 +64,23 @@ function renderWeek(days: readonly (MonthGridDay | null)[], onChooseDay: (key: s
   );
 }
 
+function monthHeading(props: MonthGridProps, large: boolean) {
+  const title = (
+    <Stack direction="row" align="center" gap="s4" wrap={large}>
+      <AppText type="title">{props.monthLabel}</AppText>
+      <AppText type="title" tone="textLargeGrey">{props.yearLabel}</AppText>
+      {props.onPick && <Icon name="chevron-right" down size="iconClear" tone="textQuiet" />}
+    </Stack>
+  );
+  return (
+    <Stack fill={!large} align="flex-start">
+      {props.onPick ? (
+        <Press label={props.pickLabel ?? props.monthLabel} onPress={props.onPick}>{title}</Press>
+      ) : title}
+    </Stack>
+  );
+}
+
 function renderWeekdays(weekdays: readonly string[], large: boolean) {
   return (
     <Stack direction="row" align="center">
@@ -95,27 +116,26 @@ export function MonthGrid(props: MonthGridProps) {
     <FoldCalendar folded={props.folded} toggle={onToggleFold} handle={handle} count={props.weeks.length}
       kept={kept ? props.weeks.indexOf(kept) : -1}
       weeks={(guard) => props.weeks.map((week, index) => renderWeek(week, chooseWith(guard), index))}>
-      <Stack direction={large ? "column" : "row"} align={large ? "stretch" : "center"} justify="space-between" gap="item">
-        <Stack direction="row" align="flex-end" gap="s8" fill={!large} wrap>
-          <AppText type="title">{props.monthLabel}</AppText>
-          <AppText type="title" tone="textLargeGrey">{props.yearLabel}</AppText>
+      <Stack gap="row">
+        <Stack direction={large ? "column" : "row"} align={large ? "stretch" : "center"} justify="space-between" gap={large ? "item" : undefined}>
+          {monthHeading(props, large)}
+          <Stack direction="row" align="center" gap="s8">
+            <RoundButton
+              label={props.previousLabel}
+              icon="chevron-left"
+              disabled={props.atFirst}
+              onPress={props.onPrevious}
+            />
+            <RoundButton
+              label={props.nextLabel}
+              icon="chevron-right"
+              disabled={props.atLast}
+              onPress={props.onNext}
+            />
+          </Stack>
         </Stack>
-        <Stack direction="row" align="center" gap="s8">
-          <RoundButton
-            label={props.previousLabel}
-            icon="chevron-left"
-            disabled={props.atFirst}
-            onPress={props.onPrevious}
-          />
-          <RoundButton
-            label={props.nextLabel}
-            icon="chevron-right"
-            disabled={props.atLast}
-            onPress={props.onNext}
-          />
-        </Stack>
+        {renderWeekdays(props.weekdays, large)}
       </Stack>
-      {renderWeekdays(props.weekdays, large)}
     </FoldCalendar>
   );
 }

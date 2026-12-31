@@ -1,4 +1,5 @@
 import type { ReactNode } from 'react';
+import { useLargeText } from './parts/use-large-text';
 import { View } from 'react-native';
 
 import { tokens } from '@/theme/tokens.generated';
@@ -6,7 +7,7 @@ import { useTheme, type SpaceName, type Theme } from '@/theme/use-theme';
 
 type StackAlign = 'flex-start' | 'center' | 'flex-end' | 'stretch' | 'baseline';
 type StackJustify = 'flex-start' | 'center' | 'flex-end' | 'space-between' | 'space-around' | 'space-evenly';
-type GapName = keyof typeof tokens.gap | SpaceName;
+type GapName = 'reading' | keyof typeof tokens.gap | SpaceName;
 
 type PadName =
   | SpaceName
@@ -29,6 +30,7 @@ export type StackProps = {
   align?: StackAlign;
   justify?: StackJustify;
   wrap?: boolean;
+  stackAtLargeText?: boolean;
   fill?: boolean;
 };
 
@@ -38,8 +40,14 @@ function paddingValue(pad: PadName): number {
 }
 
 function gapValue(gap: GapName, theme: Theme): number {
+  if (gap === 'reading') return theme.space.s16 + theme.space.s2;
   if (gap in tokens.space) return tokens.space[gap as SpaceName];
   return theme.gap[gap as keyof typeof tokens.gap];
+}
+
+function arrangement(direction: StackProps['direction'], collapse: boolean, fill?: boolean) {
+  const flexDirection: StackProps['direction'] = collapse ? 'column' : direction;
+  return { flexDirection, flex: fill && !collapse ? 1 : undefined };
 }
 
 export function Stack({
@@ -52,11 +60,13 @@ export function Stack({
   align,
   justify,
   wrap,
+  stackAtLargeText,
   fill,
 }: StackProps) {
   const theme = useTheme();
+  const large = useLargeText();
   const style = {
-    flexDirection: direction,
+    ...arrangement(direction, Boolean(large && stackAtLargeText), fill),
     gap: gap ? gapValue(gap, theme) : undefined,
     padding: pad ? paddingValue(pad) : undefined,
     paddingHorizontal: padX ? paddingValue(padX) : undefined,
@@ -64,7 +74,6 @@ export function Stack({
     alignItems: align,
     justifyContent: justify,
     flexWrap: wrap ? ('wrap' as const) : undefined,
-    flex: fill ? 1 : undefined,
   };
 
   return <View style={style}>{children}</View>;

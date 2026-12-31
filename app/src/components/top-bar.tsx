@@ -28,6 +28,7 @@ export type TopBarSearch = {
 };
 
 export type TopBarProps = {
+  insetByParent?: boolean;
   backLabel?: string;
   onBack?: () => void;
   actions?: readonly TopBarAction[];
@@ -68,7 +69,7 @@ function renderBack(backLabel?: string, onBack?: () => void, onPhoto?: boolean) 
 function renderSearchBar(props: TopBarProps) {
   if (!props.search) return null;
   return (
-    <Stack direction="row" align="center" gap="groupTight" padX="s16" padY="s4">
+    <Stack direction="row" align="center" gap="groupTight" padX={props.insetByParent ? undefined : 's16'} padY="s4">
       {renderBack(props.backLabel, props.onBack, props.onPhoto)}
       <Stack fill>
         <SearchField
@@ -105,7 +106,7 @@ export function TopBar(props: TopBarProps) {
   return (
     <Stack direction="column" gap="s4">
       {props.scrolled ? <SoftEdge variant="statusBar" placement="top" /> : null}
-      <Stack direction="row" align="center" gap="groupTight" padX="s16" padY="s4">
+      <Stack direction="row" align="center" gap="groupTight" padX={props.insetByParent ? undefined : 's16'} padY="s4">
         {renderBack(props.backLabel, props.onBack, props.onPhoto)}
         {renderCompactTitle(props.title, props.scrolled)}
         {props.skipLabel ? (

@@ -24,7 +24,7 @@ export function StatTile({ value, label, highlight, spokenLabel, onPress }: Stat
   const [padTop, padRight, padBottom, padLeft] = theme.padding.statTile;
 
   return (
-    <RaisedSurface
+    <RaisedSurface grow
       radius={theme.radius.group}
       backgroundColor={theme.color.group}
       focusOutline={tap.focusStyle}

@@ -1,6 +1,6 @@
 import { describe, expect, it } from '@jest/globals';
 import { en } from './en';
-import { languageFromLocales, languages, wordsFor } from './use-words';
+import { useWords, languages, wordsFor } from './use-words';
 import { vi } from './vi';
 
 function shape(value: unknown): unknown {
@@ -59,12 +59,11 @@ describe('language selection', () => {
     expect(wordsFor('en')).toBe(en);
   });
 
-  it('falls back to English for non-Vietnamese device locales', () => {
-    expect(languageFromLocales([{ languageCode: 'vi' }])).toBe('vi');
-    expect(languageFromLocales([{ languageCode: 'VI' }])).toBe('vi');
-    expect(languageFromLocales([{ languageCode: 'en' }])).toBe('en');
-    expect(languageFromLocales([{ languageCode: 'fr' }])).toBe('en');
-    expect(languageFromLocales([{ languageCode: null }])).toBe('en');
-    expect(languageFromLocales([])).toBe('en');
+  it('starts in Vietnamese and switches only by preference', () => {
+    const choose = useWords;
+    expect(choose()).toBe(vi);
+    expect(choose(null)).toBe(vi);
+    expect(choose('vi')).toBe(vi);
+    expect(choose('en')).toBe(en);
   });
 });

@@ -1,0 +1,75 @@
+import { afterEach, beforeEach, jest } from '@jest/globals';
+import { impactAsync } from 'expo-haptics';
+import { router, useLocalSearchParams } from 'expo-router';
+import { fireEvent, screen } from '@testing-library/react-native';
+export { act, fireEvent, render, screen } from '@testing-library/react-native';
+export { expect, jest, test } from '@jest/globals';
+
+jest.mock('expo-router', () => ({
+  router: { push: jest.fn(), replace: jest.fn(), navigate: jest.fn(), canGoBack: jest.fn(), back: jest.fn() },
+  useLocalSearchParams: jest.fn(),
+  useIsFocused: () => true,
+  useNavigation: () => mockNavigation,
+}));
+jest.mock('expo-localization', () => ({ useLocales: () => [{ languageCode: 'vi' }] }));
+jest.mock('expo-haptics', () => ({ impactAsync: jest.fn(), ImpactFeedbackStyle: { Light: 'light' } }));
+jest.mock('expo-status-bar', () => ({ StatusBar: () => null }));
+jest.mock('expo-image', () => ({ Image: jest.requireActual<typeof import('react-native')>('react-native').View }));
+jest.mock('expo-blur', () => ({ BlurView: jest.requireActual<typeof import('react-native')>('react-native').View }));
+jest.mock('expo-linear-gradient', () => ({
+  LinearGradient: jest.requireActual<typeof import('react-native')>('react-native').View,
+}));
+jest.mock('react-native-gesture-handler/lib/module/RNGestureHandlerModule', () =>
+  jest.requireActual('react-native-gesture-handler/lib/module/mocks/module'));
+
+jest.mock('react-native-reanimated', () => {
+  const { View, Text } = jest.requireActual<typeof import('react-native')>('react-native');
+  const { useState } = jest.requireActual<typeof import('react')>('react');
+  const Animated = { View, Text, createAnimatedComponent: (component: unknown) => component };
+  return {
+    __esModule: true,
+    default: Animated,
+    ...Animated,
+    Easing: { bezier: () => (value: number) => value, inOut: () => (value: number) => value, ease: (value: number) => value },
+    cancelAnimation: jest.fn(),
+    useEvent: jest.fn(),
+    useAnimatedStyle: (read: () => object) => read(),
+    useReducedMotion: () => true,
+    useSharedValue(initial: unknown) {
+      const [shared] = useState(() => ({
+        get: () => initial,
+        set: (value: unknown) => { initial = value; },
+      }));
+      return shared;
+    },
+    withDelay: (_delay: number, value: number) => value,
+    withRepeat: (value: number) => value,
+    withSequence: (value: number) => value,
+    withTiming: jest.fn((value: number) => value),
+  };
+});
+
+export const impact = jest.mocked(impactAsync);
+export const nav = jest.mocked(router);
+export const params = jest.mocked(useLocalSearchParams);
+let reselect: () => void;
+const mockNavigation = {
+  addListener: (_: string, handler: () => void) => {
+    reselect = handler;
+    return () => {};
+  },
+};
+export const retap = () => reselect();
+export const offline = () => Object.defineProperty(navigator, 'onLine', { configurable: true, value: false });
+export const press = (name: string | RegExp) => fireEvent.press(screen.getByRole('button', { name }));
+
+beforeEach(() => {
+  jest.useFakeTimers({ now: Date.parse('2026-12-30T10:15:00Z') });
+  params.mockReturnValue({ date: '2026-12-30' });
+});
+
+afterEach(() => {
+  Reflect.deleteProperty(navigator, 'onLine');
+  jest.clearAllMocks();
+  jest.useRealTimers();
+});

@@ -27,3 +27,6 @@ Rule used: DESIGN.md wins over the other files, and the other locked files win o
 ## My review of the parts list
 - Missing base primitives: AppText, Stack, Pressable, Photo, Sheet, Switch, DateWheel, TabBar. Without them shared components would need raw React Native.
 - TextLinkButton becomes a Button variant.
+
+## Measured from an approved drawing, 31 December 2026
+- `heroPhotoHeight` 492 comes from E2 and T1 (Hôm nay). It was drawn but missing from tokens.json.

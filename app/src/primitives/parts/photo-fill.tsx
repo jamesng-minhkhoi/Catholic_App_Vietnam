@@ -48,10 +48,14 @@ export function PhotoFill({ source, gradient }: PhotoFillProps) {
   );
 }
 
-export function PhotoOverlap({ children }: { children: ReactNode }) {
+export function heroOverlap(theme: ReturnType<typeof useTheme>) {
+  return theme.size.sheetOverlapMin + theme.space.s8;
+}
+
+export function PhotoOverlap({ children, hero }: { children: ReactNode; hero?: boolean }) {
   const theme = useTheme();
   return (
-    <View style={{ marginTop: -theme.size.sheetOverlapMin, flexGrow: 1, backgroundColor: theme.color.page,
+    <View style={{ marginTop: hero ? -heroOverlap(theme) : -theme.size.sheetOverlapMin, flexGrow: 1, backgroundColor: theme.color.page,
       borderTopLeftRadius: theme.radius.sheet, borderTopRightRadius: theme.radius.sheet,
       paddingTop: theme.padding.sheetTop, paddingHorizontal: theme.size.sideMargin }}>
       {children}

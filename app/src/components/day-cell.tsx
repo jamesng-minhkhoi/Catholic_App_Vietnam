@@ -24,10 +24,14 @@ export type DayCellProps = {
 
 function toneFor(chosen?: boolean, today?: boolean, otherMonth?: boolean, current?: boolean): ColorName {
   if (current) return 'text';
-  if (chosen) return 'dayChosenText';
   if (today) return 'onRed';
+  if (chosen) return 'dayChosenText';
   if (otherMonth) return 'dayOtherMonth';
   return 'text';
+}
+
+function showsTodayCircle(today?: boolean, chosen?: boolean, current?: boolean) {
+  return today && chosen !== false && !current;
 }
 
 function backgroundFor(chosen?: boolean, current?: boolean): ColorName | undefined {
@@ -66,6 +70,7 @@ export function DayCell({
     scale: 'round',
     onPress,
   });
+  const plainToday = today && chosen === false;
   const { side, circle } = sizesFor(large, chapter, picker);
 
   return (
@@ -80,8 +85,9 @@ export function DayCell({
     >
       <Stack direction="column" align="center" gap="pairTight">
         <Box width={circle} height={circle} radius="circle" align="center" justify="center"
-          background={today && !chosen && !current ? 'red' : backgroundFor(chosen, current)}>
-          <AppText fitNumber={large} type={chapter ? 'section' : 'calendarDay'} tone={toneFor(chosen, today, otherMonth, current)} align="center">
+          background={showsTodayCircle(today, chosen, current) ? 'red' : backgroundFor(chosen, current)}>
+          <AppText fitNumber={large} type={chapter ? 'section' : 'calendarDay'}
+            tone={plainToday ? 'red' : toneFor(chosen, today, otherMonth, current)} align="center">
             {day}
           </AppText>
         </Box>

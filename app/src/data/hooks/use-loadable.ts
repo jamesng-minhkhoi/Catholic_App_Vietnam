@@ -22,7 +22,7 @@ export function useLoadable<T>(load: () => Promise<T | null>, subscribe?: Subscr
 
   useEffect(() => {
     let active = true;
-    load().then(
+    Promise.resolve().then(load).then(
       (data) => {
         if (!active) return;
         setState({ load, value: data === null ? { status: 'missing', data: null } : { status: 'ready', data } });

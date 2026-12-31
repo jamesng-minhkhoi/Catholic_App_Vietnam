@@ -53,7 +53,7 @@ export function GrabHandle({ variant = 'sheet', label, onPress }: GrabHandleProp
   return (
     <Animated.View style={[touch, focusStyle, animatedStyle]}>
       <Pressable {...pressableProps} style={touch}>
-        <View style={bar} />
+        <View style={[bar, { marginBottom: theme.gap.chipEmoji }]} />
       </Pressable>
     </Animated.View>
   );

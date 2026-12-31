@@ -9,6 +9,7 @@ export type RaisedSurfaceInput = {
   children?: ReactNode;
   radius: number;
   /** Fixed width and height, for round controls. */
+  grow?: boolean;
   side?: number;
   height?: number;
   backgroundColor?: string;
@@ -23,6 +24,7 @@ export type RaisedSurfaceInput = {
 export function RaisedSurface({
   children,
   radius,
+  grow,
   side,
   height = side,
   backgroundColor,
@@ -34,7 +36,7 @@ export function RaisedSurface({
   pressableProps,
 }: RaisedSurfaceInput) {
   return (
-    <Animated.View style={[shadow ? { boxShadow: shadow } : null, { borderRadius: radius, width: side, height }, focusOutline, animated as StyleProp<ViewStyle>]}>
+    <Animated.View style={[shadow ? { boxShadow: shadow } : null, { borderRadius: radius, width: side, height, flexGrow: grow ? 1 : undefined }, focusOutline, animated as StyleProp<ViewStyle>]}>
       <Pressable {...pressableProps} style={[styles.pressable, pressableStyle, { borderRadius: radius, backgroundColor }]}>
         {gradient ? (
           <LinearGradient
