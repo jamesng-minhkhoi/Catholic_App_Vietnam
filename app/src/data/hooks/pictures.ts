@@ -24,4 +24,3 @@ const pictures = new Map<string, number>([
 export function picture(asset?: string | null) {
   return asset ? pictures.get(asset) : undefined;
 }
-
