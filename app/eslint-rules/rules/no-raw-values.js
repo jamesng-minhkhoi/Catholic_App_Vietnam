@@ -36,14 +36,14 @@ const isAllowedNumber = (value, key) => FLEX_KEYS.has(key) || value === 0 || val
 
 const isTypePosition = (node) => node.parent && node.parent.type === 'TSLiteralType';
 
-// `tone="red"` names the approved red token, it is not the CSS colour.
+// `tone="red"` and `background="red"` name the approved red token, it is not the CSS colour.
 const isToneToken = (node) => {
   if (node.value !== 'red') return false;
   let current = node.parent;
   while (current && ['ConditionalExpression', 'LogicalExpression', 'JSXExpressionContainer'].includes(current.type)) {
     current = current.parent;
   }
-  return Boolean(current) && current.type === 'JSXAttribute' && current.name.name === 'tone';
+  return Boolean(current) && current.type === 'JSXAttribute' && ['tone', 'background'].includes(current.name.name);
 };
 
 const templateStart = (node) => {

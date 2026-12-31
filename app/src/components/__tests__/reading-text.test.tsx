@@ -1,0 +1,73 @@
+import { describe, expect, jest, test } from '@jest/globals';
+import { fireEvent, render, renderHook, screen } from '@testing-library/react-native';
+
+import { useTheme } from '@/theme/use-theme';
+import { ReadingText } from '@/components/reading-text';
+
+jest.mock('react-native-reanimated', () => {
+  const { View, Text } = jest.requireActual<typeof import('react-native')>('react-native');
+  const Animated = { View, Text, createAnimatedComponent: (component: unknown) => component };
+  return {
+    __esModule: true,
+    default: Animated,
+    ...Animated,
+    Easing: { bezier: () => (value: number) => value, inOut: () => (value: number) => value, ease: (value: number) => value },
+    cancelAnimation: jest.fn(),
+    useAnimatedStyle: () => ({}),
+    useReducedMotion: () => false,
+    useSharedValue: (value: number) => ({ value, get: () => value, set: jest.fn() }),
+    withDelay: (_delay: number, value: number) => value,
+    withRepeat: (value: number) => value,
+    withSequence: (value: number) => value,
+    withTiming: (value: number) => value,
+  };
+});
+
+describe('ReadingText', () => {
+  test('renders verses and sends choose and mark presses', async () => {
+    const onChoose = jest.fn();
+    const onMark = jest.fn();
+    await render(
+      <ReadingText
+        heading="Bai doc I"
+        reference="1 Ga 2,12-17"
+        dropCap="2"
+        onChoose={onChoose}
+        onMark={onMark}
+        verses={[
+          { number: 12, text: 'Cau mot' },
+          { number: 13, text: 'Cau hai', marked: true, chosen: true },
+        ]}
+      />,
+    );
+    await fireEvent.press(screen.getByRole('button', { name: 'Cau mot' }));
+    await fireEvent(screen.getByRole('button', { name: 'Cau hai' }), 'longPress');
+    expect(onChoose).toHaveBeenCalledWith(12);
+    expect(onMark).toHaveBeenCalledWith(13);
+    expect(screen.getByText('1 Ga 2,12-17')).toBeOnTheScreen();
+  });
+
+  test('shows the missing text when there are no verses', async () => {
+    await render(<ReadingText verses={[]} missingText="Chua co ban van" />);
+    expect(screen.getByText('Chua co ban van')).toBeOnTheScreen();
+  });
+});
+
+test('keeps raised numbers and styled words in one paragraph with separate spoken targets', async () => {
+  const { result } = await renderHook(useTheme);
+  const { highlight } = result.current.color;
+  await render(<ReadingText verses={[
+    { number: 12, text: 'First' },
+    { number: 13, text: 'Second', marked: true, chosen: true },
+  ]} />);
+  const hidden = { includeHiddenElements: true };
+  const first = screen.getByText('First', hidden);
+  const second = screen.getByText('Second', hidden);
+  expect(first.parent?.parent?.type).toBe('Text');
+  expect(second.parent?.parent).toBe(first.parent?.parent);
+  expect(second).toHaveStyle({ backgroundColor: highlight, textDecorationLine: 'underline' });
+  expect(screen.getByText(/¹³/, hidden)).not.toHaveStyle({ backgroundColor: highlight });
+  const target = screen.getByRole('text', { name: 'Second' });
+  expect(target.props.accessibilityValue.text).toBe('13');
+  expect(target.props.accessibilityState.selected).toBe(true);
+});

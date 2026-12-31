@@ -12,7 +12,7 @@ import { timingConfig, useReducedMotionSafe } from '@/theme/motion';
 import { tokens } from '@/theme/tokens.generated';
 import { useTheme, type Theme } from '@/theme/use-theme';
 
-export type SkeletonShape = 'photo' | 'group' | 'line' | 'circle';
+export type SkeletonShape = 'photo' | 'churchPhoto' | 'group' | 'line' | 'circle';
 
 export const SKELETON_PULSE_MIN_OPACITY = 0.4;
 
@@ -28,6 +28,9 @@ function shapeStyle(shape: SkeletonShape, theme: Theme) {
   }
   if (shape === 'photo') {
     return { width: '100%' as const, height: theme.size.feastCard, borderRadius: theme.radius.photo };
+  }
+  if (shape === 'churchPhoto') {
+    return { width: '100%' as const, height: theme.size.churchPhotoHeight, borderRadius: theme.radius.photo };
   }
   if (shape === 'line') {
     return { width: '100%' as const, height: theme.space.s12, borderRadius: theme.radius.pill };

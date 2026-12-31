@@ -1,0 +1,39 @@
+import { expect, jest, test } from '@jest/globals';
+import { fireEvent, render, renderHook, screen } from '@testing-library/react-native';
+
+import { useTheme } from '@/theme/use-theme';
+import { PhotoFill } from '../photo-fill';
+import { SideScroll } from '../side-scroll';
+
+jest.mock('expo-image', () => {
+  const { View } = jest.requireActual<typeof import('react-native')>('react-native');
+  return { Image: (props: object) => <View {...props} testID="photo" /> };
+});
+jest.mock('expo-linear-gradient', () => ({ LinearGradient: 'Gradient' }));
+jest.mock('../../soft-edge', () => {
+  const { View } = jest.requireActual<typeof import('react-native')>('react-native');
+  return { SoftEdge: (props: object) => <View {...props} testID="fade" /> };
+});
+
+test('removes a failed image and leaves its backdrop', async () => {
+  await render(<PhotoFill source="missing.jpg" />);
+  const options = { includeHiddenElements: true };
+  await fireEvent(screen.getByTestId('photo', options), 'error');
+  expect(screen.queryByTestId('photo', options)).toBeNull();
+  expect(screen.root?.props.accessibilityElementsHidden).toBe(true);
+});
+
+test('shows the right fade only while the row overflows to the right', async () => {
+  const { result } = await renderHook(useTheme);
+  const width = result.current.size.feastCardWidth;
+  await render(<SideScroll fade />);
+  const scroll = screen.root?.children[0];
+  if (!scroll || typeof scroll === 'string') throw new Error('Missing scroll view');
+  expect(scroll.props.horizontal).toBe(true);
+  expect(scroll.props.showsHorizontalScrollIndicator).toBe(false);
+  await fireEvent(scroll, 'layout', { nativeEvent: { layout: { width } } });
+  await fireEvent(scroll, 'contentSizeChange', width * 2, result.current.size.chip);
+  expect(screen.getByTestId('fade').props).toMatchObject({ placement: 'right', variant: 'rowFade' });
+  await fireEvent.scroll(scroll, { nativeEvent: { contentOffset: { x: width, y: 0 } } });
+  expect(screen.queryByTestId('fade')).toBeNull();
+});

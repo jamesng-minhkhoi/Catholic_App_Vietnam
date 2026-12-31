@@ -4,6 +4,10 @@ const rule = require('../rules/no-raw-values');
 createTester().run('no-raw-values', rule, {
   valid: [
     {
+      code: 'export const A = ({ now }) => <Box background={now ? "red" : "iconMuted"} />;',
+      filename: 'src/components/hour-row.tsx',
+    },
+    {
       code: 'export const A = ({ now }) => <AppText tone={now ? "red" : "text"} />;',
       filename: 'src/components/hour-row.tsx',
     },

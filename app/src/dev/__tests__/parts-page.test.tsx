@@ -71,7 +71,25 @@ jest.mock('@/primitives/parts/use-reduced-transparency', () => ({
   useReducedTransparency: () => false,
 }));
 
-const sections = ['colours', 'buttons', 'round-button', 'choice-chip', 'fields', 'marks', 'pictures', 'surfaces', 'icons'];
+const headings: Record<string, string> = {
+  'church': 'Church',
+  'church-2': 'Church2',
+  'church-3': 'Church3',
+  'church-facts': 'ChurchFacts',
+  'rows': 'Rows',
+  'rows-2': 'Rows2',
+  'sheets': 'Sheets',
+  'map-parts': 'MapParts',
+  'reading-tools': 'ReadingTools',
+  'night': 'Night',
+  'calendar-parts': 'CalendarParts',
+  'calendar-parts-2': 'CalendarParts2',
+};
+const sections = [
+  'colours', 'buttons', 'round-button', 'choice-chip', 'fields', 'marks', 'pictures', 'surfaces', 'icons',
+  'photo-header', 'timeline', 'verses', 'hours',
+  ...Object.keys(headings),
+];
 const modes = ['light', 'dark'];
 const previews = sections.flatMap((section) => modes.map((mode) => [section, mode] as const));
 
@@ -80,5 +98,6 @@ describe('PartsPage', () => {
     mockParams = { section, mode };
     await render(<PartsPage />);
     expect(screen.toJSON()).not.toBeNull();
+    if (headings[section]) expect(screen.getAllByText(headings[section]).length).toBeGreaterThan(1);
   });
 });

@@ -1,5 +1,24 @@
 # Stage 1 report: parts page
 
+## Shared component previews
+
+Use `?section=church&mode=light` or replace the section key and choose `dark`. ScrollList supplies the theme side margin. All examples use fixed data and static callbacks.
+
+| Section keys | Examples |
+| --- | --- |
+| church, church-2, church-3 | Soonest and later Mass, missing time and missing picture, loading |
+| church-facts | Address, schedule, phone, verification action and result rows |
+| rows, rows-2 | Five grouped row variants, switches, loading, disabled and all five download states |
+| sheets | Tall and glass headers, paired statistics, saved notice, message and empty state |
+| map-parts | Three pin states, photo-backed card and floating buttons |
+| reading-tools | Both stepper variants, both theme selections, font sample and accent-insensitive verse match |
+| night | Progress, tabs and footer on black |
+| calendar-parts, calendar-parts-2 | December 2026 open and folded, day states, chapter cells and navigation |
+
+S23 shows Nguồn bản văn. The night preview uses Kinh Tối from S4. The two WebP files in src/dev are copies of church-standin and me-thien-chua-square from design/assets. The folded grid receives the final week because MonthGrid displays the first supplied week when folded.
+
+Final checks passed with `npx tsc --noEmit`, `npx jest src/dev` (42 tests across 21 sections in two modes) and `npx eslint src/dev`. No requested state was blocked by a component API. Device layout, image rendering and screen fit remain unverified because the app was not started.
+
 ## Status
 
 Completed within the owned files: the development parts page, its route, the root layout, the section tests, and this report.

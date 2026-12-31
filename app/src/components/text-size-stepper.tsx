@@ -1,0 +1,52 @@
+import { AppText } from '@/primitives/app-text';
+import { Press } from '@/primitives/press';
+import { Box } from '@/primitives/parts/box';
+import { ThemeScope } from '@/theme/use-theme';
+
+export type TextSizeStepperVariant = 'light' | 'dark';
+
+export type TextSizeStepperProps = {
+  glyph: string;
+  smallerLabel: string;
+  largerLabel: string;
+  onSmaller: () => void;
+  onLarger: () => void;
+  smallerDisabled?: boolean;
+  largerDisabled?: boolean;
+  variant?: TextSizeStepperVariant;
+};
+
+export function TextSizeStepper({
+  glyph,
+  smallerLabel,
+  largerLabel,
+  onSmaller,
+  onLarger,
+  smallerDisabled,
+  largerDisabled,
+  variant = 'light',
+}: TextSizeStepperProps) {
+  return (
+    <ThemeScope mode={variant === 'dark' ? 'dark' : 'light'}>
+      <Box
+        radius="pill"
+        background={variant === 'dark' ? 'glassStepperDark' : 'glassControlLight'}
+        minHeight="textSizeStepper"
+        direction="row"
+        align="center"
+      >
+        <Press label={smallerLabel} disabled={smallerDisabled} onPress={onSmaller} fill>
+          <AppText type="body" tone={smallerDisabled ? 'textQuiet' : 'text'}>{glyph}</AppText>
+        </Press>
+        <Box
+          background={variant === 'dark' ? 'glassDividerDark' : 'timelineLine'}
+          width="timelineLine"
+          height="iconLarge"
+        />
+        <Press label={largerLabel} disabled={largerDisabled} onPress={onLarger} fill>
+          <AppText type="textSizeLargeGlyph" tone={largerDisabled ? 'textQuiet' : 'text'}>{glyph}</AppText>
+        </Press>
+      </Box>
+    </ThemeScope>
+  );
+}
