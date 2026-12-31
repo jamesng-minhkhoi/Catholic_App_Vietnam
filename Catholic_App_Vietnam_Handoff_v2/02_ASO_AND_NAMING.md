@@ -69,3 +69,38 @@ Do not publish any copy promising full Bible, offline, EN readings, calendar or 
 - Apple [Product Page Optimization](https://developer.apple.com/help/app-store-connect/create-product-page-optimization-tests/overview-of-product-page-optimization) supports icon/screenshots/previews (not names); [Play listing experiments](https://support.google.com/googleplay/android-developer/answer/12053285) supports graphic assets and descriptions, not assumed title experiment. For title use qualitative naming study; no rename after submission without reason.
 - Evaluation: country/store/traffic-specific install conversion (platform view→install), optional aggregated activation and D1/D7, report actual sample, dates, CI/platform confidence, avoid premature stopping. Start one change at 50/50 where supported; sample based on observed baseline and desired MDE, not assumed optimal. Low traffic: record 5–10 Vietnamese user comprehension/recall observations, don't claim statistical winner. No religious belief profiling/remarketing, no reviews incentivized/gated. 
 - Ownership: Claude implements actual UI/store assets after design lock; Astra supplies original editable icons and production graphics as needed, verify source/provenance; James approves final name, legal/console steps, submission and release.
+
+## 4. Internal beta and production ASO release gate (31 Dec 2026)
+
+**Current status:** 0.1.0 (3) is an internal beta with deliberately labeled sample content, not a production release. App Store Connect record 6854687852 is initially named `Ngày Mới (Beta)` and must remain clearly test-only. Research dataset staging is not production authorization. The previous full-scope metadata above is a future candidate, not copy to publish today.
+
+### Vietnamese-first, factual-scope candidate (only after validated data is implemented)
+- Store title: **Lịch Công Giáo: Ngày Mới** (24 characters). Retest name availability in both consoles before public release. Use the familiar category phrasing because the comparison set supports recognizable search intent, not proven keyword volume or causal conversion. Keep D1 beta icon separate from any final production artwork.
+- iOS subtitle: **Lịch phụng vụ và giờ lễ** (23 characters; remove giờ lễ if production Mass coverage is not validated).
+- iOS keyword candidate (89 UTF-8 bytes): `nhà thờ,kinh nguyện,giáo phận,lễ trọng,bài đọc,cầu nguyện,nhắc lễ`. Remove terms for unshipped or unlicensed features; do not duplicate name or subtitle terms. Never use competitor brands. Recalculate UTF-8 bytes for every locale (Apple limit 100 bytes).
+- Play short description (73 chars): **Tra cứu lịch phụng vụ, ngày lễ, nguồn bài đọc, giờ lễ và ghi chú cá nhân.** (Remove features that fail release validation.)
+- VN primary locale; English secondary only if translated UI and localized screenshots pass review. No foreign liturgical calendar fallback. No unsupported data breadth or verified/official status claim.
+
+**Draft full description for the factual-scope release** (never paste into public listing until each claim passes its gate):
+
+Ngày Mới giúp bạn tra cứu lịch phụng vụ của Giáo hội Công giáo tại Việt Nam, xem các ngày lễ và tìm nguồn tham khảo cho đời sống cầu nguyện hằng ngày.
+
+- Xem lịch phụng vụ, mùa lễ và ngày mừng lễ tại khu vực được hỗ trợ.
+- Mở nguồn bài đọc và kinh nguyện được ghi rõ trong ứng dụng.
+- Tìm thông tin nhà thờ và lịch Thánh lễ trong phạm vi dữ liệu đã kiểm tra. Luôn đối chiếu với thông báo trực tiếp của giáo xứ khi có thay đổi.
+- Lưu ghi chú, mục yêu thích và thiết lập nhắc nhở theo nhu cầu của bạn.
+
+Ứng dụng độc lập, không đại diện hoặc được bảo trợ bởi một giáo phận hay tổ chức Giáo hội. Nguồn và phạm vi dữ liệu được ghi rõ trong ứng dụng.
+
+If the licensed 73-book Bible, full readings or audio do not ship, remove those features from the release listing, search keywords, promotional graphics and store previews. Do not activate a prohibited feature after review. Do not imply all of Vietnam is covered while records are pilot-only.
+
+### Store creative and evidence checklist
+1. Finalized, rights-cleared icon and first three screenshots derived from the exact production build: `Hôm nay lễ gì?`, `Tra cứu lịch phụng vụ`, `Nguồn bài đọc rõ ràng`. Use calendar data verified for capture date. Show `Tìm giờ lễ` only after approved coverage; otherwise swap to a real notes/reminders screen. Never remove or obscure a sample watermark to imply production data.
+2. Capture genuine screen states at device sizes required by each console, with Vietnamese accents and large text verified. First screenshot leads with one actionable outcome, not a feature collage. Keep original screenshots and editable headline layouts separately; no AI recreation of UI. Produce 15–30s authentic interaction preview if useful; no unlicensed music or readings.
+3. Confirm category and secondary locale in live consoles. Test calendar-first versus Mass-first visual sequences only once both functions are actually approved; evaluate impressions, product-page views, conversion, traffic source and feedback by storefront. Ratings/download proxies in BENCHMARK_EVIDENCE.md are not keyword conversion evidence. No keyword stuffing or incentivized reviews.
+4. Finish support URL, source & coverage, privacy policy, app privacy/data safety, content-rights verification, store screenshot metadata, review notes, and exact binary QA before submitting for public review. Keep release guard active until approved. TestFlight is internal-only and does not establish App Review approval.
+
+### Internal tester instructions
+The beta checks usability, not authentic liturgical information. Verify Today → Calendar → Reading source links; searches and reading font scaling; notes/favorites persistence; notification controls; navigation and unclipped shadows; dark mode and airplane mode. Flag sample-data confusion, wrong labels, layout clipping, crashed/blocked flows; report device, OS, version/build and screenshots through TestFlight feedback. Do not use the beta as a source for actual Mass schedules or spiritual readings. Existing personal-team members only; no new App Store Connect roles or external public invite link without explicit approval. Upload completion, Apple processing, group assignment and installation are distinct states.
+
+Official requirements checked 31 Dec: [Apple product page](https://developer.apple.com/app-store/product-page/), [Apple metadata fields](https://developer.apple.com/help/app-store-connect/reference/app-information/platform-version-information), [Apple internal tester instructions](https://developer.apple.com/help/app-store-connect/test-a-beta-version/add-internal-testers), [Play listing setup](https://support.google.com/googleplay/android-developer/answer/9859152), [Play metadata policy](https://support.google.com/googleplay/android-developer/answer/9898842). No claim of a store listing published or experiment conducted.
