@@ -85,6 +85,7 @@ export const en: Words = {
     saveError: 'Could not save settings, try again',
   },
   today: {
+    betaFixtureNotice: 'Test build with sample data. Do not use for actual liturgical dates or Mass times.',
     nearestMass: 'Nearest Mass',
     offlineReadable: 'No internet, reading still works',
     usingSaved: (day: number, month: number): string => `Using saved copy from ${monthName(month)} ${day}`,

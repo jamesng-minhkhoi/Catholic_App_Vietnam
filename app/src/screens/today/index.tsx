@@ -1,6 +1,7 @@
 import { useEffect, useReducer } from 'react';
 import { router, useIsFocused, useNavigation } from 'expo-router';
 import { useWords } from '@/i18n/use-words';
+import { useBetaFixtureBuild } from '@/data/hooks/use-app-version';
 import { useDaily } from '@/data/hooks/use-daily';
 import { PhotoHeader } from '@/components/photo-header';
 import { WhiteSheet } from '@/components/white-sheet';
@@ -26,6 +27,7 @@ function useTabReset() {
 
 export default function TodayScreen() {
   const { revision, focused } = useTabReset();
+  const betaFixture = useBetaFixtureBuild();
   const { today, common, sources } = useWords();
   const { day, photo, focal, iso, meta, church, mass, feast, offline, savedOn, failed, loading, refreshing, refresh } = useDaily();
   if (!day?.titleVi) return (
@@ -51,6 +53,7 @@ export default function TodayScreen() {
               subtitle={day.civilDateLabelVi} meta={meta} />
             <WhiteSheet hero>
               <Stack gap="s20">
+                {betaFixture && <SavedNotice title={today.betaFixtureNotice} />}
                 <Button variant="main" fullWidth label={common.read}
                   onPress={() => router.push({ pathname: '/readings/[date]', params: { date: iso } })} />
                 <Stack gap="item">

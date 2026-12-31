@@ -26,7 +26,7 @@ test.each(['https://example.org/source', 'http://example.org/source'])('opens on
 test('offline facts remain available', async () => {
   await show('https://example.org', true);
   expect(screen.getByText('1 Ga 2,12-17')).toBeOnTheScreen();
-  expect(screen.getByText('Đang xin phép')).toBeOnTheScreen();
+  expect(screen.getByText('Chưa có quyền phân phối')).toBeOnTheScreen();
   await press('Mở trang nguồn');
   expect(screen.getByText('Cần có mạng để mở trang nguồn')).toBeOnTheScreen();
   expect(mockOpen).not.toHaveBeenCalled();

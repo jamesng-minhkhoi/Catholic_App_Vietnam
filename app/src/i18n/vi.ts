@@ -67,6 +67,7 @@ export const vi = {
     saveError: 'Không lưu được cài đặt, thử lại',
   },
   today: {
+    betaFixtureNotice: 'Bản thử nghiệm, dữ liệu mẫu. Không dùng để tra cứu lịch phụng vụ hoặc giờ lễ thật.',
     nearestMass: 'Thánh lễ gần nhất',
     offlineReadable: 'Không có mạng, vẫn đọc được',
     usingSaved: (day: number, month: number): string => `Đang dùng bản lưu ngày ${day}.${month}`,
