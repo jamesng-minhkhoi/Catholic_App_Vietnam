@@ -4,11 +4,15 @@ function betaConfig(config) {
     throw new Error('Beta identity and EAS project must be configured for the approved owner before building.');
   }
   const icon = './assets/beta-icon.png';
+  // EAS and Expo Prebuild normalize accented names differently. Use a stable native target
+  // for iOS only, retaining the exact Vietnamese Home Screen display name.
+  const iosNativeTarget = process.env.APP_IOS_ASCII_TARGET === '1';
+  const displayName = 'Ngày Mới (Beta)';
   return {
     ...config,
-    name: 'Ngày Mới (Beta)',
+    name: iosNativeTarget ? 'Ngay Moi Beta' : displayName,
     icon,
-    ios: { ...config.ios, icon },
+    ios: { ...config.ios, icon, ...(iosNativeTarget ? { infoPlist: { ...config.ios.infoPlist, CFBundleDisplayName: displayName } } : {}) },
     android: { ...config.android, icon, adaptiveIcon: undefined },
     extra: { ...config.extra, betaFixtureBuild: true },
   };
