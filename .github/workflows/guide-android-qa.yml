@@ -37,22 +37,30 @@ jobs:
           npm run typecheck
           npm run lint
           npm test -- --runInBand
+      - name: Install official Android emulator image and pinned Maestro CLI
+        run: |
+          mkdir -p qa-results
+          sdk_bin="${ANDROID_HOME:?}/cmdline-tools/latest/bin"
+          test -x "$sdk_bin/sdkmanager"
+          test -x "$sdk_bin/avdmanager"
+          "$sdk_bin/sdkmanager" --install 'platform-tools' 'emulator' 'system-images;android-35;google_apis;x86_64'
+          printf '%s\n' "$ANDROID_HOME/emulator" "$ANDROID_HOME/platform-tools" "$sdk_bin" >> "$GITHUB_PATH"
+          echo no | "$sdk_bin/avdmanager" create avd -n guideqa -k 'system-images;android-35;google_apis;x86_64' --force
+          sed -i -E '/^(hw.lcd.width|hw.lcd.height|hw.lcd.density|hw.ramSize)=/d' "$HOME/.android/avd/guideqa.avd/config.ini"
+          printf '\nhw.lcd.width=1080\nhw.lcd.height=2400\nhw.lcd.density=420\nhw.ramSize=3072\n' >> "$HOME/.android/avd/guideqa.avd/config.ini"
+          curl -fsSLo "$RUNNER_TEMP/maestro.zip" https://github.com/mobile-dev-inc/Maestro/releases/download/cli-2.11.0/maestro.zip
+          curl -fsSLo "$RUNNER_TEMP/checksums_sha256.txt" https://github.com/mobile-dev-inc/Maestro/releases/download/cli-2.11.0/checksums_sha256.txt
+          (cd "$RUNNER_TEMP"; printf "%s  maestro.zip\n" 5384593cb4e7a106489e75a821d157dd43f4e438df6bc308b72e82c685e1283a | sha256sum -c -)
+          unzip -q "$RUNNER_TEMP/maestro.zip" -d "$RUNNER_TEMP/maestro-cli"
+          maestro_bin=$(find "$RUNNER_TEMP/maestro-cli" -type f -path '*/bin/maestro' -print -quit)
+          test -x "$maestro_bin"
+          dirname "$maestro_bin" >> "$GITHUB_PATH"
+          df -h .
       - name: Generate and build native APK for emulator only
         run: |
           npx --no-install expo prebuild --platform android --no-install
           cd android
           ./gradlew :app:assembleRelease --no-daemon --max-workers=2
-      - name: Install official Android emulator image and pinned Maestro CLI
-        run: |
-          mkdir -p qa-results
-          sdkmanager --install 'platform-tools' 'emulator' 'system-images;android-35;google_apis;x86_64'
-          echo no | avdmanager create avd -n guideqa -k 'system-images;android-35;google_apis;x86_64' --force
-          printf '\nhw.lcd.width=1080\nhw.lcd.height=2400\nhw.lcd.density=420\nhw.ramSize=3072\n' >> "$HOME/.android/avd/guideqa.avd/config.ini"
-          curl -fsSLo "$RUNNER_TEMP/maestro.zip" https://github.com/mobile-dev-inc/Maestro/releases/download/cli-2.11.0/maestro.zip
-          curl -fsSLo "$RUNNER_TEMP/checksums_sha256.txt" https://github.com/mobile-dev-inc/Maestro/releases/download/cli-2.11.0/checksums_sha256.txt
-          (cd "$RUNNER_TEMP"; grep -E ' [*]?maestro.zip$' checksums_sha256.txt | sha256sum -c -)
-          unzip -q "$RUNNER_TEMP/maestro.zip" -d "$RUNNER_TEMP/maestro-cli"
-          find "$RUNNER_TEMP/maestro-cli" -type f -path '*/bin/maestro' -print -quit | xargs dirname >> "$GITHUB_PATH"
       - name: Boot temporary Android emulator
         run: |
           if [ ! -r /dev/kvm ] || [ ! -w /dev/kvm ]; then
