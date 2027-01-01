@@ -5,6 +5,8 @@ import { RoundButton } from '@/primitives/round-button';
 import { SearchField, type SearchFieldVariant } from '@/primitives/search-field';
 import { SoftEdge } from '@/primitives/soft-edge';
 import { Stack } from '@/primitives/stack';
+import { GuideHighlight } from '@/primitives/guide-highlight';
+import type { GuideStep } from '@/primitives/parts/guide-state';
 
 export type TopBarAction = {
   key: string;
@@ -14,6 +16,7 @@ export type TopBarAction = {
   selected?: boolean;
   disabled?: boolean;
   onPress?: () => void;
+  guideStep?: GuideStep;
 };
 
 export type TopBarSearch = {
@@ -29,13 +32,13 @@ export type TopBarSearch = {
 };
 
 type ReaderControls = {
-  fontLabel: string; fontGlyph: string; onFont: () => void;
+  fontLabel: string; fontGlyph: string; onFont: () => void; fontGuideStep?: GuideStep;
   saveLabel: string; savedLabel: string; selected: boolean; disabled: boolean; onSave: () => void;
 };
 
 function readerActions(reader: ReaderControls): TopBarAction[] {
   return [
-    { key: reader.fontLabel, label: reader.fontLabel, icon: 'text-size', glyph: reader.fontGlyph, onPress: reader.onFont },
+    { key: reader.fontLabel, label: reader.fontLabel, icon: 'text-size', glyph: reader.fontGlyph, onPress: reader.onFont, guideStep: reader.fontGuideStep },
     { key: reader.saveLabel, label: reader.selected ? reader.savedLabel : reader.saveLabel,
       icon: reader.selected ? 'bookmark-solid' : 'bookmark', selected: reader.selected, disabled: reader.disabled, onPress: reader.onSave },
   ];
@@ -46,6 +49,7 @@ export type TopBarProps = {
   insetByParent?: boolean;
   backLabel?: string;
   onBack?: () => void;
+  backGuideStep?: GuideStep;
   actions?: readonly TopBarAction[];
   search?: TopBarSearch;
   skipLabel?: string;
@@ -57,8 +61,7 @@ export type TopBarProps = {
 
 function renderActions(actions: readonly TopBarAction[], onPhoto?: boolean) {
   return actions.map((action) => (
-    <RoundButton
-      key={action.key}
+    <GuideHighlight key={action.key} step={action.guideStep ?? 0}><RoundButton
       label={action.label}
       icon={action.icon}
       glyph={action.glyph}
@@ -66,19 +69,19 @@ function renderActions(actions: readonly TopBarAction[], onPhoto?: boolean) {
       selected={action.selected}
       disabled={action.disabled}
       onPress={action.onPress}
-    />
+    /></GuideHighlight>
   ));
 }
 
-function renderBack(backLabel?: string, onBack?: () => void, onPhoto?: boolean) {
+function renderBack(backLabel?: string, onBack?: () => void, onPhoto?: boolean, guideStep?: GuideStep) {
   if (!backLabel) return null;
   return (
-    <RoundButton
+    <GuideHighlight step={guideStep ?? 0}><RoundButton
       label={backLabel}
       icon="chevron-left"
       variant={onPhoto ? 'onPhoto' : 'light'}
       onPress={onBack}
-    />
+    /></GuideHighlight>
   );
 }
 
@@ -86,7 +89,7 @@ function renderSearchBar(props: TopBarProps) {
   if (!props.search) return null;
   return (
     <Stack direction="row" align="center" gap="groupTight" padX={props.insetByParent ? undefined : 's16'} padY="s4">
-      {renderBack(props.backLabel, props.onBack, props.onPhoto)}
+      {renderBack(props.backLabel, props.onBack, props.onPhoto, props.backGuideStep)}
       <Stack fill>
         <SearchField
           value={props.search.value}
@@ -124,7 +127,7 @@ export function TopBar(props: TopBarProps) {
     <Stack direction="column" gap="s4">
       {props.scrolled ? <SoftEdge variant="statusBar" placement="top" /> : null}
       <Stack direction="row" align="center" gap="groupTight" padX={props.insetByParent ? undefined : 's16'} padY="s4">
-        {renderBack(props.backLabel, props.onBack, props.onPhoto)}
+        {renderBack(props.backLabel, props.onBack, props.onPhoto, props.backGuideStep)}
         {renderCompactTitle(props.title, props.scrolled)}
         {props.skipLabel ? (
           <Button

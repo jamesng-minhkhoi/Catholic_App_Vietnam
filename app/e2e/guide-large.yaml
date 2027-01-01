@@ -1,0 +1,49 @@
+appId: host.exp.Exponent
+---
+- tapOn:
+    text: "Bỏ qua"
+    optional: true
+- tapOn: "Thêm"
+- tapOn: "Cài đặt"
+- scrollUntilVisible:
+    element: "Xem hướng dẫn"
+    direction: DOWN
+    timeout: 15000
+- tapOn: "Xem hướng dẫn"
+- assertVisible: "Cuộn, chạm Đọc bài"
+- waitForAnimationToEnd
+- takeScreenshot: large-fixed-step1
+- swipe:
+    start: "50%,83%"
+    end: "50%,65%"
+    duration: 500
+- waitForAnimationToEnd
+- takeScreenshot: large-scroll-target
+- tapOn: "Đọc bài"
+- assertVisible: "Chạm nút Aa"
+- waitForAnimationToEnd
+- takeScreenshot: large-fixed-step2
+- tapOn:
+    point: "77%,9%"
+- assertVisible: "Chạm chữ A lớn"
+- waitForAnimationToEnd
+- takeScreenshot: large-sheet
+- tapOn: "Chữ lớn hơn"
+- assertVisible: "Chạm mũi tên"
+- waitForAnimationToEnd
+- takeScreenshot: large-step4
+- tapOn:
+    point: "10%,9%"
+- assertVisible: "Chạm Lịch"
+- waitForAnimationToEnd
+- takeScreenshot: large-step5
+- tapOn: "Lịch"
+- assertVisible: "Chạm Nhà thờ"
+- waitForAnimationToEnd
+- takeScreenshot: large-step6
+- tapOn: "Nhà thờ"
+- assertVisible: "Xong"
+- waitForAnimationToEnd
+- takeScreenshot: large-done
+- tapOn: "Xong"
+- assertVisible: "Bản đồ"

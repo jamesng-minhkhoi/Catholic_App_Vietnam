@@ -1,5 +1,6 @@
 import { useState } from 'react';
-import { router } from 'expo-router';
+import { router, useIsFocused } from 'expo-router';
+import { useGuideTabFocus } from '@/primitives/guide-coach';
 import { useBibleBooks } from '@/data/hooks/use-bible';
 import { picture } from '@/data/hooks/pictures';
 import { useSaved } from '@/data/hooks/use-saved';
@@ -18,6 +19,7 @@ import { Spinner } from '@/primitives/spinner';
 import { Empty } from '@/components/empty';
 
 export default function BibleScreen() {
+  useGuideTabFocus('/bible', useIsFocused());
   const { bible, common, tabs } = useWords();
   const catalog = useBibleBooks();
   const saved = useSaved();

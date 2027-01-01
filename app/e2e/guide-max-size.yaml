@@ -1,0 +1,19 @@
+appId: host.exp.Exponent
+---
+- tapOn: "Thêm"
+- tapOn: "Cài đặt"
+- tapOn: "Xem hướng dẫn"
+- assertVisible: "Đọc bài hôm nay"
+- tapOn: "Đọc bài"
+- assertVisible: "Chỉnh cỡ chữ"
+- tapOn:
+    point: "77%,9%"
+- assertVisible: "Cỡ chữ lớn nhất"
+- waitForAnimationToEnd
+- takeScreenshot: guide-max
+- tapOn: "Chữ nhỏ hơn"
+- assertVisible: "Phóng to chữ"
+- waitForAnimationToEnd
+- takeScreenshot: guide-max-smaller
+- tapOn: "Chữ lớn hơn"
+- assertVisible: "Trở về Hôm nay"

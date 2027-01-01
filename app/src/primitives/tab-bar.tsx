@@ -16,9 +16,10 @@ export type TabBarItem = {
 
 export type TabBarProps = {
   items: readonly TabBarItem[];
+  onTabPress?: (name: string) => void;
 };
 
-export function TabBar({ items }: TabBarProps) {
+export function TabBar({ items, onTabPress }: TabBarProps) {
   const theme = useTheme();
   const ios = Platform.OS === 'ios';
   const color = ios
@@ -27,6 +28,7 @@ export function TabBar({ items }: TabBarProps) {
 
   return (
     <NativeTabs
+      screenListeners={({ route }) => ({ tabPress: () => onTabPress?.(route.name) })}
       tintColor={color}
       iconColor={color}
       labelStyle={{ color }}

@@ -14,6 +14,8 @@ import { PageFrame } from '@/primitives/page-frame';
 import { ScrollList } from '@/primitives/scroll-list';
 import { Button } from '@/primitives/button';
 import { Spinner } from '@/primitives/spinner';
+import { GuideCoach, useGuideFlow, useGuideTabFocus } from '@/primitives/guide-coach';
+import { GuideHighlight } from '@/primitives/guide-highlight';
 
 function useTabReset() {
   const navigation = useNavigation<{ addListener(event: 'tabPress', listener: () => void): () => void }>();
@@ -27,8 +29,10 @@ function useTabReset() {
 
 export default function TodayScreen() {
   const { revision, focused } = useTabReset();
+  useGuideTabFocus('/', focused);
   const betaFixture = useBetaFixtureBuild();
-  const { today, common, sources } = useWords();
+  const { today, common, sources, guide } = useWords();
+  const flow = useGuideFlow();
   const { day, civil, photo, focal, iso, meta, church, mass, feast, offline, savedOn, failed, loading, refreshing, refresh } = useDaily();
   if (!day?.titleVi) return (
     <PageFrame>
@@ -55,8 +59,8 @@ export default function TodayScreen() {
             <WhiteSheet hero>
               <Stack gap="s20">
                 {betaFixture && <SavedNotice title={today.betaFixtureNotice} />}
-                <Button variant="main" fullWidth label={common.read}
-                  onPress={() => router.push({ pathname: '/readings/[date]', params: { date: iso } })} />
+                <GuideHighlight step={1}><Button variant="main" fullWidth label={common.read}
+                  onPress={() => { flow.complete('read'); router.push({ pathname: '/readings/[date]', params: { date: iso } }); }} /></GuideHighlight>
                 <Stack gap="item">
                   <Stack direction="row" gap="item" stackAtLargeText>
                     <Stack fill stackAtLargeText>
@@ -75,6 +79,7 @@ export default function TodayScreen() {
             </WhiteSheet>
           </>
         )} />
+      <GuideCoach scene="today" words={guide} doneLabel={common.done} />
     </PageFrame>
   );
 }

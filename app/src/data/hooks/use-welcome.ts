@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from 'react';
 import { onBack } from '../../services/back';
 import { usePreferences } from './use-preferences';
+import { dispatchGuide } from '@/primitives/parts/guide-context';
 
 export function useWelcome() {
   const { update, failed, language, ready } = usePreferences();
@@ -10,7 +11,8 @@ export function useWelcome() {
     if (!ready || busy.current) return;
     busy.current = true;
     try {
-      await update({ welcomeSeen: true }, skip);
+      const saved = await update({ welcomeSeen: true }, skip);
+      if (saved && !skip) dispatchGuide({ type: 'start' });
     } finally {
       busy.current = false;
     }

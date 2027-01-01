@@ -1,11 +1,13 @@
 import { useEffect } from 'react';
 import { HankenGrotesk_400Regular, HankenGrotesk_500Medium } from '@expo-google-fonts/hanken-grotesk';
 import { useFonts } from 'expo-font';
-import { router, SplashScreen, Stack } from 'expo-router';
+import { router, SplashScreen, Stack, usePathname } from 'expo-router';
 
 import { LanguageContext } from '@/i18n/use-words';
 import { DataProvider, phoneStorage, usePreferences, useReminderNavigation } from '@/data/provider';
 import { ThemeScope, useTheme } from '@/theme/use-theme';
+
+import { useGuideRouteGuard } from '@/primitives/parts/use-guide-flow';
 
 void SplashScreen.preventAutoHideAsync();
 
@@ -24,6 +26,7 @@ function openReminder(target: '/' | '/hours') { router.navigate(target); }
 
 function Pages() {
   const { welcomeSeen } = usePreferences();
+  useGuideRouteGuard(usePathname());
   useReminderNavigation(welcomeSeen, openReminder);
   const theme = useTheme();
   const page = { backgroundColor: theme.color.page };

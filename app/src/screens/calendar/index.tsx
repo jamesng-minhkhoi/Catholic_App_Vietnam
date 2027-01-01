@@ -9,6 +9,7 @@ import { MonthBreak } from '@/components/month-break';
 import { AppText } from '@/primitives/app-text';
 import { Stack } from '@/primitives/stack';
 import { PageFrame } from '@/primitives/page-frame';
+import { GuideCoach, useGuideArrival } from '@/primitives/guide-coach';
 import { Press } from '@/primitives/press';
 import { ScrollList } from '@/primitives/scroll-list';
 import { Spinner } from '@/primitives/spinner';
@@ -64,6 +65,7 @@ export default function CalendarScreen() {
   const { invalidDay } = useLocalSearchParams<{ invalidDay?: string }>();
   const { common, calendar, datePicker } = words;
   const grid = useCalendar();
+  useGuideArrival('calendar', useIsFocused());
   const { date, rows } = grid;
   return (
     <PageFrame variant="calendar">
@@ -97,6 +99,7 @@ export default function CalendarScreen() {
             );
           }} />
       )}
+      <GuideCoach scene="calendar" words={words.guide} doneLabel={common.done} />
     </PageFrame>
   );
 }

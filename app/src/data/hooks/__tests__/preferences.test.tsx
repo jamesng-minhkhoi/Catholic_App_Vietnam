@@ -4,6 +4,8 @@ import type { ReactNode } from 'react';
 import { createMemoryStorage } from '../../../services/storage';
 import { DataProvider, useRepositories } from '../../provider';
 import { defaults, usePreferences } from '../use-preferences';
+import { useWelcome } from '../use-welcome';
+import { dispatchGuide, getGuideStep } from '@/primitives/parts/guide-context';
 import { preferencesRepository } from '../../repositories/preferences-repository';
 
 test.each(['', '{', 'null', 'false', '{"language":"fr-FR","welcomeSeen":"true","theme":1,"textStep":999}'])(
@@ -60,4 +62,27 @@ test('a failed skip stays dismissed when the next size change succeeds', async (
   await act(() => result.current.larger());
   expect(result.current).toMatchObject({ welcomeSeen: true, textStep: 1, failed: false });
   expect(await preferencesRepository(storage).load()).toMatchObject({ welcomeSeen: true, textStep: 1 });
+});
+
+
+test.each(['finish', 'skip', 'failed'] as const)('onboarding guide only starts after confirmed save: %s', async mode => {
+  dispatchGuide({ type: 'dismiss' });
+  const storage = createMemoryStorage();
+  if (mode === 'failed') jest.spyOn(storage, 'setItem').mockRejectedValueOnce(new Error());
+  const { result, unmount } = await renderHook(useWelcome, {
+    wrapper: ({ children }) => <DataProvider storage={storage}>{children}</DataProvider>,
+  });
+  try {
+    if (mode === 'skip') await act(async () => { await result.current.skipWelcome(); });
+    else {
+      await act(async () => { await result.current.submit(); });
+      await act(async () => { await result.current.submit(); });
+      await act(async () => { await result.current.submit(); });
+    }
+    expect(getGuideStep()).toBe(mode === 'finish' ? 1 : 0);
+    expect((await preferencesRepository(storage).load()).welcomeSeen).toBe(mode !== 'failed');
+  } finally {
+    dispatchGuide({ type: 'dismiss' });
+    await unmount();
+  }
 });

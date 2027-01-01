@@ -34,12 +34,14 @@ function useSettings(repository: PreferencesRepository) {
         set(next);
       }
       if (current.current === next) fail(false);
+      return true;
     } catch {
       if (skip) {
         current.current = next;
         set(next);
       }
       if (finish || current.current === next) fail(true);
+      return false;
     }
   }
 
