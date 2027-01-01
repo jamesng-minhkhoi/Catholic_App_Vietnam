@@ -3,7 +3,7 @@ import { StyleSheet, View } from 'react-native';
 import Animated, { FadeIn, ReduceMotion } from 'react-native-reanimated';
 import { useTheme } from '@/theme/use-theme';
 import { useGuideFlow } from './parts/use-guide-flow';
-import type { GuideStep } from './parts/guide-state';
+import type { GuideStep } from '@/services/guide-state';
 
 export type GuideHighlightProps = { step: GuideStep; children: ReactNode; fill?: boolean };
 
@@ -28,3 +28,5 @@ const styles = StyleSheet.create({
   outer: { position: 'absolute' },
   inner: { ...StyleSheet.absoluteFill },
 });
+
+export type { GuideStep } from '@/services/guide-state';

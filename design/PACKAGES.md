@@ -13,6 +13,7 @@ Minimal package list for the first release (34 P0 screens, Expo SDK 58, iOS firs
 
 | Package | Version | Exact purpose | Screen or rule | Why `app/package.json` does not cover it | Expo Go or dev build | Licence |
 |---|---|---|---|---|---|---|
+| `expo-iap` | 6.9.0 | Optional one-time consumable tips, approved by James | #12 B, More → Support | Expo SDK 58 has no built-in StoreKit or Play Billing client | Add `expo-iap` config plugin and rebuild native app. Expo Go supports preview only | MIT |
 | `expo-sqlite` | expo install picks it | Local immutable `content.db` (calendar, readings, 73-book Bible, prayers, churches, FTS5 diacritic-folded search) and separate `user.db` (saved, notes, history, preferences) | T1, T2, T3, T4, S1, S3, S4, S5, S7, S8, S9, S11, S12, S14, S15, S16, S17, S19, S20, S21, S22, S24, S25, S26, S28, S29; PRD Sec 6 | No database or local FTS search package is installed | Expo Go (dev build recommended for native FTS and pack verification) | MIT |
 | `expo-maps` | expo install picks it | Native map view (Apple Maps on iOS, Google Maps on Android) with custom Mass-time pill pins, user blue dot, and recenter | S11 (`Bản đồ`), DESIGN.md ("Native parts", Decision 6), PRD S06 | No map view package is installed | Needs development build | MIT |
 | `expo-location` | expo install picks it | On-demand foreground GPS permission and one-shot coordinates when tapping `Gần bạn` or `Về chỗ bạn` (never background tracking) | T4, S5, S11, S12, E4, E5; DESIGN.md ("When something is missing"), PRD S06 | No geolocation or location-permission API is installed | Expo Go (dev build needed for final OS permission strings) | MIT |
@@ -26,6 +27,14 @@ Minimal package list for the first release (34 P0 screens, Expo SDK 58, iOS firs
 | `expo-web-browser` | expo install picks it | Open canonical external source links in SFSafariViewController / Chrome Custom Tabs without losing app state | S23 (`Mở trang nguồn`), S24, PRD S04 and S06 | `expo-linking` exits the app to a full browser | Expo Go | MIT |
 | `@react-native-community/datetimepicker` | expo install picks it | Native iOS and Android date and time pickers for `Chọn ngày` (if native picker is chosen) and reminder / quiet-hours times | S27 (`Chọn ngày`), S18 (`Lời nhắc`), DESIGN.md ("Native parts"), SCREENS.md (`system date picker`) | React Native has no built-in date or time picker | Expo Go (dev build recommended for exact iOS sheet styles) | MIT |
 | `expo-dev-client` | expo install picks it | Run custom Expo development builds required for `expo-maps`, `expo-notifications`, and native iOS/Android verification | All native modules (S11, S18, iOS 26 Liquid Glass), PRD Sec 6 | `app/package.json` only has Expo Go runtime (`expo`) | Needs development build | MIT |
+
+### Support release gate
+
+Default and release builds cannot request payments. No ads, paid features, subscriptions, analytics or external verification service. From `app/`, run `EXPO_PUBLIC_SUPPORT_MODE=preview npm run ios` for a DEV-only simulator preview. Open More → Support Ngày Mới. These VND examples never reach StoreKit.
+
+Only `EXPO_PUBLIC_SUPPORT_MODE=sandbox` in an iOS development build can request a test purchase. Rebuild with the [Expo IAP plugin](https://openiap.dev/docs/setup/framework/expo) and verify the In-App Purchase capability. Use a sandbox tester and confirm the licensed Apple app transaction reports Sandbox. The proposed consumable IDs are `ngaymoi.tip.small`, `ngaymoi.tip.medium` and `ngaymoi.tip.large`. Missing products, Expo Go, unknown environments and Android fail closed. A debug Android build alone cannot establish a Play test account.
+
+Keep live billing disabled pending store agreements, tax and banking setup, confirmed IDs and localized prices, and device tests for cancellation, deferred approval, interrupted purchases, duplicate events and consumable completion. Before enabling production, implement trusted, transaction-specific verification and idempotent recovery across restarts, including server verification for Google Play. Review privacy before transmitting any evidence. This sandbox adapter keeps no persistent ledger and grants no entitlements.
 
 ## Checks
 

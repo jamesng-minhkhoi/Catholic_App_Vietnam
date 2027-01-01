@@ -5,7 +5,7 @@ import { createMemoryStorage } from '../../../services/storage';
 import { DataProvider, useRepositories } from '../../provider';
 import { defaults, usePreferences } from '../use-preferences';
 import { useWelcome } from '../use-welcome';
-import { dispatchGuide, getGuideStep } from '@/primitives/parts/guide-context';
+import { dispatchGuide, getGuideStep } from '@/services/guide-context';
 import { preferencesRepository } from '../../repositories/preferences-repository';
 
 test.each(['', '{', 'null', 'false', '{"language":"fr-FR","welcomeSeen":"true","theme":1,"textStep":999}'])(

@@ -11,7 +11,7 @@ import { ScrollList } from '@/primitives/scroll-list';
 
 export default function MoreScreen() {
   useGuideTabFocus('/more', useIsFocused());
-  const { more } = useWords();
+  const { more, support } = useWords();
   return <PageFrame>
     <ScrollList variant="reading" data={[more.title]} renderItem={title => <Stack gap="s20">
       <AppText type="title" role="header">{title}</AppText>
@@ -28,6 +28,9 @@ export default function MoreScreen() {
       <Group>
         <Row label={more.sources} icon="info" divider onPress={() => router.push('/sources')} />
         <Row label={more.feedback} icon="feedback" onPress={() => router.push('/feedback')} />
+      </Group>
+      <Group>
+        <Row label={support.title} onPress={() => router.push('/support')} />
       </Group>
     </Stack>} />
   </PageFrame>;

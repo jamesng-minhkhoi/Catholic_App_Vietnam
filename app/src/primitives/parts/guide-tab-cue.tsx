@@ -2,7 +2,7 @@ import { Platform, StyleSheet, View, useWindowDimensions } from 'react-native';
 import { useTheme } from '@/theme/use-theme';
 import { Icon } from '../icon';
 import { useLargeText } from './use-large-text';
-import type { GuideStep } from './guide-state';
+import type { GuideStep } from '@/services/guide-state';
 
 // Guide panel points toward the corresponding slot of the five-item phone tab bar.
 // Larger layouts use the explicit instruction rather than a guessed native tab position.

@@ -4,7 +4,7 @@ import { usePreferences } from '@/data/hooks/use-preferences';
 import { useReadingPart } from '@/data/hooks/use-reading';
 import { useReadingBookmark } from '@/data/hooks/use-saved';
 import { useWords } from '@/i18n/use-words';
-import { TopBar } from '@/components/top-bar';
+import { TopBar, type TopBarAction } from '@/components/top-bar';
 import { ChipRow } from '@/components/chip-row';
 import { ReadingText } from '@/components/reading-text';
 import { Group } from '@/primitives/group';
@@ -23,6 +23,10 @@ function back() {
   else router.replace('/');
 }
 
+function guideFontAction(label: string, glyph: string, onPress: () => void): TopBarAction[] {
+  return [{ key: 'font', label, icon: 'text-size', glyph, onPress, guideStep: 2 }];
+}
+
 export default function ReadingsScreen() {
   const { date, part: initial } = useLocalSearchParams<{ date: string; part?: string }>();
   const { textStep } = usePreferences();
@@ -34,12 +38,15 @@ export default function ReadingsScreen() {
   const goBack = { insetByParent: true, backLabel: common.back, backGuideStep: 4 as const, onBack: () => {
     if (flow.step === 4) { flow.complete('back'); router.dismissTo('/'); } else { if (flow.step === 2) flow.dismiss(); back(); }
   } };
+  const openFont = () => { flow.complete('font'); router.push('/text-settings'); };
+  const guideNeedsReaderControls = flow.step === 2 || flow.step === 4;
   if (!part || !data) return (
     <PageFrame variant="reading">
       {status === 'loading' ? <><TopBar {...goBack} /><Spinner /></> : (
-        <Stack padY="s20">
-          <Empty icon="book-open" title={reading.readingNotFound} actionLabel={common.back} onAction={goBack.onBack} />
-        </Stack>
+        <>
+          {guideNeedsReaderControls && <TopBar {...goBack} actions={flow.step === 2 ? guideFontAction(textSize.title, e1.previewGlyph, openFont) : undefined} />}
+          <Stack padY="s20"><Empty icon="book-open" title={reading.readingNotFound} actionLabel={guideNeedsReaderControls ? undefined : common.back} onAction={goBack.onBack} /></Stack>
+        </>
       )}
       <GuideCoach scene="reading" words={guide} doneLabel={common.done} />
     </PageFrame>
@@ -52,7 +59,7 @@ export default function ReadingsScreen() {
     } });
   }
   const bar = (
-      <TopBar {...goBack} reader={{ fontLabel: textSize.title, fontGlyph: e1.previewGlyph, fontGuideStep: 2, onFont: () => { flow.complete('font'); router.push('/text-settings'); },
+      <TopBar {...goBack} reader={{ fontLabel: textSize.title, fontGlyph: e1.previewGlyph, fontGuideStep: 2, onFont: openFont,
         saveLabel: common.save, savedLabel: common.saved, selected: bookmark.selected, disabled: bookmark.disabled, onSave: bookmark.toggle }} />
   );
   return (
