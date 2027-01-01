@@ -1,12 +1,8 @@
 import { useContext, useEffect, useState, type ReactNode } from 'react';
-import { View } from 'react-native';
 import Animated, { useSharedValue, useAnimatedStyle, withDelay } from 'react-native-reanimated';
 import { motion, tokenTiming, useReducedMotionSafe } from '@/theme/motion';
 import { useTheme } from '@/theme/use-theme';
-import { AppText } from '../app-text';
-import { GlassSurface } from '../glass-surface';
 import { TextScaleContext } from './text-scale-context';
-import { Icon } from '../icon';
 
 export function useDemo() {
   const reduced = useReducedMotionSafe();
@@ -29,18 +25,6 @@ export function useDemo() {
 }
 
 type Content = { children: ReactNode };
-export function Illustration({ children, label, list }: Content & { label: string; list?: boolean }) {
-  const { gap, space } = useTheme();
-  return (
-    <View accessible accessibilityRole="image" accessibilityLabel={label}>
-      <View accessibilityElementsHidden importantForAccessibility="no-hide-descendants" pointerEvents="none"
-        style={list && { paddingVertical: space.s16, paddingHorizontal: gap.row }}>
-        {children}
-      </View>
-    </View>
-  );
-}
-
 export function Reveal({ shown, row, children }: Content & { shown: boolean; row?: number }) {
   const { space } = useTheme();
   const reduced = useReducedMotionSafe();
@@ -53,33 +37,6 @@ export function Reveal({ shown, row, children }: Content & { shown: boolean; row
     opacity: progress.get(), transform: [{ translateY: distance * (1 - progress.get()) }],
   }));
   return <Animated.View style={[row !== undefined && { marginHorizontal: space.s2 }, !reduced && reveal]}>{children}</Animated.View>;
-}
-
-export function ReaderPanel({ reading, label, title, children }: Content & { reading: ReactNode; label: string; title: string }) {
-  const { gap, space, color, radius } = useTheme();
-  const inset = space.s12 + 1;
-  return (
-    <View style={{ flexGrow: 1, justifyContent: 'space-between', paddingTop: space.s24, paddingBottom: inset, gap: space.s8 }}>
-      <View style={{ paddingHorizontal: space.s16, gap: space.s8 }}>
-        <AppText type="small" tone="textQuiet">{label}</AppText>
-        {reading}
-      </View>
-      <View style={{ marginHorizontal: gap.groupTight }}>
-        <GlassSurface variant="welcome" radius="havenSheet">
-          <View style={{ padding: inset, gap: gap.groupTight }}>
-            <View style={{ flexDirection: 'row', gap: gap.groupTight, alignItems: 'center' }}>
-              <View style={{ width: space.s32, height: space.s32, backgroundColor: color.glassControlLight,
-                borderRadius: radius.circle, alignItems: 'center', justifyContent: 'center' }}>
-                <Icon name="close" size="iconFactChip" />
-              </View>
-              <View style={{ flex: 1 }}><AppText type="label">{title}</AppText></View>
-            </View>
-            {children}
-          </View>
-        </GlassSurface>
-      </View>
-    </View>
-  );
 }
 
 export function PreviewReading({ large, text }: { large: boolean; text: string }) {

@@ -5,9 +5,21 @@ export const tokens = {
       "light": "#111010",
       "dark": "#111010"
     },
+    "havenPhone": {
+      "light": "#0B0B0C",
+      "dark": "#0B0B0C"
+    },
+    "havenPhoneRim": {
+      "light": "#FFFFFF47",
+      "dark": "#FFFFFF47"
+    },
+    "havenSkip": {
+      "light": "#22181680",
+      "dark": "#22181680"
+    },
     "havenDot": {
-      "light": "#ffffff40",
-      "dark": "#ffffff40"
+      "light": "#ffffff61",
+      "dark": "#ffffff61"
     },
     "havenRail": {
       "light": "#4a4a4e",
@@ -417,6 +429,11 @@ export const tokens = {
     "havenFrame": 25,
     "havenPanel": 19,
     "havenSheet": 22,
+    "havenPhone": 46,
+    "havenPhoneInner": 41,
+    "havenCalendarGlass": 24,
+    "havenReaderGlass": 30,
+    "havenChurchGlass": 26,
     "group": 20,
     "photo": 20,
     "sheet": 28,
@@ -436,8 +453,43 @@ export const tokens = {
     "opacity": 0.75,
     "top": 53,
     "bottom": 28,
-    "side": 23,
+    "side": 20,
     "height": 844,
+    "sampleVestment": "white",
+    "width": 390,
+    "phoneWidth": 286,
+    "phoneBorder": 5,
+    "phoneViewport": 600,
+    "phoneScale": 0.7077,
+    "phoneTopGap": 85,
+    "phoneMinGap": 24,
+    "phoneLargeGap": 36,
+    "sceneHeight": 412,
+    "glassInset": 14,
+    "glassOffsets": [
+      281,
+      264,
+      142
+    ],
+    "glassHeights": [
+      112,
+      140,
+      92
+    ],
+    "fadeOffsets": [
+      368,
+      368,
+      380
+    ],
+    "sampleGap": 14,
+    "dotTopGap": 12,
+    "ctaGap": 16,
+    "heroCopyGap": 6,
+    "scrimTop": 243,
+    "scrimBottom": 284,
+    "phoneFade": 42,
+    "phoneFoot": 64,
+    "fontScaleLarge": 1.5,
     "demoTop": 207,
     "demo": 330,
     "churches": 270,
@@ -609,12 +661,12 @@ export const tokens = {
   "gradient": {
     "havenGlassDark": {
       "colors": [
-        "#ffffff29",
+        "#222224a8",
         "#222224c2"
       ],
       "locations": [
         0,
-        0.75
+        1
       ],
       "start": {
         "x": 0.25,
@@ -627,8 +679,8 @@ export const tokens = {
     },
     "havenGlassLight": {
       "colors": [
-        "#ffffffb8",
-        "#ffffffa6"
+        "#ffffffd9",
+        "#ffffffd1"
       ],
       "locations": [
         0,
@@ -654,6 +706,132 @@ export const tokens = {
         0,
         0.29,
         0.58,
+        1
+      ],
+      "start": {
+        "x": 0.5,
+        "y": 0
+      },
+      "end": {
+        "x": 0.5,
+        "y": 1
+      }
+    },
+    "havenV5Top1": {
+      "colors": [
+        "#2c0e0870",
+        "#2c0e0899",
+        "#2c0e0899",
+        "#2c0e0800"
+      ],
+      "locations": [
+        0,
+        0.6172839506172839,
+        0.7860082304526749,
+        1
+      ],
+      "start": {
+        "x": 0.5,
+        "y": 0
+      },
+      "end": {
+        "x": 0.5,
+        "y": 1
+      }
+    },
+    "havenV5Bottom1": {
+      "colors": [
+        "#12080500",
+        "#120805a8",
+        "#120805db"
+      ],
+      "locations": [
+        0,
+        0.5140845070422535,
+        1
+      ],
+      "start": {
+        "x": 0.5,
+        "y": 0
+      },
+      "end": {
+        "x": 0.5,
+        "y": 1
+      }
+    },
+    "havenV5Top2": {
+      "colors": [
+        "#2c0e0870",
+        "#2c0e089e",
+        "#2c0e08a3",
+        "#2c0e0800"
+      ],
+      "locations": [
+        0,
+        0.6172839506172839,
+        0.7860082304526749,
+        1
+      ],
+      "start": {
+        "x": 0.5,
+        "y": 0
+      },
+      "end": {
+        "x": 0.5,
+        "y": 1
+      }
+    },
+    "havenV5Bottom2": {
+      "colors": [
+        "#12080500",
+        "#120805bd",
+        "#120805db"
+      ],
+      "locations": [
+        0,
+        0.5140845070422535,
+        1
+      ],
+      "start": {
+        "x": 0.5,
+        "y": 0
+      },
+      "end": {
+        "x": 0.5,
+        "y": 1
+      }
+    },
+    "havenV5Top3": {
+      "colors": [
+        "#2c0e0833",
+        "#2c0e0870",
+        "#2c0e087a",
+        "#2c0e0800"
+      ],
+      "locations": [
+        0,
+        0.6172839506172839,
+        0.7860082304526749,
+        1
+      ],
+      "start": {
+        "x": 0.5,
+        "y": 0
+      },
+      "end": {
+        "x": 0.5,
+        "y": 1
+      }
+    },
+    "havenV5Bottom3": {
+      "colors": [
+        "#12080500",
+        "#120805c7",
+        "#120805db"
+      ],
+      "locations": [
+        0,
+        0.5140845070422535,
         1
       ],
       "start": {
@@ -1171,6 +1349,16 @@ export const tokens = {
         "spread": 1,
         "color": "#ffffff28",
         "inset": true
+      }
+    ],
+    "havenPhone": [
+      {
+        "x": 0,
+        "y": 24,
+        "blur": 60,
+        "spread": 0,
+        "color": "#0A020099",
+        "inset": false
       }
     ],
     "havenArrow": [
