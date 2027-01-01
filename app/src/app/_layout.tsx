@@ -20,7 +20,7 @@ const fullScreens = ['hours/[date]/[office]'];
 // Every page is named here: a page left out stays open to readers who have not seen the welcome page.
 const pushed = ['bible/[book]/index', 'bible/[book]/[chapter]', 'church/[id]/index', 'churches/map', 'day/[date]', 'dev-parts', 'feasts',
   'feedback', 'hours/index', 'prayers/index', 'prayers/[id]', 'readings/[date]', 'saved', 'settings/index', 'settings/[choice]',
-  'settings/data', 'settings/downloads', 'settings/reminders', 'sources'];
+  'settings/data', 'settings/downloads', 'settings/reminders', 'sources', 'support'];
 
 function openReminder(target: '/' | '/hours') { router.navigate(target); }
 

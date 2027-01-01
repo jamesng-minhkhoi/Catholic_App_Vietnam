@@ -7,7 +7,7 @@ import { GuidePanel } from './guide-panel';
 import { GuideTabCue } from './parts/guide-tab-cue';
 import { useGuideFlow } from './parts/use-guide-flow';
 import { useLargeText } from './parts/use-large-text';
-import { GUIDE_ACTIONS, type GuideAction, type GuideStep } from './parts/guide-state';
+import { GUIDE_ACTIONS, type GuideAction, type GuideStep } from '@/services/guide-state';
 
 export { useGuideFlow, useGuideArrival, useGuideTabFocus } from './parts/use-guide-flow';
 

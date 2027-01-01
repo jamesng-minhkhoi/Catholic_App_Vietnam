@@ -38,6 +38,8 @@ jest.mock('react-native-reanimated', () => {
     default: Animated,
     ...Animated,
     Easing: { bezier: () => (value: number) => value, inOut: () => (value: number) => value, ease: (value: number) => value },
+    FadeIn: { duration: () => ({ reduceMotion: () => undefined }) },
+    ReduceMotion: { System: 'system' },
     cancelAnimation: jest.fn(),
     useEvent: jest.fn(),
     useAnimatedStyle: (read: () => object) => read(),
@@ -98,3 +100,5 @@ jest.mock('expo-brightness', () => ({
 }));
 
 export { createMemoryStorage } from '../../services/storage';
+
+export { dispatchGuide, getGuideStep } from '../../services/guide-context';

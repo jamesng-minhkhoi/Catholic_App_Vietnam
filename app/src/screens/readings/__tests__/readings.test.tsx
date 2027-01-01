@@ -1,4 +1,4 @@
-import { StyleSheet, expect, fireEvent, jest, nav, offline, params, press, render, screen, test } from '@/data/hooks/day-test-utils';
+import { StyleSheet, act, dispatchGuide, getGuideStep, expect, fireEvent, jest, nav, offline, params, press, render, screen, test } from '@/data/hooks/day-test-utils';
 import { createSampleRepositories, DataProvider } from '@/data/hooks';
 import ReadingsScreen from '../index';
 
@@ -63,4 +63,28 @@ test('bookmark survives reopening and a failed removal keeps it saved', async ()
   await press('đã lưu');
   expect(screen.getByText('Không thực hiện được, thử lại')).toBeOnTheScreen();
   expect(screen.getByRole('button', { name: 'đã lưu' })).toBeOnTheScreen();
+});
+
+test('guide remains actionable when today has no reading', async () => {
+  params.mockReturnValue({ date: '2028-06-15' });
+  const dismissTo = jest.fn();
+  Object.assign(nav, { dismissTo });
+  dispatchGuide({ type: 'start' });
+  dispatchGuide({ type: 'complete', action: 'read' });
+  let rendered = false;
+  try {
+    await render(<DataProvider><ReadingsScreen /></DataProvider>);
+    rendered = true;
+    expect(screen.getByText('Không tìm thấy bài đọc cho ngày này')).toBeOnTheScreen();
+    await press('Chữ và màu trang');
+    expect(nav.push).toHaveBeenCalledWith('/text-settings');
+    expect(getGuideStep()).toBe(3);
+    await act(() => dispatchGuide({ type: 'complete', action: 'larger' }));
+    await press('Quay lại');
+    expect(getGuideStep()).toBe(5);
+    expect(dismissTo).toHaveBeenCalledWith('/');
+  } finally {
+    if (rendered) await screen.unmount();
+    dispatchGuide({ type: 'dismiss' });
+  }
 });

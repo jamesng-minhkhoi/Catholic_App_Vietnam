@@ -27,6 +27,7 @@
       "expo-router",
       "expo-image",
       "expo-font",
+      "expo-iap",
       "expo-status-bar",
       "expo-localization",
       "@react-native-community/datetimepicker",
