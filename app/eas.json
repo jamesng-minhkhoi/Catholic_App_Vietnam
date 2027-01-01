@@ -28,6 +28,10 @@
   },
   "submit": {
     "beta": {
+      "ios": {
+        "ascAppId": "6854687852",
+        "appleTeamId": "AL9W4G34UW"
+      },
       "android": {
         "track": "internal",
         "releaseStatus": "draft"
