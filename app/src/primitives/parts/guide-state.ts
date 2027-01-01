@@ -14,7 +14,8 @@ export function guideReducer(step: GuideStep, event: GuideEvent): GuideStep {
 
 export function guideRouteMatches(step: GuideStep, pathname: string): boolean {
   if (step === 0) return true;
-  if (step === 1 || step === 5) return pathname === '/';
+  if (step === 1) return pathname === '/' || pathname === '/welcome';
+  if (step === 5) return pathname === '/';
   if (step === 2 || step === 4) return pathname.startsWith('/readings/');
   if (step === 3) return pathname === '/text-settings';
   if (step === 6) return pathname === '/calendar';

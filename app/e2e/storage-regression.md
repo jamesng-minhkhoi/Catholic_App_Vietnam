@@ -1,0 +1,3 @@
+# SQLite lazy-bundle regression
+
+On a dedicated Expo Go iOS simulator, use a worktree whose `node_modules` resolves to the primary checkout. Cold-launch the app, complete welcome (not Skip), then open today's sample reading and the real text-size sheet. Increase text size and confirm there is no save error. Terminate and reopen the same app/experience, confirm welcome does not reappear and the larger reader text persists. The Metro log should show `src/services/sqlite-storage.ts` as a project-local lazy bundle; the native module is still `expo-sqlite/kv-store`. A release device and Android require separate verification. No production or user data is used.

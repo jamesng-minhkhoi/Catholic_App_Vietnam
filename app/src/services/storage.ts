@@ -40,15 +40,15 @@ export function createMemoryStorage(initial?: Readonly<Record<string, string>>):
 
 export const phoneStorage: Storage = {
   async getItem(key) {
-    return (await import('expo-sqlite/kv-store')).default.getItem(key);
+    return (await import('./sqlite-storage')).default.getItem(key);
   },
   async setItem(key, value) {
-    return (await import('expo-sqlite/kv-store')).default.setItem(key, value);
+    return (await import('./sqlite-storage')).default.setItem(key, value);
   },
   async setItems(entries) {
-    await (await import('expo-sqlite/kv-store')).default.multiSet(entries);
+    await (await import('./sqlite-storage')).default.multiSet(entries);
   },
   async removeItem(key) {
-    return (await import('expo-sqlite/kv-store')).default.removeItem(key);
+    return (await import('./sqlite-storage')).default.removeItem(key);
   },
 };

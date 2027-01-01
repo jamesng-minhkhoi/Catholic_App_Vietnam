@@ -1,5 +1,5 @@
 const { unwrap, propertyKey } = require('../lib/ast');
-const { isInFolders, withoutExt } = require('../lib/paths');
+const { norm, isInFolders, withoutExt } = require('../lib/paths');
 
 const FIXED_TEXT_FILES = new Set(['today-mark', 'tab-bar']);
 
@@ -12,7 +12,7 @@ const isPlainTrue = (node) => {
 module.exports = {
   meta: {
     type: 'problem',
-    docs: { description: 'Ban fixed text scaling except in TodayMark and TabBar' },
+    docs: { description: 'Restrict fixed text scaling and Haven illustration and heading limits' },
     schema: [],
   },
   create(context) {
@@ -40,6 +40,8 @@ module.exports = {
       },
       Property(node) {
         const name = propertyKey(node);
+        if (name === 'maxFontSizeMultiplier' && /(?:^|\/)src\/primitives\/welcome-frame\.tsx$/.test(norm(filename))
+          && [1, 2].includes(node.value.value)) return;
         if (name === 'maxFontSizeMultiplier') {
           report(node, name);
           return;

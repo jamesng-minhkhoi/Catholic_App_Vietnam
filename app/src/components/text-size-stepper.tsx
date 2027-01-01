@@ -7,6 +7,8 @@ import { GuideHighlight } from '@/primitives/guide-highlight';
 export type TextSizeStepperVariant = 'light' | 'dark';
 
 export type TextSizeStepperProps = {
+  guideSmaller?: boolean;
+  preview?: 'rest' | 'pressed';
   glyph: string;
   smallerLabel: string;
   largerLabel: string;
@@ -15,11 +17,23 @@ export type TextSizeStepperProps = {
   smallerDisabled?: boolean;
   largerDisabled?: boolean;
   variant?: TextSizeStepperVariant;
-  guideSmaller?: boolean;
 };
 
+function glyphTone(disabled?: boolean, preview?: string) {
+  return !preview && disabled ? 'textQuiet' : 'text';
+}
+
+function guideSteps(preview: string | undefined, guideSmaller: boolean) {
+  return { smaller: !preview && guideSmaller ? 3 : 0, larger: !preview && !guideSmaller ? 3 : 0 } as const;
+}
+
+function divider(variant: TextSizeStepperVariant, preview?: string) {
+  if (preview) return { background: 'havenDivider', width: 'havenRule', height: 'iconTab' } as const;
+  return { background: variant === 'dark' ? 'glassDividerDark' : 'timelineLine', width: 'timelineLine', height: 'iconLarge' } as const;
+}
+
 export function TextSizeStepper({
-  glyph,
+  glyph, preview, guideSmaller = false,
   smallerLabel,
   largerLabel,
   onSmaller,
@@ -27,28 +41,28 @@ export function TextSizeStepper({
   smallerDisabled,
   largerDisabled,
   variant = 'light',
-  guideSmaller = false,
 }: TextSizeStepperProps) {
+  const steps = guideSteps(preview, guideSmaller);
   return (
     <ThemeScope mode={variant === 'dark' ? 'dark' : 'light'}>
       <Box
         radius="pill"
         background={variant === 'dark' ? 'glassStepperDark' : 'glassControlLight'}
-        minHeight="textSizeStepper"
+        minHeight={preview ? 'touchMin' : 'textSizeStepper'}
         direction="row"
         align="center"
       >
-        <GuideHighlight step={guideSmaller ? 3 : 0} fill><Press label={smallerLabel} disabled={smallerDisabled} onPress={onSmaller} fill>
-          <AppText type="body" tone={smallerDisabled ? 'textQuiet' : 'text'}>{glyph}</AppText>
-        </Press></GuideHighlight>
-        <Box
-          background={variant === 'dark' ? 'glassDividerDark' : 'timelineLine'}
-          width="timelineLine"
-          height="iconLarge"
-        />
-        <GuideHighlight step={guideSmaller ? 0 : 3} fill><Press label={largerLabel} disabled={largerDisabled} onPress={onLarger} fill>
-          <AppText type="textSizeLargeGlyph" tone={largerDisabled ? 'textQuiet' : 'text'}>{glyph}</AppText>
-        </Press></GuideHighlight>
+        <GuideHighlight step={steps.smaller} fill>
+          <Press preview={preview && 'rest'} label={smallerLabel} disabled={smallerDisabled} onPress={onSmaller} fill>
+            <AppText type="body" tone={glyphTone(smallerDisabled, preview)}>{glyph}</AppText>
+          </Press>
+        </GuideHighlight>
+        <Box {...divider(variant, preview)} />
+        <GuideHighlight step={steps.larger} fill>
+          <Press preview={preview} label={largerLabel} disabled={largerDisabled} onPress={onLarger} fill>
+            <AppText type={preview ? 'havenGlyph' : 'textSizeLargeGlyph'} tone={glyphTone(largerDisabled, preview)}>{glyph}</AppText>
+          </Press>
+        </GuideHighlight>
       </Box>
     </ThemeScope>
   );

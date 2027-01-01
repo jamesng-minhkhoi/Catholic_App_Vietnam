@@ -28,6 +28,8 @@ Status: locked by James on 31 December 2026. `../DESIGN.md` wins over this file.
 
 ## Pictures
 
+- `app/assets/photos/chartres-lancets.webp`: photographic crop of the five north transept lancets, Chartres Cathedral (bay 121, c. 1230). Photo: Urban, 18 June 2006; dedicated to the public domain by its author. [Original file and licence](https://commons.wikimedia.org/wiki/File:Chartres2006_030.jpg); [historic monument record](https://pop.culture.gouv.fr/notice/palissy/IM28000460). Checked 1 January 2027. Decorative only, hidden from assistive technology. Vietnamese description: “Năm ô cửa kính màu Nhà thờ Đức Bà Chartres”.
+
 | For | How many | Master size (px) | Notes |
 |---|---|---|---|
 | Hôm nay | One wide photo per season, 6 to start | 1600 × 1800 | Church in Vietnam, calm sky for the words |
