@@ -88,6 +88,16 @@ jobs:
           test -f "$apk"
           sha256sum "$apk" | tee qa-results/apk-sha256.txt
           adb install "$apk"
+          # Fresh install is already clean. Let PackageManager and emulator transport settle
+          # before Maestro opens its driver; avoid its prior offline during pm clear.
+          adb shell pm path com.doclap.ngaymoi
+          for n in $(seq 1 6); do
+            test "$(adb get-state)" = device
+            adb shell getprop sys.boot_completed | grep -q 1
+            sleep 5
+          done
+          adb shell am start -W -a android.intent.action.MAIN -c android.intent.category.LAUNCHER -p com.doclap.ngaymoi
+          adb shell pidof com.doclap.ngaymoi
       - name: Run real native Guide and Haven restart flow
         run: |
           maestro --version

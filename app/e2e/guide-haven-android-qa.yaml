@@ -1,7 +1,7 @@
 appId: com.doclap.ngaymoi
 ---
 - launchApp:
-    clearState: true
+    clearState: false
 - extendedWaitUntil:
     visible: "Tiếp tục"
     timeout: 30000
