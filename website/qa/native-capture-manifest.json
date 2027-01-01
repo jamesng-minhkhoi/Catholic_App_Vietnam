@@ -1,0 +1,47 @@
+[
+  {
+    "screen": "today",
+    "source_sha256": "3277ca534b1f72a3edebf2fc8df1ee9e979dfe5a9bc0f82c630fe1d4f9f0ab2b",
+    "source_size": [
+      1170,
+      2532
+    ],
+    "capture": "iOS Simulator, iPhone 16e, beta QA fixture; no mock UI"
+  },
+  {
+    "screen": "calendar",
+    "source_sha256": "95b2f98ae392d30de5c141bd8035ffa9a4be315e51edeee83e1c81e7b64fc92c",
+    "source_size": [
+      1170,
+      2532
+    ],
+    "capture": "iOS Simulator, iPhone 16e, beta QA fixture; no mock UI"
+  },
+  {
+    "screen": "bible-library",
+    "source_sha256": "0bc7a92e7bd042600181b117e2acbe84e6595803534bde51982d8e28acaac0e8",
+    "source_size": [
+      1170,
+      2532
+    ],
+    "capture": "iOS Simulator, iPhone 16e, beta QA fixture; no mock UI"
+  },
+  {
+    "screen": "churches",
+    "source_sha256": "f824b2c7ee52e986dfd632a6e84ce4bcda977832078c731e2ac927b77c359a69",
+    "source_size": [
+      1170,
+      2532
+    ],
+    "capture": "iOS Simulator, iPhone 16e, beta QA fixture; no mock UI"
+  },
+  {
+    "screen": "reminders",
+    "source_sha256": "d5d659baeb516c52de3eeb0367ae763a4d0ee5ea67ba4894bd75ea083c134b30",
+    "source_size": [
+      1170,
+      2532
+    ],
+    "capture": "iOS Simulator, iPhone 16e, beta QA fixture; no mock UI"
+  }
+]
