@@ -37,8 +37,9 @@ function typeFor(variant: ButtonVariant): TypeName {
   return 'button';
 }
 
-function toneFor(variant: ButtonVariant): ColorName {
-  if (variant === 'main' || variant === 'welcome') return 'onRed';
+function toneFor(variant: ButtonVariant, theme: Theme): ColorName {
+  // Owner-approved primary CTA: existing white text tokens in both themes.
+  if (variant === 'main' || variant === 'welcome') return theme.dark ? 'text' : 'onRed';
   if (variant === 'onBlack') return 'buttonOnBlackText';
   return 'text';
 }
@@ -81,7 +82,7 @@ function spokenLabelFor(label: string, busy?: boolean, busyLabel?: string): stri
 
 function lookFor(variant: ButtonVariant, disabled: boolean, pressed: boolean, busy: boolean | undefined, theme: Theme) {
   return {
-    tone: disabled ? ('textQuiet' as ColorName) : toneFor(variant),
+    tone: disabled ? ('textQuiet' as ColorName) : toneFor(variant, theme),
     gradient: disabled ? null : gradientFor(variant, pressed && !busy, theme),
     background: backgroundFor(variant, disabled, theme),
     shadow: disabled ? null : shadowFor(variant, pressed, theme),

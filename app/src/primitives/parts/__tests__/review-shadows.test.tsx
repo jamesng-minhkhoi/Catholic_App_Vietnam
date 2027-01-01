@@ -47,11 +47,11 @@ function shadowStyle(node: ReturnType<typeof screen.getByRole>): ViewStyle | und
 }
 
 describe('main button fill', () => {
-  test('is the solid light red in dark mode, under near-black words', async () => {
+  test('is the solid light red in dark mode, under white words', async () => {
     await render(<ThemeScope mode="dark"><Button label="Gui" /></ThemeScope>);
     const { dark } = tokens.color.red;
     expect(screen.getByTestId('linear-gradient', { includeHiddenElements: true }).props.colors).toEqual([dark, dark]);
-    expect(StyleSheet.flatten(screen.getByText('Gui').props.style).color).toBe(tokens.color.onRed.dark);
+    expect(StyleSheet.flatten(screen.getByText('Gui').props.style).color).toBe(tokens.color.text.dark);
   });
 
   test('keeps the approved two-step red in light mode', async () => {
