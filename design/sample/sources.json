@@ -109,6 +109,21 @@
       "lastCheckedLabelVi": "31.12",
       "statementVi": "Nội dung mẫu: Phông chữ Hanken Grotesk 400 và 500 đi kèm trong ứng dụng.",
       "url": "https://fonts.google.com/specimen/Hanken+Grotesk"
+    },
+    {
+      "id": "source-font-source-serif-4",
+      "sample": true,
+      "group": "media_and_type",
+      "titleVi": "Phông chữ",
+      "editionVi": "Source Serif 4",
+      "rightsholderVi": "The Source Serif 4 Project Authors",
+      "rightsStatusVi": "SIL Open Font License 1.1",
+      "rightsCleared": true,
+      "copyAllowed": false,
+      "lastChecked": "2027-01-02",
+      "lastCheckedLabelVi": "02.01",
+      "statementVi": "Phông chữ Source Serif 4 400 và 500 đi kèm trong ứng dụng; giấy phép SIL OFL 1.1.",
+      "url": "https://github.com/adobe-fonts/source-serif"
     }
   ]
 }

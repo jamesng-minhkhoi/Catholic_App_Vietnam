@@ -645,7 +645,7 @@ Scope: the 34 P0 screens in the table above. S6 (Mân Côi) and the 6 P1 screens
 - Route: `/sources` (push).
 - Board / picture: `design/source/S24.html`, `design/ref/S24.png`.
 - Shared components: `RoundButton` (back), `Row` (source links under `Nội dung`, `Hình và chữ`, and `Báo lỗi nội dung`).
-- Data needed: Source registry (`sources`), painting/photo credits (`design/assets/credits.json`), font licence (`Hanken Grotesk`).
+- Data needed: Source registry (`sources`), painting/photo credits (`design/assets/credits.json`), font licences (`Hanken Grotesk`, `Source Serif 4`).
 - Links out and back: `Kinh Thánh`, `Bài đọc và lịch`, `Kinh nguyện, Giờ Kinh`, `Giờ lễ`, `Tranh và ảnh`, `Phông chữ` -> opens `/source/[id]` (S23 sheet) or credits detail (Needs James for multi-item lists); `Báo lỗi nội dung` -> `/feedback` (S30). Back: edge swipe, back `RoundButton`, Android back -> returns to `/(more)` (T5).
 - States:
   - First use or empty: default source list (`design/ref/S24.png`).

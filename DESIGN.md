@@ -45,7 +45,7 @@ James's rule: not every screen shares one palette, and dark suits some of them.
 
 ## Type
 
-Hanken Grotesk. Regular everywhere, medium on buttons, never bold. The system tab bar keeps Apple's font.
+Typography revision approved by James on 2 January 2027: Source Serif 4 on `title`, `name`, `section`, `reading`, `dropCap`, and `cardTitle` (editorial headings and long reading); Hanken Grotesk on every other existing role, including body, labels, numbers, buttons, search and controls. Use the existing font sizes, line heights and tracking. Regular for reading and titles, medium for buttons, never bold. The system tab bar keeps Apple's font. This is a typography-only revision; no new components, layouts, colours, or variants.
 
 | Use | Size / line |
 |---|---|
