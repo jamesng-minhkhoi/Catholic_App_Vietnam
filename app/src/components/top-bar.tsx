@@ -6,7 +6,7 @@ import { SearchField, type SearchFieldVariant } from '@/primitives/search-field'
 import { SoftEdge } from '@/primitives/soft-edge';
 import { Stack } from '@/primitives/stack';
 import { GuideHighlight } from '@/primitives/guide-highlight';
-import type { GuideStep } from '@/primitives/parts/guide-state';
+import type { GuideStep } from '@/primitives/guide-highlight';
 
 export type TopBarAction = {
   key: string;

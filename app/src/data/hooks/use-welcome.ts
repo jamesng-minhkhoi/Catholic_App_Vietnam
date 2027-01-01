@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState } from 'react';
 import { onBack } from '../../services/back';
 import { usePreferences } from './use-preferences';
-import { dispatchGuide } from '@/primitives/parts/guide-context';
+import { dispatchGuide } from '@/services/guide-context';
 
 export function useWelcome() {
   const { update, failed, language, ready } = usePreferences();

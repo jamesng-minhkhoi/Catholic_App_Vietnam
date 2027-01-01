@@ -1,6 +1,6 @@
 import { useEffect, useMemo, useSyncExternalStore } from 'react';
-import { guideRouteMatches, isWrongGuideTab, type GuideAction } from './guide-state';
-import { dispatchGuide, getGuideStep, subscribeGuide } from './guide-context';
+import { guideRouteMatches, isWrongGuideTab, type GuideAction } from '@/services/guide-state';
+import { dispatchGuide, getGuideStep, subscribeGuide } from '@/services/guide-context';
 
 export function useGuideFlow() {
   const step = useSyncExternalStore(subscribeGuide, getGuideStep, getGuideStep);
