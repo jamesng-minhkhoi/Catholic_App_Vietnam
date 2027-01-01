@@ -66,7 +66,7 @@ export default function RootLayout() {
   });
 
   if (!loaded && !error) return null;
-  return <DataProvider storage={phoneStorage}><ReadyPages /></DataProvider>;
+  return <DataProvider storage={phoneStorage} churchPreview><ReadyPages /></DataProvider>;
 }
 
 function ReadyPages() {

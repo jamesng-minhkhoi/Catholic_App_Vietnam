@@ -1,12 +1,12 @@
 export type ChurchCoordinates = {
   readonly lat: number;
   readonly lng: number;
-  readonly sample: true;
+  readonly sample: boolean;
 };
 
 export type ChurchPlace = {
   readonly id: string;
-  readonly sample: true;
+  readonly sample: boolean;
   readonly nameVi: string;
   readonly parentVi: string | null;
   readonly legacyAliases: readonly string[];
@@ -15,14 +15,14 @@ export type ChurchPlace = {
 
 export type ChurchSchedule = {
   readonly id: string;
-  readonly sample: true;
+  readonly sample: boolean;
   readonly groupVi: string;
   readonly times: readonly string[];
 };
 
 export type Church = {
   readonly id: string;
-  readonly sample: true;
+  readonly sample: boolean;
   readonly timesAreSample?: boolean;
   readonly testCase?: string;
   readonly nameVi: string;
@@ -34,8 +34,10 @@ export type Church = {
   readonly phone: string | null;
   readonly photoAsset: string | null;
   readonly patronAvatarAsset: string | null;
-  readonly distanceKm: number;
-  readonly distanceLabelVi: string;
+  readonly previewAvatarAsset?: string;
+  readonly photoSourceId?: string;
+  readonly distanceKm: number | null;
+  readonly distanceLabelVi: string | null;
   readonly coords: ChurchCoordinates;
   readonly timezone: string;
   readonly scheduleStatus: 'verified' | 'missing' | 'stale';
@@ -48,14 +50,14 @@ export type Church = {
 };
 
 export type ChurchCoverage = {
-  readonly sample: true;
+  readonly sample: boolean;
   readonly coveredAreasVi: readonly string[];
   readonly noticeVi: string;
 };
 
 export type ChurchesData = {
   readonly schema: 'churches.v1';
-  readonly sample: true;
+  readonly sample: boolean;
   readonly note: string;
   readonly coverage: ChurchCoverage;
   readonly places: readonly ChurchPlace[];

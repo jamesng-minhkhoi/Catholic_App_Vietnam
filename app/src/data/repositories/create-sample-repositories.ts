@@ -49,7 +49,7 @@ export interface Repositories {
   readonly sources: SourcesRepository;
 }
 
-export function createSampleRepositories(storage: Storage = createMemoryStorage()): Repositories {
+export function createSampleRepositories(storage: Storage = createMemoryStorage(), churchPreview = false): Repositories {
   const notes = new SampleNotesRepository(storage);
   const saved = new SampleSavedRepository(storage);
   const reminders = new ReminderPreferencesRepository(storage);
@@ -62,7 +62,7 @@ export function createSampleRepositories(storage: Storage = createMemoryStorage(
     },
     bibleBooks: new SampleBibleBooksRepository(),
     bibleChapters: new SampleBibleChaptersRepository(),
-    churches: new SampleChurchesRepository(),
+    churches: new SampleChurchesRepository(churchPreview),
     days: new SampleDaysRepository(),
     dioceses: new SampleDiocesesRepository(),
     downloads: new SampleDownloadsRepository(),
@@ -74,6 +74,6 @@ export function createSampleRepositories(storage: Storage = createMemoryStorage(
     preferences,
     saved,
     reminders,
-    sources: new SampleSourcesRepository(),
+    sources: new SampleSourcesRepository(churchPreview),
   };
 }

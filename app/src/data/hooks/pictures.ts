@@ -10,6 +10,11 @@ export function dayFocal(asset?: string | null) {
 }
 
 const pictures = new Map<string, number>([
+  ['places/church-hcm-tan-dinh', require('../../../assets/photos/church-hcm-tan-dinh.jpg')],
+  ['places/church-hcm-cho-dui', require('../../../assets/photos/church-hcm-cho-dui.jpg')],
+  ['places/church-hcm-cho-quan', require('../../../assets/photos/church-hcm-cho-quan.jpg')],
+  ['places/church-hcm-da-minh', require('../../../assets/photos/church-hcm-da-minh.jpg')],
+  ['places/church-hcm-duc-ba', require('../../../assets/photos/church-hcm-duc-ba.jpg')],
   ['places/church-standin', require('../../../assets/photos/church-standin.webp')],
   ['feasts/me-thien-chua-square.webp', require('../../../assets/photos/feast-mary-square.webp')],
   ['places/night-light-standin', require('../../../assets/photos/night-light-standin.webp')],

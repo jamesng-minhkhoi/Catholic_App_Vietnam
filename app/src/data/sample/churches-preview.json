@@ -1,0 +1,178 @@
+{
+  "schema": "churches.v1",
+  "sample": true,
+  "note": "Internal beta factual identities and licensed photo previews; no schedule or production approval.",
+  "coverage": {
+    "sample": false,
+    "coveredAreasVi": [
+      "Thành phố Hồ Chí Minh"
+    ],
+    "noticeVi": "Hiện có 5 nhà thờ tại Thành phố Hồ Chí Minh. Chưa xác minh giờ lễ."
+  },
+  "places": [
+    {
+      "id": "place-hcm",
+      "sample": false,
+      "nameVi": "Thành phố Hồ Chí Minh",
+      "parentVi": null,
+      "legacyAliases": [
+        "TP HCM",
+        "Sai Gon",
+        "Sài Gòn"
+      ],
+      "recent": false
+    }
+  ],
+  "items": [
+    {
+      "id": "church-hcm-tan-dinh",
+      "nameVi": "Tân Định",
+      "addressVi": "289 Hai Bà Trưng, phường Xuân Hòa, Thành phố Hồ Chí Minh",
+      "wardVi": "Xuân Hòa",
+      "provinceVi": "Thành phố Hồ Chí Minh",
+      "dioceseId": "diocese-hcm",
+      "timezone": "Asia/Ho_Chi_Minh",
+      "patronVi": null,
+      "phone": null,
+      "distanceKm": null,
+      "distanceLabelVi": null,
+      "scheduleStatus": "missing",
+      "verifiedOn": null,
+      "nextMassTime": null,
+      "nextMassIsUrgent": false,
+      "schedules": [],
+      "sample": false,
+      "photoAsset": "places/church-hcm-tan-dinh",
+      "patronAvatarAsset": null,
+      "previewAvatarAsset": "places/church-hcm-tan-dinh",
+      "coords": {
+        "lat": 10.78835,
+        "lng": 106.69066,
+        "sample": false
+      },
+      "verifiedLabelVi": "Chưa xác minh giờ lễ",
+      "sourceId": "source-identity-church-hcm-tan-dinh",
+      "photoSourceId": "source-photo-church-hcm-tan-dinh"
+    },
+    {
+      "id": "church-hcm-cho-dui",
+      "nameVi": "Chợ Đũi (Huyện Sỹ)",
+      "addressVi": "1 Tôn Thất Tùng, phường Bến Thành, Thành phố Hồ Chí Minh",
+      "wardVi": "Bến Thành",
+      "provinceVi": "Thành phố Hồ Chí Minh",
+      "dioceseId": "diocese-hcm",
+      "timezone": "Asia/Ho_Chi_Minh",
+      "patronVi": null,
+      "phone": null,
+      "distanceKm": null,
+      "distanceLabelVi": null,
+      "scheduleStatus": "missing",
+      "verifiedOn": null,
+      "nextMassTime": null,
+      "nextMassIsUrgent": false,
+      "schedules": [],
+      "sample": false,
+      "photoAsset": "places/church-hcm-cho-dui",
+      "patronAvatarAsset": null,
+      "previewAvatarAsset": "places/church-hcm-cho-dui",
+      "coords": {
+        "lat": 10.76861,
+        "lng": 106.68896,
+        "sample": false
+      },
+      "verifiedLabelVi": "Chưa xác minh giờ lễ",
+      "sourceId": "source-identity-church-hcm-cho-dui",
+      "photoSourceId": "source-photo-church-hcm-cho-dui"
+    },
+    {
+      "id": "church-hcm-cho-quan",
+      "nameVi": "Chợ Quán",
+      "addressVi": "120 Trần Bình Trọng, phường Chợ Quán, Thành phố Hồ Chí Minh",
+      "wardVi": "Chợ Quán",
+      "provinceVi": "Thành phố Hồ Chí Minh",
+      "dioceseId": "diocese-hcm",
+      "timezone": "Asia/Ho_Chi_Minh",
+      "patronVi": null,
+      "phone": null,
+      "distanceKm": null,
+      "distanceLabelVi": null,
+      "scheduleStatus": "missing",
+      "verifiedOn": null,
+      "nextMassTime": null,
+      "nextMassIsUrgent": false,
+      "schedules": [],
+      "sample": false,
+      "photoAsset": "places/church-hcm-cho-quan",
+      "patronAvatarAsset": null,
+      "previewAvatarAsset": "places/church-hcm-cho-quan",
+      "coords": {
+        "lat": 10.7575,
+        "lng": 106.6816667,
+        "sample": false
+      },
+      "verifiedLabelVi": "Chưa xác minh giờ lễ",
+      "sourceId": "source-identity-church-hcm-cho-quan",
+      "photoSourceId": "source-photo-church-hcm-cho-quan"
+    },
+    {
+      "id": "church-hcm-da-minh",
+      "nameVi": "Đa Minh (Ba Chuông)",
+      "addressVi": "190 Lê Văn Sỹ, phường Phú Nhuận, Thành phố Hồ Chí Minh",
+      "wardVi": "Phú Nhuận",
+      "provinceVi": "Thành phố Hồ Chí Minh",
+      "dioceseId": "diocese-hcm",
+      "timezone": "Asia/Ho_Chi_Minh",
+      "patronVi": null,
+      "phone": null,
+      "distanceKm": null,
+      "distanceLabelVi": null,
+      "scheduleStatus": "missing",
+      "verifiedOn": null,
+      "nextMassTime": null,
+      "nextMassIsUrgent": false,
+      "schedules": [],
+      "sample": false,
+      "photoAsset": "places/church-hcm-da-minh",
+      "patronAvatarAsset": null,
+      "previewAvatarAsset": "places/church-hcm-da-minh",
+      "coords": {
+        "lat": 10.79396,
+        "lng": 106.6695,
+        "sample": false
+      },
+      "verifiedLabelVi": "Chưa xác minh giờ lễ",
+      "sourceId": "source-identity-church-hcm-da-minh",
+      "photoSourceId": "source-photo-church-hcm-da-minh"
+    },
+    {
+      "id": "church-hcm-duc-ba",
+      "nameVi": "Đức Bà (Chánh Tòa)",
+      "addressVi": "1 Công xã Paris, phường Sài Gòn, Thành phố Hồ Chí Minh",
+      "wardVi": "Sài Gòn",
+      "provinceVi": "Thành phố Hồ Chí Minh",
+      "dioceseId": "diocese-hcm",
+      "timezone": "Asia/Ho_Chi_Minh",
+      "patronVi": null,
+      "phone": null,
+      "distanceKm": null,
+      "distanceLabelVi": null,
+      "scheduleStatus": "missing",
+      "verifiedOn": null,
+      "nextMassTime": null,
+      "nextMassIsUrgent": false,
+      "schedules": [],
+      "sample": false,
+      "photoAsset": "places/church-hcm-duc-ba",
+      "patronAvatarAsset": null,
+      "previewAvatarAsset": "places/church-hcm-duc-ba",
+      "coords": {
+        "lat": 10.77977,
+        "lng": 106.69906,
+        "sample": false
+      },
+      "verifiedLabelVi": "Chưa xác minh giờ lễ",
+      "sourceId": "source-identity-church-hcm-duc-ba",
+      "photoSourceId": "source-photo-church-hcm-duc-ba"
+    }
+  ]
+}

@@ -19,12 +19,13 @@ export type DataProviderProps = {
   readonly network?: NetworkService;
   readonly repositories?: Repositories;
   readonly children: ReactNode;
+  readonly churchPreview?: boolean;
 };
 
-export function DataProvider({ network = networkService, repositories, storage, children }: DataProviderProps) {
+export function DataProvider({ network = networkService, repositories, storage, children, churchPreview = false }: DataProviderProps) {
   const backing = useMemo(() => storage ?? createMemoryStorage(), [storage]);
   const [revision, revise] = useState(0);
-  const snapshot = useMemo(() => ({ value: repositories ?? createSampleRepositories(backing), revision }), [repositories, backing, revision]);
+  const snapshot = useMemo(() => ({ value: repositories ?? createSampleRepositories(backing, churchPreview), revision }), [repositories, backing, revision, churchPreview]);
   const { value } = snapshot;
   const selection = useState<CalendarDate>();
   async function reset() {

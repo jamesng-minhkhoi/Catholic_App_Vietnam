@@ -138,6 +138,7 @@ export const en: Words = {
     hourNotFound: 'This Hour was not found',
   },
   churchDetail: {
+    photoSource: 'Church photo credit',
     saveChurch: 'Save church',
     call: 'Call',
     directions: 'Directions',

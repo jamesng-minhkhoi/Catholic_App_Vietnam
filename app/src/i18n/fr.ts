@@ -130,6 +130,7 @@ export const fr: Words = {
     hourNotFound: 'Office introuvable',
   },
   churchDetail: {
+    photoSource: 'Crédit photo de l’église',
     saveChurch: 'Enregistrer cette église',
     call: 'Appeler',
     directions: 'Itinéraire',
