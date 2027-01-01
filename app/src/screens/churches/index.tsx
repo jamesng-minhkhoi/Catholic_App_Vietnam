@@ -34,7 +34,7 @@ export default function ChurchesScreen() {
       empty={<Empty icon="church" title={churches.noNearbyChurch} detail={churches.stillFindByPlace} actionLabel={churches.chooseProvince} onAction={() => router.push('/churches/place')} />}
       footer={coverage && <AppText tone="textQuiet">{coverage.noticeVi}</AppText>}
       renderItem={item => <Stack padY="s8"><ChurchCard name={item.nameVi} address={item.addressVi}
-        photo={picture(item.photoAsset)} avatar={picture(item.patronAvatarAsset) ?? picture(item.photoAsset)} photoLabel={item.nameVi} noTimeLabel={churchDetail.unverifiedTimes}
+        photo={picture(item.photoAsset)} avatar={picture(item.previewAvatarAsset ?? item.patronAvatarAsset) ?? picture(item.photoAsset)} photoLabel={item.nameVi} noTimeLabel={churchDetail.unverifiedTimes}
         onPress={() => router.push({ pathname: '/church/[id]', params: { id: item.id } })} /></Stack>} />}
     <GuideCoach scene="churches" words={guide} doneLabel={common.done} />
   </PageFrame>;

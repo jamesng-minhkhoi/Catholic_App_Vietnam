@@ -120,6 +120,7 @@ export const vi = {
     hourNotFound: 'Không tìm thấy giờ kinh này',
   },
   churchDetail: {
+    photoSource: 'Nguồn ảnh nhà thờ',
     saveChurch: 'Lưu nhà thờ',
     call: 'Gọi',
     directions: 'Chỉ đường',

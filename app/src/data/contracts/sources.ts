@@ -2,7 +2,7 @@ export type SourceGroup = 'content' | 'media_and_type';
 
 export type SourceItem = {
   readonly id: string;
-  readonly sample: true;
+  readonly sample: boolean;
   readonly group: SourceGroup;
   readonly titleVi: string;
   readonly referenceLabelVi?: string;
@@ -19,7 +19,7 @@ export type SourceItem = {
 
 export type SourcesData = {
   readonly schema: 'sources.v1';
-  readonly sample: true;
+  readonly sample: boolean;
   readonly independenceNoticeVi: string;
   readonly note: string;
   readonly items: readonly SourceItem[];

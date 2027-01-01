@@ -35,6 +35,7 @@ export default function ChurchDetailScreen() {
         <AppText type="section" role="header">{churchDetail.unverifiedTimes}</AppText>
         <Group>
           <Row icon="info" label={common.sourceText} onPress={() => router.push({ pathname: '/source/[id]', params: { id: item.sourceId } })} />
+          {item.photoSourceId && <Row icon="info" label={churchDetail.photoSource} onPress={() => router.push({ pathname: '/source/[id]', params: { id: item.photoSourceId } })} />}
         </Group>
       </Stack></WhiteSheet>
     </>} />

@@ -1,0 +1,57 @@
+[
+  {
+    "asset": "assets/photos/church-hcm-tan-dinh.jpg",
+    "source": "https://commons.wikimedia.org/wiki/File:Nh%C3%A0_th%E1%BB%9D_T%C3%A2n_%C4%90%E1%BB%8Bnh.jpg",
+    "original": "https://upload.wikimedia.org/wikipedia/commons/a/a5/Nh%C3%A0_th%E1%BB%9D_T%C3%A2n_%C4%90%E1%BB%8Bnh.jpg",
+    "author": "Ngô Trung",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+    "sourceSha1": "2ff05194e40953d25aa7f325226a130ff0c0adbc",
+    "verification": "Exact source SHA-1 match",
+    "changes": "Resized max 1200px; UI crops; original license retained."
+  },
+  {
+    "asset": "assets/photos/church-hcm-cho-dui.jpg",
+    "source": "https://commons.wikimedia.org/wiki/File:Nh%C3%A0_th%E1%BB%9D_huy%E1%BB%87n_S%E1%BB%B9_%E1%BB%9F_HCM.jpg",
+    "original": "https://upload.wikimedia.org/wikipedia/commons/b/b1/Nh%C3%A0_th%E1%BB%9D_huy%E1%BB%87n_S%E1%BB%B9_%E1%BB%9F_HCM.jpg",
+    "author": "Bùi Thụy Đào Nguyên",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+    "sourceSha1": "1046a72a8fb1bd76d48dabd86062ab913e0252c9",
+    "verification": "Exact source SHA-1 match",
+    "changes": "Resized max 1200px; UI crops; original license retained."
+  },
+  {
+    "asset": "assets/photos/church-hcm-cho-quan.jpg",
+    "source": "https://commons.wikimedia.org/wiki/File:Nh%C3%A0_th%E1%BB%9D_Ch%E1%BB%A3_Qu%C3%A1n.JPG",
+    "original": "https://upload.wikimedia.org/wikipedia/commons/d/d1/Nh%C3%A0_th%E1%BB%9D_Ch%E1%BB%A3_Qu%C3%A1n.JPG",
+    "author": "Ngô Trung",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+    "sourceSha1": "c6d19aa84a00a30c98110ead8104b531168bf421",
+    "verification": "Exact source SHA-1 match",
+    "changes": "Resized max 1200px; UI crops; original license retained."
+  },
+  {
+    "asset": "assets/photos/church-hcm-da-minh.jpg",
+    "source": "https://commons.wikimedia.org/wiki/File:Nha_Tho_Da_Minh_Ba_Chuong_09.jpg",
+    "original": "https://upload.wikimedia.org/wikipedia/commons/a/a7/Nha_Tho_Da_Minh_Ba_Chuong_09.jpg",
+    "author": "Karel Bilek",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "sourceSha1": "8b86a3254bb87e055db4df3da6ae10326b6413c1",
+    "verification": "Exact source SHA-1 match",
+    "changes": "Resized max 1200px; UI crops; original license retained."
+  },
+  {
+    "asset": "assets/photos/church-hcm-duc-ba.jpg",
+    "source": "https://commons.wikimedia.org/wiki/File:Ho_Chi_MInh_CIty_-_Notre-Dame_Cathedral_Basilica_of_Saigon.jpg",
+    "original": "https://upload.wikimedia.org/wikipedia/commons/f/f5/Ho_Chi_MInh_CIty_-_Notre-Dame_Cathedral_Basilica_of_Saigon.jpg",
+    "author": "P. Hughes",
+    "license": "CC BY 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+    "sourceSha1": "ef780d2c31c094fe5bc0fd76358cdcc98388685b",
+    "verification": "Exact source SHA-1 match",
+    "changes": "Resized max 1200px; UI crops; original license retained."
+  }
+]
