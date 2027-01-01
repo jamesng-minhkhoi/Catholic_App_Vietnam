@@ -9,6 +9,7 @@ import { Stack } from '@/primitives/stack';
 import { useTheme } from '@/theme/use-theme';
 
 export type ResultRowProps = {
+  preview?: boolean;
   name: string;
   address: string;
   time?: string;
@@ -22,8 +23,14 @@ export type ResultRowProps = {
   onPress?: () => void;
 };
 
+function rowLook(preview: boolean | undefined, theme: ReturnType<typeof useTheme>) {
+  return preview
+    ? { meta: 'small', time: 'havenTime', avatar: 'havenAvatar', height: theme.haven.row, gap: theme.gap.searchIcon } as const
+    : { meta: 'label', time: 'body', avatar: 'avatar', height: theme.size.rowResultMin, gap: theme.gap.item } as const;
+}
+
 export function ResultRow({
-  name,
+  name, preview,
   address,
   time,
   timeLabel,
@@ -42,37 +49,38 @@ export function ResultRow({
     onPress,
   });
 
+  const look = rowLook(preview, theme);
   return (
     <RaisedSurface
       radius={0}
       focusOutline={focusStyle}
       animated={animatedStyle}
       pressableStyle={{
-        minHeight: theme.size.rowResultMin,
+        minHeight: look.height,
         flexDirection: 'row',
         alignItems: 'center',
-        gap: theme.gap.item,
+        gap: look.gap,
         paddingVertical: theme.space.s8,
         borderBottomWidth: divider ? 1 : 0,
         borderBottomColor: theme.color.divider,
       }}
       pressableProps={pressableProps}
     >
-      <Avatar source={photo} size="avatar" label={photoLabel} />
+      <Avatar source={photo} size={look.avatar} label={photoLabel} />
       <LabelValue value={
         <Stack align={large ? "stretch" : "flex-end"} gap="pairTight">
           {time ? (
-            <AppText type="body" tone={soonest ? 'red' : 'text'}>{time}</AppText>
+            <AppText type={look.time} tone={soonest ? 'red' : 'text'}>{time}</AppText>
           ) : (
             <AppText type="body" tone="textQuiet">{noTimeLabel}</AppText>
           )}
           {time && timeLabel ? (
-            <AppText type="label" tone="textQuiet">{timeLabel}</AppText>
+            <AppText type={look.meta} tone="textQuiet">{timeLabel}</AppText>
           ) : null}
         </Stack>
       }>
         <AppText type="body" tone="text">{name}</AppText>
-        <AppText type="label" tone="textQuiet">{address}</AppText>
+        <AppText type={look.meta} tone="textQuiet">{address}</AppText>
       </LabelValue>
     </RaisedSurface>
   );

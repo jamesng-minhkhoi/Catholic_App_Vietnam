@@ -6,10 +6,11 @@ import { AppText } from './app-text';
 import { ButtonContent } from './parts/button-content';
 import { RaisedSurface } from './parts/raised-surface';
 import { unavailableBackground } from './parts/unavailable-background';
+import { useLargeText } from './parts/use-large-text';
 import { useTappable } from './parts/use-tappable';
 import type { IconName } from './icon';
 
-export type ButtonVariant = 'main' | 'second' | 'onBlack' | 'text' | 'compact';
+export type ButtonVariant = 'main' | 'welcome' | 'second' | 'onBlack' | 'text' | 'compact';
 
 export type ButtonProps = {
   label: string;
@@ -37,7 +38,7 @@ function typeFor(variant: ButtonVariant): TypeName {
 }
 
 function toneFor(variant: ButtonVariant): ColorName {
-  if (variant === 'main') return 'onRed';
+  if (variant === 'main' || variant === 'welcome') return 'onRed';
   if (variant === 'onBlack') return 'buttonOnBlackText';
   return 'text';
 }
@@ -53,7 +54,7 @@ function mainFillFor(pressed: boolean, theme: Theme): GradientValue {
 }
 
 function gradientFor(variant: ButtonVariant, pressed: boolean, theme: Theme) {
-  if (variant === 'main') return mainFillFor(pressed, theme);
+  if (variant === 'main' || variant === 'welcome') return mainFillFor(pressed, theme);
   if (variant === 'second' || variant === 'compact') {
     return pressed ? theme.gradient.buttonChosen : theme.gradient.buttonSecond;
   }
@@ -67,6 +68,7 @@ function backgroundFor(variant: ButtonVariant, disabled: boolean, theme: Theme):
 }
 
 function shadowFor(variant: ButtonVariant, pressed: boolean, theme: Theme) {
+  if (variant === 'welcome') return pressed ? theme.shadow.buttonMainPressed : theme.shadow.havenButton;
   if (variant === 'main') return pressed ? theme.shadow.buttonMainPressed : theme.shadow.buttonMain;
   if (variant === 'second' || variant === 'compact') return pressed ? null : theme.shadow.buttonSecond;
   if (variant === 'onBlack') return theme.shadow.buttonRoundOnBlack;
@@ -102,6 +104,7 @@ export function Button({
   fullWidth = true,
 }: ButtonProps) {
   const theme = useTheme();
+  const largeWelcome = useLargeText() && variant === 'welcome';
   const spokenLabel = spokenLabelFor(label, busy, busyLabel);
   const { pressed, animatedStyle, focusStyle, pressableProps } = useTappable({ label: spokenLabel, disabled, busy, onPress });
   const look = lookFor(variant, Boolean(disabled), pressed, busy, theme);
@@ -110,16 +113,17 @@ export function Button({
   return (
     <View style={fullWidth ? styles.full : undefined}>
       <RaisedSurface
-        radius={theme.radius.pill}
+        radius={largeWelcome ? theme.radius.havenFrame : theme.radius.pill}
         backgroundColor={look.background}
         gradient={look.gradient}
         shadow={look.shadow}
         focusOutline={focusStyle}
         animated={animatedStyle}
-        pressableStyle={[styles.pressable, { minHeight: look.height, paddingHorizontal: look.padding }]}
+        pressableStyle={[styles.pressable, { minHeight: look.height, paddingHorizontal: look.padding },
+          largeWelcome && { paddingVertical: theme.space.s8 }]}
         pressableProps={{ ...pressableProps, accessibilityLabel: spokenLabel, accessibilityHint: reason }}
       >
-        <ButtonContent completed={completed} busy={busy} label={label} type={look.type} tone={look.tone} leadingIcon={leadingIcon} />
+        <ButtonContent wrap={largeWelcome} completed={completed} busy={busy} label={label} type={look.type} tone={look.tone} leadingIcon={leadingIcon} />
       </RaisedSurface>
       {reason ? <AppText type="label" tone="textQuiet" align="center">{reason}</AppText> : null}
     </View>

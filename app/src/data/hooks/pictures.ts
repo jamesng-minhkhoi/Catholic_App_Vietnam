@@ -5,10 +5,6 @@ export function heroFocal(asset?: string | null) {
   return asset === churchField ? 'churchField' as const : undefined;
 }
 
-export function welcomeFocal(asset?: string | null) {
-  return asset === churchField ? 'welcomeField' as const : undefined;
-}
-
 export function dayFocal(asset?: string | null) {
   return asset === motherAndChild ? 'motherAndChild' as const : undefined;
 }

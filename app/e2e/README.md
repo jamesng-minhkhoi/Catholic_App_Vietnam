@@ -1,6 +1,6 @@
 # Local simulator checks (development fixtures only)
 
-Run on a dedicated iOS simulator already opened via `npx @expo/agent-cli dev --ios --detach --wait-ready`. Complete the welcome screen manually on first launch (tap the visible Continue button). The validated target was Expo Go on iOS 26.4, 402 × 874 points, Vietnamese language. These flows do not log in, submit, use paid services, or share any content.
+Run on a dedicated iOS simulator already opened via `npx @expo/agent-cli dev --ios --detach --wait-ready`. On first launch, tap **Tiếp tục** twice, then **Bắt đầu**, or use **Bỏ qua**. The validated target was Expo Go on iOS 26.4, 402 × 874 points, Vietnamese language. These flows do not log in, submit, use paid services, or share any content.
 
 ```sh
 # From app/. Use the device ID printed by the Expo CLI, never a different user's simulator.

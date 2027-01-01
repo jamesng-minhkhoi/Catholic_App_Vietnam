@@ -1,3 +1,4 @@
+import { PreviewDay } from '@/primitives/parts/welcome-calendar';
 import { dayHeight } from '@/primitives/parts/day-height';
 import { useLargeText } from '@/primitives/parts/use-large-text';
 import { Box } from '@/primitives/parts/box';
@@ -9,6 +10,7 @@ import { useTappable } from '@/primitives/parts/use-tappable';
 import { Stack } from '@/primitives/stack';
 
 export type DayCellProps = {
+  preview?: boolean;
   day: number | string;
   label: string;
   onPress?: () => void;
@@ -48,12 +50,17 @@ function sizesFor(large: boolean, chapter?: boolean, picker?: boolean): CellSize
   return { side: 'dayCellHeight', circle: picker ? 'dayCirclePicker' : 'dayCircle' };
 }
 
-function dotLayout(separate: boolean) {
-  return separate ? { gap: 'pairTight' as const } : { overlap: true };
+function dotLayout(large: boolean, picker?: boolean) {
+  return large || picker ? { gap: 'pairTight' as const } : { overlap: true };
+}
+
+function previewTone(chosen?: boolean, otherMonth?: boolean): ColorName {
+  if (chosen) return 'onRed';
+  return otherMonth ? 'textLargeGrey' : 'text';
 }
 
 export function DayCell({
-  day,
+  day, preview,
   label,
   onPress,
   today,
@@ -74,8 +81,13 @@ export function DayCell({
     scale: 'round',
     onPress,
   });
+  if (preview) return (
+    <PreviewDay chosen={chosen}>
+      <AppText fitNumber tone={previewTone(chosen, otherMonth)}>{day}</AppText>
+    </PreviewDay>
+  );
   const plainToday = today && chosen === false;
-  const dot = dotLayout(large || Boolean(picker));
+  const dot = dotLayout(large, picker);
   const { side, circle } = sizesFor(large, chapter, picker);
 
   return (

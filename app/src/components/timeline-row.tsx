@@ -1,3 +1,4 @@
+import { PreviewFeast } from '@/primitives/parts/welcome-calendar';
 import { TimelineSubtitle, type VestmentVariant } from '@/primitives/parts/timeline-subtitle';
 import { Box } from '@/primitives/parts/box';
 import { RailLine } from '@/primitives/parts/rail-line';
@@ -14,6 +15,7 @@ import { TodayMark } from '@/primitives/today-mark';
 import { ThemeScope, useTheme } from '@/theme/use-theme';
 
 export type TimelineRowProps = {
+  preview?: boolean;
   weekday: string;
   day: number | string;
   label: string;
@@ -64,6 +66,7 @@ export function TimelineRow(props: TimelineRowProps) {
     label: props.label,
     onPress: props.onPress,
   });
+  if (props.preview) return <ThemeScope mode="dark"><PreviewFeast {...props} /></ThemeScope>;
   const rail = renderRail(props);
 
   if (props.children || !props.onPress) {
