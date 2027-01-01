@@ -100,6 +100,8 @@ Tab bar, page push and back, sheets, date picker, switches, alerts, share, Maps,
 
 ## Tokens and screens for locked parts
 
+Owner-approved primary CTA rule (2027-01-02): enabled Button main/welcome labels remain white in both themes using the existing onRed light and text dark tokens. No screen-specific overrides or additional variants.
+
 | Part | Tokens used | Screens used on |
 |---|---|---|
 | Button | `size.button`, `radius.pill`, `type.button`, `type.compactButton`, `color.red`, `color.onRed`, `color.text`, `color.buttonOnBlackBg`, `color.buttonOnBlackText`, `color.buttonMainPressed`, `build.gradient.buttonMain`, `build.gradient.buttonSecond`, `build.shadow.buttonMain`, `build.shadow.buttonMainPressed`, `build.shadow.buttonSecond`, `build.unavailable`, `build.focusRing`, `build.padding.buttonHorizontal`, `build.gap.buttonIcon`, `size.iconSmall`, `build.motion.pressMs`, `build.motion.releaseMs`, `build.motion.pressScale` | E1, E2, E3, E4, E5, T1, S4, S5, S7, S8, S13, S13B, S19, S23, S27, S28, S30 |
