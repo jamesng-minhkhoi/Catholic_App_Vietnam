@@ -1,0 +1,71 @@
+appId: com.doclap.ngaymoi
+---
+- launchApp:
+    clearState: true
+- extendedWaitUntil:
+    visible: "Tiếp tục"
+    timeout: 30000
+- tapOn: "Tiếp tục"
+- extendedWaitUntil:
+    visible: "Đọc bài"
+    timeout: 15000
+- assertNotVisible: "Không lưu được cài đặt, thử lại"
+- tapOn: "^Thêm(,.*)?$"
+- tapOn: "Cài đặt"
+- scrollUntilVisible:
+    element:
+      text: "Xem hướng dẫn"
+    direction: DOWN
+    timeout: 15000
+- tapOn: "Xem hướng dẫn"
+- assertVisible: "Đọc bài hôm nay"
+- waitForAnimationToEnd
+- takeScreenshot: android-guide-step1
+- tapOn: "^Đọc bài$"
+- assertVisible: "Chỉnh cỡ chữ"
+- tapOn: "Chữ và màu trang"
+- assertVisible: "Phóng to chữ"
+- waitForAnimationToEnd
+- takeScreenshot: android-guide-step3
+- tapOn: "Chữ lớn hơn"
+- extendedWaitUntil:
+    visible: "Trở về Hôm nay"
+    timeout: 15000
+- assertNotVisible: "Không đổi được cài đặt, thử lại"
+- tapOn: "Quay lại"
+- assertVisible: "Xem lịch lễ"
+- tapOn: "^Lịch(,.*)?$"
+- assertVisible: "Tìm nhà thờ"
+- tapOn: "^Nhà thờ(,.*)?$"
+- assertVisible: "Xong"
+- waitForAnimationToEnd
+- takeScreenshot: android-guide-done
+- tapOn: "Xong"
+- assertVisible: "Bản đồ"
+- waitForAnimationToEnd
+- takeScreenshot: android-map-restored
+- stopApp
+- launchApp:
+    clearState: false
+- extendedWaitUntil:
+    visible: "Đọc bài"
+    timeout: 30000
+- assertNotVisible: "Tiếp tục"
+- tapOn: "^Thêm(,.*)?$"
+- tapOn: "Cài đặt"
+- scrollUntilVisible:
+    element:
+      text: "Xem hướng dẫn"
+    direction: DOWN
+    timeout: 15000
+- tapOn: "Xem hướng dẫn"
+- assertVisible: "Đọc bài hôm nay"
+- tapOn: "^Đọc bài$"
+- assertVisible: "Chỉnh cỡ chữ"
+- tapOn: "Chữ và màu trang"
+- assertVisible: "Cỡ chữ lớn nhất"
+- takeScreenshot: android-persisted-preferences
+- tapOn: "Chữ nhỏ hơn"
+- assertVisible: "Phóng to chữ"
+- tapOn: "Chữ lớn hơn"
+- assertVisible: "Trở về Hôm nay"
