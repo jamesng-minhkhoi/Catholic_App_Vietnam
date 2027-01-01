@@ -58,3 +58,12 @@ Status: locked by James on 31 December 2026. `../DESIGN.md` wins over this file.
 | App text | One file each for Vietnamese and English, Vietnamese read by a Catholic reviewer |
 
 No sound in the first release.
+
+### Haven V5 onboarding photography (1 January 2027)
+- `app/assets/photos/haven-v5-1.webp`: Percy Pham, Da Lat church, [Unsplash source](https://unsplash.com/photos/a-church-with-a-steeple-and-a-clock-tower-TCKqS2UqcTA); crop from verified source CDN. “Nhà thờ ở Đà Lạt trong ánh chiều.”
+- `app/assets/photos/haven-v5-2.webp`: Michael Fousert, Eglise St. Martin, Yport, [Unsplash source](https://unsplash.com/photos/beige-and-brown-cathedral-interior-_adGw5v7sSo); warm crop from verified source CDN. “Bên trong nhà thờ Saint Martin.”
+- `app/assets/photos/haven-v5-3.webp`: CreateTravel.tv (@greenmarketing), Notre Dame Cathedral of Saigon, [Unsplash source](https://unsplash.com/ja/%E5%86%99%E7%9C%9F/%E6%98%BC%E9%96%93%E3%81%AE%E7%99%BD%E3%81%84%E9%9B%B2%E3%81%AE%E4%B8%8B%E3%81%AE%E8%8C%B6%E8%89%B2%E3%81%A8%E7%81%B0%E8%89%B2%E3%81%AE%E3%82%B3%E3%83%B3%E3%82%AF%E3%83%AA%E3%83%BC%E3%83%88%E3%81%AE%E6%95%99%E4%BC%9A-VzDKykXWxg4); verified genuine twin-spire photo, warm edit. “Hai tháp Nhà thờ Đức Bà Sài Gòn.” Duet's provided Daniel Bernard URL did not verify; this documented candidate substitution is not a claim of exact photo identity.
+- All three source pages explicitly state [Unsplash License](https://unsplash.com/license), verified 1 January 2027. Images decorative and hidden from assistive technology, no person portrayed, no app claims about real parish schedules.
+
+### Haven V5 actual phone frame (owner correction, 1 Jan 2027)
+- `app/assets/photos/haven-phone-stock.webp`: Jakub Żerdzicki, [front-facing stock photograph](https://unsplash.com/photos/a-black-and-white-photo-of-a-cell-phone-YP11byzfrYo), photographed on Sony ILCE-7RM3A; [Unsplash License](https://unsplash.com/license), free commercial use, modification and distribution. Cropped and extracted the transparent display aperture and outside background; camera, buttons and metal frame retain original photograph pixels. No brand affiliation claimed.

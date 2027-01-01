@@ -113,7 +113,7 @@ export function MonthGrid(props: MonthGridProps) {
   if (props.preview) return (
     <PreviewMonth heading={monthHeading(props, large)}>
       {renderWeekdays(props.weekdays, large)}
-      {kept && renderWeek(kept, props.onChooseDay, 0, true)}
+      {props.weeks.map((week, index) => renderWeek(week, props.onChooseDay, index, true))}
     </PreviewMonth>
   );
   const handle = onToggleFold || foldLabel ? (guard: DragGuard) => (
