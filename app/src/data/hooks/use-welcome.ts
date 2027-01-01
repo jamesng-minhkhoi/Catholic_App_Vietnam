@@ -1,26 +1,25 @@
 import { useEffect, useRef, useState } from 'react';
 import { onBack } from '../../services/back';
-import { usePreferences, defaults } from './use-preferences';
-import { useToday } from './use-today';
-import { useDay } from './use-day';
-import { toIsoDate } from '../../logic/date';
-import { picture, welcomeFocal } from './pictures';
+import { usePreferences } from './use-preferences';
 
 export function useWelcome() {
-  const { update, failed } = usePreferences();
-  const [language, choose] = useState(defaults.language);
-  const [textStep, resize] = useState(defaults.textStep);
-  const day = useDay(toIsoDate(useToday()));
+  const { update, failed, language, ready } = usePreferences();
+  const [page, setPage] = useState(0);
   const busy = useRef(false);
   async function finish(skip: boolean) {
-    if (busy.current) return;
+    if (!ready || busy.current) return;
     busy.current = true;
-    const settings = skip ? defaults : { language, textStep };
-    await update({ ...settings, welcomeSeen: true }, skip);
-    busy.current = false;
+    try {
+      await update({ welcomeSeen: true }, skip);
+    } finally {
+      busy.current = false;
+    }
   }
   const skipWelcome = () => finish(true);
-  useEffect(() => onBack(skipWelcome));
-  return { skipWelcome, submit: () => finish(false), failed, textStep, resize, language, choose,
-    photo: picture(day.data?.heroAsset), focal: welcomeFocal(day.data?.heroAsset) };
+  useEffect(() => onBack(() => {
+    if (busy.current) return;
+    if (page) setPage(page - 1);
+    else void skipWelcome();
+  }));
+  return { page, language, failed, skipWelcome, submit: () => page === 2 ? finish(false) : setPage(page + 1) };
 }

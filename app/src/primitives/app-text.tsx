@@ -1,5 +1,6 @@
+import { TextScaleContext } from './parts/text-scale-context';
 import { useLargeText } from '@/primitives/parts/use-large-text';
-import type { ReactNode } from 'react';
+import { useContext, type ReactNode } from 'react';
 import type { AccessibilityRole } from 'react-native';
 import { Text } from 'react-native';
 
@@ -52,6 +53,7 @@ export function AppText({
       accessibilityRole={role}
       accessibilityLabel={label}
       allowFontScaling
+      {...useContext(TextScaleContext)}
     >
       {children}
     </Text>

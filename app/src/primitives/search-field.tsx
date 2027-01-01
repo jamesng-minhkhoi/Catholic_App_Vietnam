@@ -5,11 +5,13 @@ import { StyleSheet, TextInput, View } from 'react-native';
 
 import { useTheme } from '@/theme/use-theme';
 
+import { AppText } from './app-text';
+import { GlassSurface } from './glass-surface';
 import { Icon } from './icon';
 import { Press } from './press';
 import { focusRingStyle } from './parts/focus';
 
-export type SearchFieldVariant = 'bible' | 'churches';
+export type SearchFieldVariant = 'bible' | 'churches' | 'preview';
 
 export type SearchFieldProps = {
   value: string;
@@ -44,6 +46,20 @@ function useClearMotion(value: string) {
   return { leaving, exitStyle, leave };
 }
 
+function previewField(value: string, theme: ReturnType<typeof useTheme>) {
+  return (
+    <View style={{ marginBottom: theme.size.iconClear }}>
+      <GlassSurface variant="welcome" radius="pill">
+        <View style={[styles.field, { minHeight: theme.size.search, paddingHorizontal: theme.size.iconClear, gap: theme.space.s12 }]}>
+          <Icon name="search" size="iconSmall" />
+          <View style={{ flex: 1 }}><AppText>{value}</AppText></View>
+          <Icon name="close" size="iconClear" />
+        </View>
+      </GlassSurface>
+    </View>
+  );
+}
+
 export function SearchField({
   value, onChangeText, placeholder, label, clearLabel, variant = 'bible', onClear, editable = true, autoFocus,
 }: SearchFieldProps) {
@@ -53,6 +69,7 @@ export function SearchField({
   const focusStyle = focusRingStyle(focused, theme.dark);
 
   const { leaving, exitStyle, leave } = useClearMotion(value);
+  if (variant === 'preview') return previewField(value, theme);
   const clear = () => {
     leave();
     onChangeText('');

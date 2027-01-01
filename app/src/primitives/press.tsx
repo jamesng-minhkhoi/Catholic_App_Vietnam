@@ -1,6 +1,6 @@
 import type { ReactNode } from 'react';
 import type { AccessibilityRole } from 'react-native';
-import { Pressable } from 'react-native';
+import { Platform, Pressable } from 'react-native';
 import Animated from 'react-native-reanimated';
 
 import { useTheme } from '@/theme/use-theme';
@@ -20,8 +20,13 @@ export type PressProps = {
   scale?: TappableScale;
   fill?: boolean;
   square?: boolean;
+  preview?: 'rest' | 'pressed';
   onBounds?: (bounds: { x: number; width: number }) => void;
 };
+
+function previewStyle(preview: PressProps['preview'], theme: ReturnType<typeof useTheme>) {
+  if (preview === 'pressed') return { backgroundColor: theme.color.havenStep, borderRadius: theme.radius.pill };
+}
 
 export function Press({
   children,
@@ -35,7 +40,7 @@ export function Press({
   onLongPress,
   scale,
   fill,
-  square,
+  square, preview,
   onBounds,
 }: PressProps) {
   const theme = useTheme();
@@ -51,8 +56,10 @@ export function Press({
     onLongPress,
   });
 
+  const minHeight = preview && Platform.OS === 'android' ? theme.size.avatar : theme.size.touchMin;
   const layout = {
-    minHeight: theme.size.touchMin,
+    ...previewStyle(preview, theme),
+    minHeight,
     minWidth: theme.size.touchMin,
     flex: fill ? 1 : undefined,
   };
@@ -60,7 +67,7 @@ export function Press({
   return (
     <Animated.View onLayout={onBounds ? ({ nativeEvent: { layout } }) => onBounds({ x: layout.x, width: layout.width }) : undefined}
       style={[layout, square ? { aspectRatio: 1 } : null, focusStyle, animatedStyle]}>
-      <Pressable {...pressableProps} style={{ alignItems: 'center', justifyContent: 'center', minHeight: theme.size.touchMin }}>
+      <Pressable {...pressableProps} style={{ alignItems: 'center', justifyContent: 'center', minHeight }}>
         {children}
       </Pressable>
     </Animated.View>

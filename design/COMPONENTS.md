@@ -143,6 +143,7 @@ One name per P0 part. `BeadRing` (S6) is P1 and omitted here.
 
 ### Primitives (wrap raw React Native)
 
+- `WelcomeFrame` (Haven V10, first launch only)
 - `AppText`
 - `Avatar`
 - `Button`
@@ -180,6 +181,8 @@ One name per P0 part. `BeadRing` (S6) is P1 and omitted here.
 - `UserLocationDot`
 
 ### Shared components (built from primitives)
+
+- `WelcomeDemo` (Haven V10, local examples only)
 
 - `ActionPair`
 - `ChapterGrid`

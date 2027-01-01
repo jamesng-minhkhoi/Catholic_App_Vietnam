@@ -3,7 +3,7 @@ import { useTheme } from '@/theme/use-theme';
 import { Picture, type PictureSource } from './parts/picture';
 
 export type { PictureSource };
-export type AvatarSize = 'avatar' | 'avatarPage';
+export type AvatarSize = 'havenAvatar' | 'avatar' | 'avatarPage';
 
 export type AvatarProps = {
   source?: PictureSource;
@@ -31,7 +31,7 @@ export function Avatar({ source, size = 'avatar', label }: AvatarProps) {
       accessible={Boolean(label)}
       frame={frame}
       fallbackIcon="church"
-      fallbackSize="iconLarge"
+      fallbackSize={size === 'havenAvatar' ? 'icon' : 'iconLarge'}
       fallbackTone="textQuiet"
     />
   );

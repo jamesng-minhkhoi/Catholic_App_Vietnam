@@ -9,6 +9,7 @@ import { SpinnerFace } from './spinner-face';
 import { useSpinnerDelay } from '../spinner';
 
 export type ButtonContentProps = {
+  wrap?: boolean;
   busy?: boolean;
   completed?: boolean;
   label: string;
@@ -17,13 +18,13 @@ export type ButtonContentProps = {
   leadingIcon?: IconName;
 };
 
-export function ButtonContent({ busy, completed, label, type, tone, leadingIcon }: ButtonContentProps) {
+export function ButtonContent({ wrap, busy, completed, label, type, tone, leadingIcon }: ButtonContentProps) {
   const theme = useTheme();
   const spinning = useSpinnerDelay(Boolean(busy));
   const checked = completed && !busy;
   return (
     <>
-      <View style={[styles.content, { gap: theme.gap.buttonIcon }, (spinning || checked) && styles.hiddenLabel]}>
+      <View style={[styles.content, wrap && { flexDirection: 'column', width: '100%' }, { gap: theme.gap.buttonIcon }, (spinning || checked) && styles.hiddenLabel]}>
         {leadingIcon ? <Icon name={leadingIcon} size="iconSmall" tone={tone} /> : null}
         <AppText type={type} tone={tone} align="center">{label}</AppText>
       </View>

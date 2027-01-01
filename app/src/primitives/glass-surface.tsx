@@ -22,6 +22,7 @@ function radiusFor(variant: GlassSurfaceVariant, theme: Theme): number {
 }
 
 function shadowFor(variant: GlassSurfaceVariant, dark: boolean, theme: Theme) {
+  if (variant === 'welcome') return dark ? theme.shadow.havenGlassDark : theme.shadow.havenGlassLight;
   if (dark) return variant === 'tabBar' ? theme.shadow.glassDarkTabBar : theme.shadow.glassDarkPanel;
   return theme.shadow.glassLight;
 }

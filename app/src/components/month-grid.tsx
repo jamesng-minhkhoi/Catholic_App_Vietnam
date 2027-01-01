@@ -1,3 +1,4 @@
+import { PreviewMonth } from '@/primitives/parts/welcome-calendar';
 import { FoldCalendar, type DragGuard } from '@/primitives/parts/fold-calendar';
 import { useLargeText } from '@/primitives/parts/use-large-text';
 import { AppText } from '@/primitives/app-text';
@@ -19,6 +20,7 @@ export type MonthGridDay = {
 };
 
 export type MonthGridProps = {
+  preview?: boolean;
   monthLabel: string;
   yearLabel: string;
   onPick?: () => void;
@@ -37,11 +39,11 @@ export type MonthGridProps = {
   onToggleFold?: () => void;
 };
 
-function renderDay(day: MonthGridDay | null, onChooseDay: (key: string) => void) {
+function renderDay(day: MonthGridDay | null, onChooseDay: (key: string) => void, preview?: boolean) {
   if (!day) return null;
   return (
     <DayCell
-      day={day.day}
+      preview={preview} day={day.day}
       label={day.label}
       today={day.today}
       chosen={day.chosen}
@@ -52,12 +54,12 @@ function renderDay(day: MonthGridDay | null, onChooseDay: (key: string) => void)
   );
 }
 
-function renderWeek(days: readonly (MonthGridDay | null)[], onChooseDay: (key: string) => void, index: number) {
+function renderWeek(days: readonly (MonthGridDay | null)[], onChooseDay: (key: string) => void, index: number, preview?: boolean) {
   return (
     <Stack key={index} direction="row" align="center" justify="space-between">
       {days.map((day, dayIndex) => (
         <Stack key={day ? day.key : `empty-${dayIndex}`} fill align="center">
-          {renderDay(day, onChooseDay)}
+          {renderDay(day, onChooseDay, preview)}
         </Stack>
       ))}
     </Stack>
@@ -65,11 +67,12 @@ function renderWeek(days: readonly (MonthGridDay | null)[], onChooseDay: (key: s
 }
 
 function monthHeading(props: MonthGridProps, large: boolean) {
+  const type = props.preview ? 'havenMonth' : 'title';
   const title = (
     <Stack direction="row" align="center" gap="s4" wrap={large}>
-      <AppText type="title">
-        <AppText type="title">{props.monthLabel}</AppText>{' '}
-        <AppText type="title" tone="textLargeGrey">{props.yearLabel}</AppText>
+      <AppText type={type}>
+        <AppText type={type}>{props.monthLabel}</AppText>{' '}
+        <AppText type={type} tone="textLargeGrey">{props.yearLabel}</AppText>
       </AppText>
       {props.onPick && <Icon name="chevron-right" down size="iconClear" tone="textQuiet" />}
     </Stack>
@@ -107,6 +110,12 @@ export function MonthGrid(props: MonthGridProps) {
   const large = useLargeText();
   const kept = foldedWeek(props.weeks)[0];
   const { onToggleFold, foldLabel } = props;
+  if (props.preview) return (
+    <PreviewMonth heading={monthHeading(props, large)}>
+      {renderWeekdays(props.weekdays, large)}
+      {kept && renderWeek(kept, props.onChooseDay, 0, true)}
+    </PreviewMonth>
+  );
   const handle = onToggleFold || foldLabel ? (guard: DragGuard) => (
     <Stack align="center">
       <GrabHandle variant="calendar" label={foldLabel} onPress={onToggleFold && (() => guard(onToggleFold))} />
@@ -125,14 +134,12 @@ export function MonthGrid(props: MonthGridProps) {
             <RoundButton
               label={props.previousLabel}
               icon="chevron-left"
-              disabled={props.atFirst}
-              onPress={props.onPrevious}
+              disabled={props.atFirst} onPress={props.onPrevious}
             />
             <RoundButton
               label={props.nextLabel}
               icon="chevron-right"
-              disabled={props.atLast}
-              onPress={props.onNext}
+              disabled={props.atLast} onPress={props.onNext}
             />
           </Stack>
         </Stack>

@@ -1,3 +1,4 @@
+import { PreviewReading } from '@/primitives/parts/welcome-demo';
 import { VerseSpans, type VerseSpan } from '@/primitives/parts/verse-spans';
 import { AppText } from '@/primitives/app-text';
 import { Stack } from '@/primitives/stack';
@@ -5,6 +6,7 @@ import { Stack } from '@/primitives/stack';
 export type ReadingVerse = VerseSpan & { startsParagraph?: boolean };
 
 export type ReadingTextProps = {
+  preview?: 'normal' | 'large';
   textStep?: number;
   heading?: string;
   reference?: string;
@@ -26,6 +28,7 @@ function paragraphsOf(verses: readonly ReadingVerse[]) {
 }
 
 export function ReadingText(props: ReadingTextProps) {
+  if (props.preview) return <PreviewReading large={props.preview === 'large'} text={props.verses[0].text} />;
   return (
     <Stack direction="column" gap="reading">
       {props.heading || props.reference ? (

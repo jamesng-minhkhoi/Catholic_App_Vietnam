@@ -47,6 +47,7 @@ const lightColors = pickColors(false);
 const darkColors = pickColors(true);
 const font = { ...tokens.font, regular: 'HankenGrotesk_400Regular', medium: 'HankenGrotesk_500Medium' } as const;
 const trackingFor: Partial<Record<TypeName, keyof typeof tokens.font>> = {
+  havenMonth: 'titleTracking', havenFeast: 'sectionTracking', havenReading: 'cardTitleTracking', havenLarge: 'cardTitleTracking',
   numberPage: 'numberTracking', number: 'numberTracking', title: 'titleTracking', name: 'titleTracking',
   section: 'sectionTracking', cardTitle: 'cardTitleTracking', dropCap: 'dropCapTracking',
 };
@@ -109,7 +110,7 @@ function buildShadows(dark: boolean): Record<ShadowName, ShadowValue> {
 }
 
 const shared = {
-  type, font, radius, size: tokens.size, edge: tokens.edge, space: tokens.space,
+  haven: tokens.haven, type, font, radius, size: tokens.size, edge: tokens.edge, space: tokens.space,
   gap: tokens.gap, padding: tokens.padding, blur: tokens.blur, motion: tokens.motion,
 } as const;
 const lightTheme = { ...shared, dark: false, color: lightColors, gradient: buildGradients(false), shadow: buildShadows(false) } as const;

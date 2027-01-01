@@ -5,7 +5,7 @@ import { LinearGradient } from 'expo-linear-gradient';
 
 import { useTheme, type Theme } from '@/theme/use-theme';
 
-export type GlassSurfaceVariant = 'tabBar' | 'mapCard' | 'panel' | 'shortSheet';
+export type GlassSurfaceVariant = 'welcome' | 'tabBar' | 'mapCard' | 'panel' | 'shortSheet';
 
 export type GlassFallbackProps = {
   variant: GlassSurfaceVariant;
@@ -20,6 +20,7 @@ function fallbackColor(variant: GlassSurfaceVariant, theme: Theme): string {
 }
 
 function gradientFor(variant: GlassSurfaceVariant, dark: boolean, theme: Theme) {
+  if (variant === 'welcome') return dark ? theme.gradient.havenGlassDark : theme.gradient.havenGlassLight;
   if (variant === 'tabBar') return dark ? theme.gradient.glassDarkTabBar : theme.gradient.glassLight;
   if (variant === 'mapCard') return theme.gradient.glassMapCard;
   return dark ? theme.gradient.glassDarkTabBar : theme.gradient.glassLight;
