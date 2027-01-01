@@ -338,22 +338,26 @@ export const tokens = {
     "title": {
       "size": 34,
       "line": 44,
-      "weight": 400
+      "weight": 400,
+      "family": "editorial"
     },
     "name": {
       "size": 28,
       "line": 36,
-      "weight": 400
+      "weight": 400,
+      "family": "editorial"
     },
     "section": {
       "size": 22,
       "line": 30,
-      "weight": 400
+      "weight": 400,
+      "family": "editorial"
     },
     "reading": {
       "size": 21,
       "line": 35,
-      "weight": 400
+      "weight": 400,
+      "family": "editorial"
     },
     "body": {
       "size": 17,
@@ -373,12 +377,14 @@ export const tokens = {
     "dropCap": {
       "size": 68,
       "line": 64,
-      "weight": 400
+      "weight": 400,
+      "family": "editorial"
     },
     "cardTitle": {
       "size": 20,
       "line": 27,
-      "weight": 400
+      "weight": 400,
+      "family": "editorial"
     },
     "calendarDay": {
       "size": 19,
@@ -418,6 +424,7 @@ export const tokens = {
   },
   "font": {
     "family": "Hanken Grotesk",
+    "editorialFamily": "Source Serif 4",
     "titleTracking": "-0.02em",
     "systemTabFamily": "System",
     "sectionTracking": "-0.015em",

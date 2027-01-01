@@ -59,7 +59,11 @@ function Pages() {
 }
 
 export default function RootLayout() {
-  const [loaded, error] = useFonts({ HankenGrotesk_400Regular, HankenGrotesk_500Medium });
+  const [loaded, error] = useFonts({
+    HankenGrotesk_400Regular, HankenGrotesk_500Medium,
+    SourceSerif4_400Regular: require('../../assets/fonts/source-serif-4/SourceSerif4-Regular.ttf'),
+    SourceSerif4_500Medium: require('../../assets/fonts/source-serif-4/SourceSerif4-Medium.ttf'),
+  });
 
   if (!loaded && !error) return null;
   return <DataProvider storage={phoneStorage}><ReadyPages /></DataProvider>;

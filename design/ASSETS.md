@@ -7,7 +7,7 @@ Status: locked by James on 31 December 2026. `../DESIGN.md` wins over this file.
 - Icons: 50 files in `icons/`, 24 grid, line 2 (chevron, close and check 2.5). Colour comes from `currentColor`. At other sizes keep the line at 2 pt on screen.
 - `tab-calendar` has no number inside. The app writes today's date there.
 - Solid tab icons cut their detail in white. On the black tab bar that detail must be `#2C2C2E`.
-- Font: Hanken Grotesk, 400 and 500, bundled in the app. Test with "Thánh lễ kế tiếp, Phục Sinh, Đấng, ướ, ể, ỗ".
+- Fonts: Hanken Grotesk, 400 and 500, for UI; Source Serif 4, 400 and 500, for editorial roles approved 2 January 2027. Both bundled locally; Source Serif 4 static fonts and SIL OFL licence in `app/assets/fonts/source-serif-4/`. Test with "Thánh lễ kế tiếp, Phục Sinh, Đấng, ướ, ể, ỗ".
 
 ## In the folder now
 

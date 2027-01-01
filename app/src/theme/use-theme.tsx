@@ -45,7 +45,7 @@ function pickColors(dark: boolean): Record<ColorName, string> {
 
 const lightColors = pickColors(false);
 const darkColors = pickColors(true);
-const font = { ...tokens.font, regular: 'HankenGrotesk_400Regular', medium: 'HankenGrotesk_500Medium' } as const;
+const font = { ...tokens.font, regular: 'HankenGrotesk_400Regular', medium: 'HankenGrotesk_500Medium', editorialRegular: 'SourceSerif4_400Regular', editorialMedium: 'SourceSerif4_500Medium' } as const;
 const trackingFor: Partial<Record<TypeName, keyof typeof tokens.font>> = {
   havenMonth: 'titleTracking', havenFeast: 'sectionTracking', havenReading: 'cardTitleTracking', havenLarge: 'cardTitleTracking',
   numberPage: 'numberTracking', number: 'numberTracking', title: 'titleTracking', name: 'titleTracking',
@@ -56,10 +56,13 @@ function buildType(): Record<TypeName, TextStyleToken> {
   const result = {} as Record<TypeName, TextStyleToken>;
   for (const name of Object.keys(tokens.type) as TypeName[]) {
     const entry = tokens.type[name];
+    const isMedium = entry.weight === 500;
     const trackingKey = trackingFor[name];
     const em = trackingKey ? Number.parseFloat(tokens.font[trackingKey]) : 0;
     result[name] = {
-      fontFamily: entry.weight === 500 ? font.medium : font.regular,
+      fontFamily: 'family' in entry && entry.family === 'editorial'
+        ? (isMedium ? font.editorialMedium : font.editorialRegular)
+        : (isMedium ? font.medium : font.regular),
       fontSize: entry.size,
       lineHeight: entry.line,
       letterSpacing: em * entry.size,

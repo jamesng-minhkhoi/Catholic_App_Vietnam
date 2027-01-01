@@ -133,10 +133,11 @@ describe('sample repositories', () => {
     expect(await repos.saved.replace(saved)).toEqual(saved);
 
     const sources = await repos.sources.getData();
-    expect(sources.items).toHaveLength(7);
+    expect(sources.items).toHaveLength(8);
     expect(sources.independenceNoticeVi).toContain('Ứng dụng độc lập');
     expect((await repos.sources.getById('source-bible-sample'))?.rightsCleared).toBe(false);
     expect((await repos.sources.getById('source-font-hanken'))?.rightsCleared).toBe(true);
+    expect((await repos.sources.getById('source-font-source-serif-4'))?.rightsCleared).toBe(true);
     expect(await repos.sources.getById('missing')).toBeNull();
   });
 });
