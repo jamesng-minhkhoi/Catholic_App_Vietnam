@@ -10,7 +10,7 @@ appId: host.exp.Exponent
     direction: DOWN
     timeout: 15000
 - tapOn: "Xem hướng dẫn"
-- assertVisible: "Cuộn xuống rồi chạm Đọc bài"
+- assertVisible: "Cuộn, chạm Đọc bài"
 - waitForAnimationToEnd
 - takeScreenshot: large-fixed-step1
 - swipe:

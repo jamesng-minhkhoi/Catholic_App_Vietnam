@@ -400,7 +400,7 @@ export const en: Words = {
   guide: {
     open: 'View guide', close: 'Close guide', progress: 'Guide progress', step: (n: number) => `Step ${n} of 6`,
     read: { title: 'Read today’s readings', action: 'Tap Read readings', location: 'Large button in the middle of the screen' },
-    readLarge: { title: 'Read today’s readings', action: 'Scroll down and tap Read', location: 'Red button below the photo' },
+    readLarge: { title: 'Read today’s readings', action: 'Scroll, tap Read', location: 'Red button below the photo' },
     font: { title: 'Adjust text size', action: 'Tap Aa', location: 'Top right' },
     larger: { title: 'Make text larger', action: 'Tap the large A', location: 'Lower panel, on the right' },
     largerMax: { title: 'Largest text size', action: 'Tap small A, then large A', location: 'Lower panel, left first' },

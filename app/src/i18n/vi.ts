@@ -382,7 +382,7 @@ export const vi = {
   guide: {
     open: 'Xem hướng dẫn', close: 'Đóng hướng dẫn', progress: 'Tiến độ hướng dẫn', step: (n: number) => `Bước ${n} trên 6`,
     read: { title: 'Đọc bài hôm nay', action: 'Chạm nút Đọc bài', location: 'Nút lớn ở giữa màn hình' },
-    readLarge: { title: 'Đọc bài hôm nay', action: 'Cuộn xuống rồi chạm Đọc bài', location: 'Nút đỏ dưới ảnh' },
+    readLarge: { title: 'Đọc bài hôm nay', action: 'Cuộn, chạm Đọc bài', location: 'Nút đỏ dưới ảnh' },
     font: { title: 'Chỉnh cỡ chữ', action: 'Chạm nút Aa', location: 'Góc trên, bên phải' },
     larger: { title: 'Phóng to chữ', action: 'Chạm chữ A lớn', location: 'Bảng dưới, bên phải' },
     largerMax: { title: 'Cỡ chữ lớn nhất', action: 'Chạm A nhỏ rồi A lớn', location: 'Bảng dưới, bên trái trước' },

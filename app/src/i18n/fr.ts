@@ -392,7 +392,7 @@ export const fr: Words = {
   guide: {
     open: 'Voir le guide', close: 'Fermer le guide', progress: 'Progression du guide', step: (n: number) => `Étape ${n} sur 6`,
     read: { title: 'Lire les lectures du jour', action: 'Touchez Lire', location: 'Grand bouton au centre de l’écran' },
-    readLarge: { title: 'Lectures du jour', action: 'Défilez vers le bas, puis touchez Lire', location: 'Bouton rouge sous la photo' },
+    readLarge: { title: 'Lectures du jour', action: 'Défilez, touchez Lire', location: 'Bouton rouge sous la photo' },
     font: { title: 'Ajuster la taille du texte', action: 'Touchez Aa', location: 'En haut, à droite' },
     larger: { title: 'Agrandir le texte', action: 'Touchez le grand A', location: 'Panneau du bas, à droite' },
     largerMax: { title: 'Taille maximale', action: 'Touchez le petit A, puis le grand A', location: 'Panneau du bas, à gauche d’abord' },

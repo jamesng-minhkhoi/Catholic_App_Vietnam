@@ -23,8 +23,8 @@ export function GuideProgress({ current, label, valueLabel, done = false }: Guid
     <View accessibilityElementsHidden importantForAccessibility="no-hide-descendants" pointerEvents="none" style={[styles.center, { width: diameter, height: diameter }]}>
       {Array.from({ length: SEGMENTS }, (_, index) => <GuideSegment key={index} index={index} current={value}
         diameter={diameter} stroke={stroke} circumference={circumference} length={length} />)}
-      <View style={styles.label}>{done ? <Icon name="check" size="icon" tone="textOnGlass" /> :
-        <AppText type="body" tone="textOnGlass">{value}/{SEGMENTS}</AppText>}</View>
+      <View style={[styles.label, { left: stroke * 2, right: stroke * 2 }]}>{done ? <Icon name="check" size="icon" tone="textOnGlass" /> :
+        <AppText type="body" tone="textOnGlass" fitNumber>{value}/{SEGMENTS}</AppText>}</View>
     </View>
   </View>;
 }

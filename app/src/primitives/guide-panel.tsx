@@ -40,8 +40,8 @@ export function GuidePanel(props: GuidePanelProps) {
   const close = <RoundButton icon="close" label={props.closeLabel} onPress={props.onClose} variant={mode === 'dark' ? 'onBlack' : 'light'} />;
   const copy = <Stack gap="s4" fill={!large}>
     {large ? null : <AppText type="section" tone="textOnGlass" role="header">{headline}</AppText>}
-    <AppText type="body" tone="textOnGlass">{props.action}</AppText>
-    {props.location && (!large || props.current !== 1) ? <AppText type="label" tone="textQuietOnGlass">{props.location}</AppText> : null}
+    <AppText type={large ? "label" : "body"} tone="textOnGlass">{props.action}</AppText>
+    {props.location && !large ? <AppText type="label" tone="textQuietOnGlass">{props.location}</AppText> : null}
   </Stack>;
   const finish = props.done ? <ThemeScope mode="light"><Button label={props.doneLabel} fullWidth onPress={props.onClose} /></ThemeScope> : null;
   const content = <Stack pad="s16" gap="s12">
