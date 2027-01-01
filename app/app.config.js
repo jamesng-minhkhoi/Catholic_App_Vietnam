@@ -1,8 +1,12 @@
 // Development fixtures are deliberately blocked from release configuration.
-function betaConfig(config) {
+function validateBetaIdentity(config) {
   if (!config.ios?.bundleIdentifier || !config.android?.package || !config.owner || !config.extra?.eas?.projectId) {
     throw new Error('Beta identity and EAS project must be configured for the approved owner before building.');
   }
+}
+
+function betaConfig(config) {
+  validateBetaIdentity(config);
   const icon = './assets/beta-icon.png';
   // EAS and Expo Prebuild normalize accented names differently. Use a stable native target
   // for iOS only, retaining the exact Vietnamese Home Screen display name.
