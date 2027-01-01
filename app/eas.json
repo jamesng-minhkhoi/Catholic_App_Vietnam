@@ -17,6 +17,13 @@
         "buildType": "app-bundle",
         "resourceClass": "medium"
       }
+    },
+    "beta-ios": {
+      "extends": "beta",
+      "env": {
+        "APP_BETA": "1",
+        "APP_IOS_ASCII_TARGET": "1"
+      }
     }
   },
   "submit": {
