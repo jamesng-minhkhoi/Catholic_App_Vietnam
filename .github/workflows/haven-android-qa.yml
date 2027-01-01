@@ -1,0 +1,111 @@
+name: Haven V10 Android QA (synthetic beta only)
+on:
+  push:
+    branches: [qa/haven-v10-android-20270101]
+permissions:
+  contents: read
+jobs:
+  haven-android:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 55
+    env:
+      APP_BETA: '1'
+      CI: 'true'
+      MAESTRO_CLI_NO_ANALYTICS: 'true'
+    defaults:
+      run:
+        working-directory: app
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+        with:
+          persist-credentials: false
+          fetch-depth: 0
+      - uses: actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38
+        with:
+          node-version: '24'
+      - name: Verify isolated inputs
+        run: |
+          git merge-base --is-ancestor 9c9901091b3830d818920d70c333a37310458854 HEAD
+          git merge-base --is-ancestor 8c775c1f3a92726c1cb78cecc11ca550b4b8b324 HEAD
+          git rev-parse HEAD HEAD^{tree}
+          node --version
+          java -version
+          df -h .
+      - name: Install locked dependencies and verify
+        run: |
+          npm ci
+          npm run typecheck
+          npm run lint
+          npm test -- --runInBand
+      - name: Install official Android emulator image and pinned Maestro CLI
+        run: |
+          mkdir -p qa-results
+          sdk_bin="${ANDROID_HOME:?}/cmdline-tools/latest/bin"
+          test -x "$sdk_bin/sdkmanager"
+          test -x "$sdk_bin/avdmanager"
+          "$sdk_bin/sdkmanager" --install 'platform-tools' 'emulator' 'system-images;android-35;google_apis;x86_64'
+          printf '%s\n' "$ANDROID_HOME/emulator" "$ANDROID_HOME/platform-tools" "$sdk_bin" >> "$GITHUB_PATH"
+          export ANDROID_AVD_HOME="$RUNNER_TEMP/haven-avds"
+          mkdir -p "$ANDROID_AVD_HOME"
+          printf 'ANDROID_AVD_HOME=%s\n' "$ANDROID_AVD_HOME" >> "$GITHUB_ENV"
+          echo no | "$sdk_bin/avdmanager" create avd -n havenqa -k 'system-images;android-35;google_apis;x86_64' -p "$ANDROID_AVD_HOME/havenqa.avd" --force
+          test -f "$ANDROID_AVD_HOME/havenqa.avd/config.ini"
+          "$ANDROID_HOME/emulator/emulator" -list-avds | grep -Fx havenqa
+          test -e /dev/kvm
+          sed -i -E '/^(hw.lcd.width|hw.lcd.height|hw.lcd.density|hw.ramSize)=/d' "$ANDROID_AVD_HOME/havenqa.avd/config.ini"
+          printf '\nhw.lcd.width=720\nhw.lcd.height=1600\nhw.lcd.density=280\nhw.ramSize=2048\n' >> "$ANDROID_AVD_HOME/havenqa.avd/config.ini"
+          curl -fsSLo "$RUNNER_TEMP/maestro.zip" https://github.com/mobile-dev-inc/Maestro/releases/download/cli-2.11.0/maestro.zip
+          curl -fsSLo "$RUNNER_TEMP/checksums_sha256.txt" https://github.com/mobile-dev-inc/Maestro/releases/download/cli-2.11.0/checksums_sha256.txt
+          (cd "$RUNNER_TEMP"; printf "%s  maestro.zip\n" 5384593cb4e7a106489e75a821d157dd43f4e438df6bc308b72e82c685e1283a | sha256sum -c -)
+          unzip -q "$RUNNER_TEMP/maestro.zip" -d "$RUNNER_TEMP/maestro-cli"
+          maestro_bin=$(find "$RUNNER_TEMP/maestro-cli" -type f -path '*/bin/maestro' -print -quit)
+          test -x "$maestro_bin"
+          "$maestro_bin" --version
+          dirname "$maestro_bin" >> "$GITHUB_PATH"
+          df -h .
+      - name: Generate and build native APK for emulator only
+        run: |
+          npx --no-install expo prebuild --platform android --no-install
+          cd android
+          ./gradlew :app:assembleRelease --no-daemon --max-workers=2
+      - name: Boot temporary Android emulator
+        run: |
+          if [ ! -r /dev/kvm ] || [ ! -w /dev/kvm ]; then
+            sudo chown "$USER" /dev/kvm
+          fi
+          emulator -avd havenqa -no-window -no-audio -no-boot-anim -no-snapshot -gpu swiftshader_indirect -accel on >qa-results/emulator.log 2>&1 &
+          timeout 300 adb wait-for-device
+          for n in $(seq 1 90); do
+            if [ "$(adb shell getprop sys.boot_completed | tr -d '\r')" = 1 ]; then break; fi
+            sleep 3
+          done
+          test "$(adb shell getprop sys.boot_completed | tr -d '\r')" = 1
+          adb shell input keyevent 82
+          adb shell getprop ro.build.version.sdk | tee qa-results/api.txt
+          adb shell wm size | tee qa-results/device-size.txt
+          adb shell wm density | tee qa-results/device-density.txt
+          apk=android/app/build/outputs/apk/release/app-release.apk
+          test -f "$apk"
+          sha256sum "$apk" | tee qa-results/apk-sha256.txt
+          adb install "$apk"
+      - name: Run real native Haven and SQLite restart flow
+        run: |
+          maestro --version
+          adb logcat -v threadtime >qa-results/live-logcat.txt 2>&1 &
+          (while adb get-state 2>/dev/null | grep -q device; do date -u; free -m; df -h .; pgrep -a -f "qemu-system|emulator -avd" || true; sleep 10; done) >qa-results/emulator-health.txt 2>&1 &
+          maestro test --format junit --output qa-results/junit.xml --test-output-dir qa-results/maestro --debug-output qa-results/debug e2e/haven-android-qa.yaml
+      - name: Capture failure screen and app logs
+        if: always()
+        run: |
+          mkdir -p qa-results
+          if adb get-state 2>/dev/null | grep -q device; then
+            adb exec-out screencap -p >qa-results/final-screen.png || true
+            adb logcat -d -s ReactNativeJS AndroidRuntime >qa-results/app-logcat.txt || true
+          fi
+      - uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f
+        if: always()
+        with:
+          name: haven-android-qa
+          path: app/qa-results
+          retention-days: 3
+          if-no-files-found: warn

@@ -1,0 +1,39 @@
+appId: com.doclap.ngaymoi
+---
+- launchApp:
+    clearState: true
+- extendedWaitUntil:
+    visible: 'Tiếp tục'
+    timeout: 30000
+- waitForAnimationToEnd
+- takeScreenshot: android-haven-calendar
+- tapOn: 'Tiếp tục'
+- extendedWaitUntil:
+    visible: 'Giảm cỡ chữ mẫu'
+    timeout: 15000
+- waitForAnimationToEnd
+- takeScreenshot: android-haven-reader
+- tapOn: 'Giảm cỡ chữ mẫu'
+- tapOn: 'Tăng cỡ chữ mẫu'
+- waitForAnimationToEnd
+- takeScreenshot: android-haven-reader-result
+- tapOn: 'Tiếp tục'
+- extendedWaitUntil:
+    visible: 'Bắt đầu'
+    timeout: 15000
+- waitForAnimationToEnd
+- takeScreenshot: android-haven-churches
+- tapOn: 'Bắt đầu'
+- extendedWaitUntil:
+    visible: 'Đọc bài'
+    timeout: 30000
+- assertNotVisible: 'Không lưu được cài đặt, thử lại'
+- takeScreenshot: android-haven-complete
+- stopApp
+- launchApp:
+    clearState: false
+- extendedWaitUntil:
+    visible: 'Đọc bài'
+    timeout: 30000
+- assertNotVisible: 'Tiếp tục'
+- takeScreenshot: android-haven-restart
