@@ -7,7 +7,6 @@ import * as back from '@/services/back';
 import * as motion from '@/theme/motion';
 import { AccessibilityInfo, Dimensions, StyleSheet } from 'react-native';
 import { SafeAreaInsetsContext } from 'react-native-safe-area-context';
-
 const insets = { top: 0, bottom: 0, left: 0, right: 0 };
 
 function expectType(text: ReturnType<typeof screen.getByText>, size: number, line: number) {
@@ -38,20 +37,21 @@ test('offline route, settled reduced motion, local stepper and fresh launch', as
   const days = jest.spyOn(repositories.days, 'getDay');
   const churches = jest.spyOn(repositories.churches, 'list');
   const first = await open(repositories);
-  expectType(screen.getByRole('header', { name: 'Biết hôm nay lễ gì, 1/3' }), 28, 36);
-  expect(screen.getByRole('image', { name: /2027.*Thánh Maria, Mẹ Thiên Chúa.*Áo lễ trắng/ })).toBeOnTheScreen();
+  expectType(screen.getByRole('header', { name: 'Biết hôm nay lễ gì, 1/3' }), 34, 44);
+  expect(screen.getByRole('image', { name: /2027.*Thánh Basiliô Cả và Thánh Grêgôriô Nadien.*Áo lễ trắng/ })).toBeOnTheScreen();
   expect(screen.getAllByRole('button')).toHaveLength(2);
   await press('Tiếp tục');
   expect(screen.getByText('Đọc Lời Chúa rõ hơn')).toBeOnTheScreen();
-  expectType(screen.getByText(/Xin cho ngày mới/), 25, 38);
+  expectType(screen.getByText(/Xin cho ngày mới/, { includeHiddenElements: true }), 25, 38);
   await press('Giảm cỡ chữ mẫu');
-  expectType(screen.getByText(/Xin cho ngày mới/), 21, 34);
+  expectType(screen.getByText(/Xin cho ngày mới/, { includeHiddenElements: true }), 21, 34);
   await press('Tăng cỡ chữ mẫu');
-  expectType(screen.getByText(/Xin cho ngày mới/), 25, 38);
+  expectType(screen.getByText(/Xin cho ngày mới/, { includeHiddenElements: true }), 25, 38);
   await press('Tiếp tục');
-  expect(screen.getByText('Biết giờ lễ trước khi đi')).toBeOnTheScreen();
-  expectType(screen.getByText('Minh hoạ · Dữ liệu mẫu'), 13, 18);
-  expect(screen.getByRole('image', { name: /giáo xứ mẫu.*Mẫu A.*17:30.*Mẫu B.*18:00/ })).toBeOnTheScreen();
+  expect(screen.getByText('Tìm nhà thờ để đi lễ')).toBeOnTheScreen();
+  expectType(screen.getByText('Minh hoạ · Dữ liệu mẫu'), 15, 21);
+  expect(screen.getByRole('image', { name: /giáo xứ mẫu.*Mẫu A.*Chưa xác minh giờ lễ.*Mẫu B.*Chưa xác minh giờ lễ/ })).toBeOnTheScreen();
+  expect(screen.queryAllByText(/^(17:30|18:00)$/)).toHaveLength(0);
   expect(screen.getAllByRole('button')).toHaveLength(2);
   expect(days).not.toHaveBeenCalled();
   expect(churches).not.toHaveBeenCalled();
@@ -104,7 +104,7 @@ test.each([
   await open(repositories);
   expect(screen.getByText(title)).toBeOnTheScreen();
   await press(next);
-  expect(screen.getByText(label)).toBeOnTheScreen();
+  expect(screen.getByRole('image', { name: new RegExp(label) })).toBeOnTheScreen();
   await press(skip);
   expect(await repositories.preferences.load()).toEqual({ ...prefs, welcomeSeen: true });
 });
@@ -133,13 +133,13 @@ test('double text and reduced transparency keep the reader controls and exit ava
   try {
     await open();
     await press('Tiếp tục');
-    const reading = screen.getByText(/Xin cho ngày mới/);
+    const reading = screen.getByText(/Xin cho ngày mới/, { includeHiddenElements: true });
     expect([reading.props.allowFontScaling, reading.props.maxFontSizeMultiplier]).toEqual([true, 1]);
     expectType(reading, 25, 38);
     await press('Giảm cỡ chữ mẫu');
-    expectType(screen.getByText(/Xin cho ngày mới/), 21, 34);
+    expectType(screen.getByText(/Xin cho ngày mới/, { includeHiddenElements: true }), 21, 34);
     await press('Tiếp tục');
-    expect(screen.getByText('Biết giờ lễ trước khi đi').props.numberOfLines).toBeUndefined();
+    expect(screen.getByText('Tìm nhà thờ để đi lễ').props.numberOfLines).toBeUndefined();
     expect(solid).toHaveBeenCalled();
     await press('Bỏ qua');
     expect(screen.getByText('Hôm nay')).toBeOnTheScreen();
