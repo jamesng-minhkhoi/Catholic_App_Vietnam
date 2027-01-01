@@ -1,0 +1,82 @@
+[
+  {
+    "key": "tan-dinh",
+    "name": "Tân Định",
+    "address": "289 Hai Bà Trưng",
+    "parish": "https://tgpsaigon.net/gioi-thieu-giao-xu/tan-dinh-949",
+    "author": "Ngô Trung",
+    "license": "CC BY-SA 3.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/3.0/",
+    "source": "https://commons.wikimedia.org/wiki/File:Nh%C3%A0_th%E1%BB%9D_T%C3%A2n_%C4%90%E1%BB%8Bnh.jpg",
+    "original": "https://upload.wikimedia.org/wikipedia/commons/a/a5/Nh%C3%A0_th%E1%BB%9D_T%C3%A2n_%C4%90%E1%BB%8Bnh.jpg",
+    "coordinate_source": "https://www.openstreetmap.org/way/60118189",
+    "coords": [
+      10.78835,
+      106.69066
+    ]
+  },
+  {
+    "key": "cho-dui",
+    "name": "Chợ Đũi (Huyện Sỹ)",
+    "address": "1 Tôn Thất Tùng",
+    "parish": "https://tgpsaigon.net/gioi-thieu-giao-xu/giao-xu-cho-dui-709",
+    "author": "Bùi Thụy Đào Nguyên",
+    "license": "CC BY-SA 3.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/3.0/",
+    "source": "https://commons.wikimedia.org/wiki/File:Nh%C3%A0_th%E1%BB%9D_huy%E1%BB%87n_S%E1%BB%B9_%E1%BB%9F_HCM.jpg",
+    "original": "https://upload.wikimedia.org/wikipedia/commons/b/b1/Nh%C3%A0_th%E1%BB%9D_huy%E1%BB%87n_S%E1%BB%B9_%E1%BB%9F_HCM.jpg",
+    "coordinate_source": "https://www.openstreetmap.org/way/907280822",
+    "coords": [
+      10.76861,
+      106.68896
+    ]
+  },
+  {
+    "key": "cho-quan",
+    "name": "Chợ Quán",
+    "address": "120 Trần Bình Trọng",
+    "parish": "https://tgpsaigon.net/gioi-thieu-giao-xu/cho-quan-701",
+    "author": "Ngô Trung",
+    "license": "CC BY-SA 3.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/3.0/",
+    "source": "https://commons.wikimedia.org/wiki/File:Nh%C3%A0_th%E1%BB%9D_Ch%E1%BB%A3_Qu%C3%A1n.JPG",
+    "original": "https://upload.wikimedia.org/wikipedia/commons/d/d1/Nh%C3%A0_th%E1%BB%9D_Ch%E1%BB%A3_Qu%C3%A1n.JPG",
+    "coordinate_source": "https://www.wikidata.org/wiki/Q10800884",
+    "coords": [
+      10.7575,
+      106.6816667
+    ]
+  },
+  {
+    "key": "da-minh",
+    "name": "Đa Minh (Ba Chuông)",
+    "address": "190 Lê Văn Sỹ",
+    "parish": "https://tgpsaigon.net/gioi-thieu-giao-xu/da-minh-715",
+    "author": "Karel Bilek",
+    "license": "CC BY-SA 4.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "source": "https://commons.wikimedia.org/wiki/File:Nha_Tho_Da_Minh_Ba_Chuong_09.jpg",
+    "original": "https://upload.wikimedia.org/wikipedia/commons/a/a7/Nha_Tho_Da_Minh_Ba_Chuong_09.jpg",
+    "coordinate_source": "https://www.openstreetmap.org/way/371278740",
+    "coords": [
+      10.79396,
+      106.6695
+    ]
+  },
+  {
+    "key": "duc-ba",
+    "name": "Đức Bà (Chánh Tòa)",
+    "address": "1 Công xã Paris",
+    "parish": "https://tgpsaigon.net/gioi-thieu-giao-xu/duc-ba-chanh-toa-sai-gon-705",
+    "author": "P. Hughes",
+    "license": "CC BY 4.0",
+    "license_url": "https://creativecommons.org/licenses/by/4.0/",
+    "source": "https://commons.wikimedia.org/wiki/File:Ho_Chi_MInh_CIty_-_Notre-Dame_Cathedral_Basilica_of_Saigon.jpg",
+    "original": "https://upload.wikimedia.org/wikipedia/commons/f/f5/Ho_Chi_MInh_CIty_-_Notre-Dame_Cathedral_Basilica_of_Saigon.jpg",
+    "coordinate_source": "https://www.openstreetmap.org/way/801950766",
+    "coords": [
+      10.77977,
+      106.69906
+    ]
+  }
+]
