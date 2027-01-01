@@ -24,8 +24,8 @@ jobs:
           node-version: '24'
       - name: Confirm app tree exactly equals merged main
         run: |
-          git merge-base --is-ancestor 0ab9bba3d13f7a8a6b1d6ad40f64ad5f154b9ab8 HEAD
-          git diff --exit-code 0ab9bba3d13f7a8a6b1d6ad40f64ad5f154b9ab8 HEAD -- .
+          git merge-base --is-ancestor 081adc66b850282aa979d76843d320e8dc651390 HEAD
+          git diff --exit-code 081adc66b850282aa979d76843d320e8dc651390 HEAD -- .
           git rev-parse HEAD
       - name: Locked dependencies and test suite
         run: |
