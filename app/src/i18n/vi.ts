@@ -120,6 +120,9 @@ export const vi = {
     hourNotFound: 'Không tìm thấy giờ kinh này',
   },
   churchDetail: {
+    homeChurch: 'Nhà thờ của tôi',
+    setHomeChurch: 'Đặt làm nhà thờ của tôi',
+    removeHomeChurch: 'Bỏ nhà thờ của tôi',
     photoSource: 'Nguồn ảnh nhà thờ',
     saveChurch: 'Lưu nhà thờ',
     call: 'Gọi',
@@ -140,6 +143,10 @@ export const vi = {
     bookNotFound: 'Không tìm thấy sách này',
   },
   bibleReader: {
+    serpentArtLabel: "Tranh khắc: ông Môsê chỉ con rắn đồng",
+    serpentArtCaption: "Con rắn đồng · Gustave Doré, 1866 (Ds 21,4–9)",
+    lightArtLabel: "Tranh khắc: luồng sáng mở ra giữa mây tối",
+    lightArtCaption: "Ánh sáng · Gustave Doré, 1866 (St 1,1–5)",
     switchChapter: 'Chuyển chương',
     chapter: (chapter: number): string => `Chương ${chapter}`,
     versesFromTo: (start: number, end: number): string => `Câu ${start} đến ${end}`,
@@ -153,6 +160,7 @@ export const vi = {
     copyNotAllowed: 'Bản dịch này không cho sao chép',
   },
   map: {
+    approxDistance: (distance: string) => `Khoảng ${distance} đường chim bay`,
     youAreHere: 'Bạn đang ở đây',
     backToMe: 'Về chỗ bạn',
     noTime: 'Chưa có giờ',
@@ -371,6 +379,7 @@ export const vi = {
     bookOrChapterNotFound: 'Không tìm thấy sách hoặc chương này',
   },
   churches: {
+    externalSearch: 'Tìm trên Google Maps',
     searchPlaceholder: 'Tên nhà thờ, phường, tỉnh',
     searchPlaceholderShort: 'Tên nhà thờ, phường',
     nearYou: 'Gần bạn',

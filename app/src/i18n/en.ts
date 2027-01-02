@@ -138,6 +138,9 @@ export const en: Words = {
     hourNotFound: 'This Hour was not found',
   },
   churchDetail: {
+    homeChurch: 'My church',
+    setHomeChurch: 'Set as my church',
+    removeHomeChurch: 'Remove my church',
     photoSource: 'Church photo credit',
     saveChurch: 'Save church',
     call: 'Call',
@@ -158,6 +161,10 @@ export const en: Words = {
     bookNotFound: 'Book not found',
   },
   bibleReader: {
+    serpentArtLabel: "Engraving: Moses points to the bronze serpent",
+    serpentArtCaption: "The Bronze Serpent · Gustave Doré, 1866 (Num 21:4–9)",
+    lightArtLabel: "Engraving: light breaks through dark clouds",
+    lightArtCaption: "The Creation of Light · Gustave Doré, 1866 (Gen 1:1–5)",
     switchChapter: 'Change chapter',
     chapter: (chapter: number): string => `Chapter ${chapter}`,
     versesFromTo: (start: number, end: number): string => `Verses ${start} to ${end}`,
@@ -171,6 +178,7 @@ export const en: Words = {
     copyNotAllowed: 'This edition does not allow copying',
   },
   map: {
+    approxDistance: (distance: string) => `About ${distance} straight-line`,
     youAreHere: 'You are here',
     backToMe: 'Back to my location',
     noTime: 'No time yet',
@@ -389,6 +397,7 @@ export const en: Words = {
     bookOrChapterNotFound: 'Book or chapter not found',
   },
   churches: {
+    externalSearch: 'Search Google Maps',
     searchPlaceholder: 'Church, ward, province',
     searchPlaceholderShort: 'Church, ward name',
     nearYou: 'Near you',

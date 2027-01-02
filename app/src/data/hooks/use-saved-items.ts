@@ -49,3 +49,14 @@ export function usePrayerBookmark(prayer?: Prayer | null) {
     });
   } };
 }
+
+export function useHomeChurch(church?: Church | null) {
+  const state = useSavedChange();
+  const homeChurchId = state.snapshot.data?.homeChurchId ?? null;
+  const selected = Boolean(church && homeChurchId === church.id);
+  return { homeChurchId, selected, disabled: !church || church.sample || state.disabled, failed: state.failed,
+    toggle: () => {
+      if (!church || church.sample) return;
+      return state.change(previous => ({ ...previous, homeChurchId: previous.homeChurchId === church.id ? null : church.id }));
+    } };
+}

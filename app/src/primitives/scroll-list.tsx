@@ -23,6 +23,7 @@ export type ScrollListProps<ItemT> = {
   footer?: ReactNode;
   bottomInset?: ScrollBottomInset;
   stickyHeaderIndices?: number[];
+  onScrollOffsetChange?: (offset: number) => void;
 };
 
 function insetFor(bottomInset: ScrollBottomInset, theme: Theme): number {
@@ -54,12 +55,12 @@ function topEdge(variant: ScrollListVariant): ReactElement | undefined {
   return variant === 'sticky' ? <SoftEdge variant="statusBar" placement="top" /> : undefined;
 }
 
-function scrollEvents(variant: ScrollListVariant, bar: ReactElement | undefined, offset: SharedValue<number>) {
-  if (variant !== 'photo' && !bar) return {};
+function scrollEvents(variant: ScrollListVariant, bar: ReactElement | undefined, offset: SharedValue<number>, changed?: (offset: number) => void) {
+  if (variant !== 'photo' && !bar && !changed) return {};
   return {
     scrollEventThrottle: 16,
     onScroll: (event: import('react-native').NativeSyntheticEvent<import('react-native').NativeScrollEvent>) =>
-      offset.set(event.nativeEvent.contentOffset.y),
+      { offset.set(event.nativeEvent.contentOffset.y); changed?.(event.nativeEvent.contentOffset.y); },
   };
 }
 
@@ -74,7 +75,7 @@ export function ScrollList<ItemT>({
   fixedBar, header,
   footer,
   bottomInset = 'tabBar',
-  stickyHeaderIndices,
+  stickyHeaderIndices, onScrollOffsetChange,
 }: ScrollListProps<ItemT>) {
   const theme = useTheme();
   const scrollOffset = useSharedValue(0);
@@ -83,7 +84,7 @@ export function ScrollList<ItemT>({
 
   const barHeight = theme.size.roundButton + theme.space.s4 * 2;
   const fade = useAnimatedStyle(() => ({ opacity: Math.min(1, Math.max(0, scrollOffset.get() / barHeight)) }));
-  const events = scrollEvents(variant, fixedBar, scrollOffset);
+  const events = scrollEvents(variant, fixedBar, scrollOffset, onScrollOffsetChange);
   const margin = theme.size.sideMargin;
   const bleed = variant === 'reading' || Boolean(fixedBar);
   const list = (

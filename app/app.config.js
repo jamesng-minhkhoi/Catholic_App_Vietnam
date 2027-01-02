@@ -27,5 +27,13 @@ module.exports = ({ config }) => {
   if (release) {
     throw new Error('Release blocked: the live DataProvider still uses synthetic sample repositories. Replace with validated, rights-cleared content packs and complete the release checklist in STATUS.md before enabling production builds.');
   }
-  return process.env.APP_BETA === '1' ? betaConfig(config) : config;
+  // Android Maps uses a separately provisioned, package/certificate-restricted SDK key.
+  // Do not enable Google Places, map IDs, or any other billable service.
+  const key = process.env.NGAYMOI_ANDROID_MAPS_KEY?.trim();
+  const configured = key ? {
+    ...config,
+    android: { ...config.android, config: { ...config.android?.config, googleMaps: { apiKey: key } } },
+    extra: { ...config.extra, androidMapsConfigured: true },
+  } : config;
+  return process.env.APP_BETA === '1' ? betaConfig(configured) : configured;
 };

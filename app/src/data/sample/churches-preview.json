@@ -85,6 +85,36 @@
       "photoSourceId": "source-photo-church-hcm-cho-dui"
     },
     {
+      "id": "church-hcm-duc-ba",
+      "nameVi": "Đức Bà (Chánh Tòa)",
+      "addressVi": "1 Công xã Paris, phường Sài Gòn, Thành phố Hồ Chí Minh",
+      "wardVi": "Sài Gòn",
+      "provinceVi": "Thành phố Hồ Chí Minh",
+      "dioceseId": "diocese-hcm",
+      "timezone": "Asia/Ho_Chi_Minh",
+      "patronVi": null,
+      "phone": null,
+      "distanceKm": null,
+      "distanceLabelVi": null,
+      "scheduleStatus": "missing",
+      "verifiedOn": null,
+      "nextMassTime": null,
+      "nextMassIsUrgent": false,
+      "schedules": [],
+      "sample": false,
+      "photoAsset": "places/church-hcm-duc-ba",
+      "patronAvatarAsset": null,
+      "previewAvatarAsset": "places/church-hcm-duc-ba",
+      "coords": {
+        "lat": 10.77977,
+        "lng": 106.69906,
+        "sample": false
+      },
+      "verifiedLabelVi": "Chưa xác minh giờ lễ",
+      "sourceId": "source-identity-church-hcm-duc-ba",
+      "photoSourceId": "source-photo-church-hcm-duc-ba"
+    },
+    {
       "id": "church-hcm-cho-quan",
       "nameVi": "Chợ Quán",
       "addressVi": "120 Trần Bình Trọng, phường Chợ Quán, Thành phố Hồ Chí Minh",
@@ -143,36 +173,6 @@
       "verifiedLabelVi": "Chưa xác minh giờ lễ",
       "sourceId": "source-identity-church-hcm-da-minh",
       "photoSourceId": "source-photo-church-hcm-da-minh"
-    },
-    {
-      "id": "church-hcm-duc-ba",
-      "nameVi": "Đức Bà (Chánh Tòa)",
-      "addressVi": "1 Công xã Paris, phường Sài Gòn, Thành phố Hồ Chí Minh",
-      "wardVi": "Sài Gòn",
-      "provinceVi": "Thành phố Hồ Chí Minh",
-      "dioceseId": "diocese-hcm",
-      "timezone": "Asia/Ho_Chi_Minh",
-      "patronVi": null,
-      "phone": null,
-      "distanceKm": null,
-      "distanceLabelVi": null,
-      "scheduleStatus": "missing",
-      "verifiedOn": null,
-      "nextMassTime": null,
-      "nextMassIsUrgent": false,
-      "schedules": [],
-      "sample": false,
-      "photoAsset": "places/church-hcm-duc-ba",
-      "patronAvatarAsset": null,
-      "previewAvatarAsset": "places/church-hcm-duc-ba",
-      "coords": {
-        "lat": 10.77977,
-        "lng": 106.69906,
-        "sample": false
-      },
-      "verifiedLabelVi": "Chưa xác minh giờ lễ",
-      "sourceId": "source-identity-church-hcm-duc-ba",
-      "photoSourceId": "source-photo-church-hcm-duc-ba"
     }
   ]
 }

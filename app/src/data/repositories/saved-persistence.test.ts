@@ -3,6 +3,14 @@ import { SampleSavedRepository } from './saved-repository';
 import { createMemoryStorage } from '../../services/storage';
 
 describe('saved collection storage', () => {
+  it('persists and clears the selected home church', async () => {
+    const storage = createMemoryStorage();
+    const repository = new SampleSavedRepository(storage);
+    await repository.update(current => ({ ...current, homeChurchId: 'church-hcm-duc-ba' }));
+    expect((await new SampleSavedRepository(storage).getSaved()).homeChurchId).toBe('church-hcm-duc-ba');
+    await repository.update(current => ({ ...current, homeChurchId: null }));
+    expect((await new SampleSavedRepository(storage).getSaved()).homeChurchId).toBeNull();
+  });
   it('serializes independent updates without losing either one after restart', async () => {
     const storage = createMemoryStorage();
     const repository = new SampleSavedRepository(storage);

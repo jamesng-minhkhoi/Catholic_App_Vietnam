@@ -19,6 +19,7 @@ export type ChipRowProps = {
   reading?: boolean;
   fade?: boolean;
   disabledKey?: string;
+  disabledKeys?: readonly string[];
 };
 
 export function ChipRow({
@@ -28,7 +29,7 @@ export function ChipRow({
   role = 'radio',
   reading,
   fade,
-  disabledKey,
+  disabledKey, disabledKeys,
 }: ChipRowProps) {
   const large = useLargeText();
   const chips = items.map((item) => (
@@ -40,7 +41,7 @@ export function ChipRow({
       emoji={item.emoji}
       role={role}
       selected={item.key === selectedKey}
-      disabled={item.key === disabledKey}
+      disabled={item.key === disabledKey || disabledKeys?.includes(item.key)}
       onPress={() => onChoose(item.key)}
     />
   ));

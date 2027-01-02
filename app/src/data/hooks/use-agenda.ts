@@ -6,7 +6,7 @@ import { useMonth } from './use-day';
 import { useToday } from './use-today';
 import { useFeasts } from './use-feasts';
 
-export { picture, heroFocal } from './pictures';
+export { picture } from './pictures';
 
 function useRecords(date: CalendarDate) {
   const next = adjacentMonth(date, true);
@@ -52,4 +52,18 @@ export function useAgenda() {
     previous: () => choose(adjacentMonth(date, false)),
     next: () => choose(adjacentMonth(date, true)),
   };
+}
+
+// Keep the authoritative title for detail and spoken accessibility; avoid repeating the weekday in the agenda only.
+const vietnameseWeekdays = ['Thứ Hai', 'Thứ Ba', 'Thứ Tư', 'Thứ Năm', 'Thứ Sáu', 'Thứ Bảy', 'Chúa Nhật'];
+export function agendaTitle(title: string | null | undefined, weekday: number) {
+  if (!title) return undefined;
+  const prefix = vietnameseWeekdays[weekday];
+  if (!prefix || !title.toLocaleLowerCase('vi').startsWith(prefix.toLocaleLowerCase('vi') + ' ')) return title;
+  const remaining = title.slice(prefix.length).trim();
+  return remaining ? remaining[0].toLocaleUpperCase('vi') + remaining.slice(1) : title;
+}
+export function agendaFeastPhoto(asset?: string | null) {
+  if (asset === 'feasts/hien-linh-wide.webp') return require('../../../assets/photos/approved-c4/lich-ngang.jpg') as number;
+  return undefined;
 }

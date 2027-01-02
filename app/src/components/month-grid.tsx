@@ -68,24 +68,25 @@ function renderWeek(days: readonly (MonthGridDay | null)[], onChooseDay: (key: s
 
 function monthHeading(props: MonthGridProps, large: boolean) {
   const type = props.preview ? 'havenMonth' : 'title';
+  const text = <AppText type={type}>
+    <AppText type={type}>{props.monthLabel}</AppText>{' '}
+    <AppText type={type} tone="textLargeGrey">{props.yearLabel}</AppText>
+  </AppText>;
+  const constrained = large && Boolean(props.onPick);
   const title = (
-    <Stack direction="row" align="center" gap="s4" wrap={large}>
-      <AppText type={type}>
-        <AppText type={type}>{props.monthLabel}</AppText>{' '}
-        <AppText type={type} tone="textLargeGrey">{props.yearLabel}</AppText>
-      </AppText>
+    <Stack direction="row" align="center" gap="s4" wrap={large && !constrained}>
+      {constrained ? <Stack fill>{text}</Stack> : text}
       {props.onPick && <Icon name="chevron-right" down size="iconClear" tone="textQuiet" />}
     </Stack>
   );
   return (
-    <Stack fill={!large} align="flex-start">
+    <Stack fill={!large} align={constrained ? 'stretch' : 'flex-start'}>
       {props.onPick ? (
         <Press label={props.pickLabel ?? props.monthLabel} onPress={props.onPick}>{title}</Press>
       ) : title}
     </Stack>
   );
 }
-
 function renderWeekdays(weekdays: readonly string[], large: boolean) {
   return (
     <Stack direction="row" align="center">
@@ -97,7 +98,6 @@ function renderWeekdays(weekdays: readonly string[], large: boolean) {
     </Stack>
   );
 }
-
 /** Folded, the month keeps the week being looked at: the chosen day, else today, else the first week. */
 function foldedWeek(weeks: MonthGridProps['weeks']) {
   const chosen = weeks.find((week) => week.some((day) => day?.chosen));

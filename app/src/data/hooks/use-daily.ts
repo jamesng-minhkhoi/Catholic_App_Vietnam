@@ -9,7 +9,7 @@ import { useSaved } from './use-saved';
 import { useNextMass } from './use-next-mass';
 import { useDownloadPack } from './use-downloads';
 import { useDay } from './use-day';
-import { picture, heroFocal } from './use-agenda';
+import { picture } from './use-agenda';
 
 function useOffline() {
   const network = useNetwork();
@@ -63,6 +63,11 @@ function useUpcoming(today: ReturnType<typeof useToday>) {
   return feast && date ? feast : undefined;
 }
 
+export function todayFeastPhoto(asset?: string | null) {
+  if (asset === 'feasts/hien-linh-wide.webp') return require('../../../assets/photos/approved-c4/w-epiphany.jpg') as number;
+  return picture(asset);
+}
+
 export function useDaily() {
   const today = useToday();
   const iso = toIsoDate(today);
@@ -74,7 +79,6 @@ export function useDaily() {
   return {
     ...record, iso, civil: { ...today, weekday: weekdayIndex(today) }, church, mass, feast: useUpcoming(today), offline: useOffline(),
     savedOn: updated && fromIsoDate(updated),
-    focal: heroFocal(record.day?.heroAsset),
     photo: picture(record.day?.heroAsset),
     meta: [record.day?.vestmentLabelVi, record.day?.lunarDateLabelVi].filter(Boolean).join(', '),
   };
