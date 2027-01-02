@@ -10,12 +10,15 @@ import { Icon } from '@/primitives/icon';
 import { RaisedSurface } from '@/primitives/parts/raised-surface';
 import { useTappable } from '@/primitives/parts/use-tappable';
 import { Stack } from '@/primitives/stack';
+import { FeastLandscape } from '@/primitives/parts/feast-landscape';
 import { Thumb } from '@/primitives/thumb';
 import { TodayMark } from '@/primitives/today-mark';
 import { ThemeScope, useTheme } from '@/theme/use-theme';
 
 export type TimelineRowProps = {
   preview?: boolean;
+  agenda?: boolean;
+  feastPhoto?: PictureSource;
   weekday: string;
   day: number | string;
   label: string;
@@ -38,22 +41,24 @@ function renderRail(props: TimelineRowProps) {
       <TodayMark variant="weekday" day={props.weekday} />
       {props.today ? <ThemeScope mode="system"><TodayMark variant="today" day={String(props.day)} /></ThemeScope>
         : <TodayMark variant="day" day={String(props.day)} />}
-      {props.last ? null : <RailLine />}
+      {props.last || props.agenda ? null : <RailLine />}
     </Box>
   );
 }
 
 function renderBody(props: TimelineRowProps) {
+  const wideFeast = Boolean(props.agenda && props.feastPhoto);
   return (
     <Stack direction="row" align="center" gap="groupTight">
       {props.thumb ? <Thumb source={props.thumb} label={props.thumbLabel ?? props.title} variant="saint" /> : null}
       <Stack direction="column" gap="pairTight" fill>
         {props.title ? (
-          <AppText type="body">{props.title}</AppText>
+          <AppText type={wideFeast ? "section" : "body"}>{props.title}</AppText>
         ) : (
           <AppText type="body" tone="textQuiet">{props.missingText}</AppText>
         )}
         {props.subtitle ? <TimelineSubtitle vestmentVariant={props.vestmentVariant} text={props.subtitle} /> : null}
+        {props.feastPhoto && <Stack padY="s8"><FeastLandscape source={props.feastPhoto} label={props.label} /></Stack>}
       </Stack>
       {props.chevron ? <Icon name="chevron-right" size="iconChevron" tone="iconMuted" /> : null}
     </Stack>
@@ -88,7 +93,9 @@ export function TimelineRow(props: TimelineRowProps) {
         minHeight: props.missingText ? theme.size.rowMin : undefined,
         flexDirection: 'row',
         alignItems: 'stretch',
-        gap: theme.gap.groupTight,
+        gap: props.agenda ? theme.size.timelineGap : theme.gap.groupTight,
+        borderBottomColor: props.agenda ? theme.color.divider : undefined,
+        borderBottomWidth: props.agenda && !props.last ? 1 : undefined,
       }}
       pressableProps={pressableProps}
     >

@@ -24,6 +24,19 @@ export type MapCardProps = {
   onPress?: () => void;
 };
 
+function renderMapCardContent({ name, address, time, timeLabel, noTimeLabel, soonest, large }: Pick<MapCardProps,
+  'name' | 'address' | 'time' | 'timeLabel' | 'noTimeLabel' | 'soonest'> & { large: boolean }) {
+  return <LabelValue value={time ?
+    <Stack align={large ? 'stretch' : 'flex-end'} gap="pairTight">
+      <AppText type="cardTitle" tone={soonest ? 'red' : 'textOnGlass'}>{time}</AppText>
+      {timeLabel && <AppText type="label" tone="textQuietOnGlass">{timeLabel}</AppText>}
+    </Stack> : undefined}>
+    <AppText type="cardTitle" tone="textOnGlass">{name}</AppText>
+    <AppText type="label" tone="textQuietOnGlass">{address}</AppText>
+    {!time && noTimeLabel && <AppText type="label" tone="textQuietOnGlass">{noTimeLabel}</AppText>}
+  </LabelValue>;
+}
+
 export function MapCard({
   name,
   address,
@@ -54,29 +67,15 @@ export function MapCard({
         animated={animatedStyle}
         pressableStyle={{
           minHeight: theme.size.mapCardMin,
-          flexDirection: 'row',
-          alignItems: 'center',
+          flexDirection: large ? 'column' : 'row',
+          alignItems: large ? 'stretch' : 'center',
           gap: theme.gap.row,
           padding: theme.space.s16,
         }}
         pressableProps={pressableProps}
       >
         <Thumb source={photo} label={photoLabel} />
-        <LabelValue value={
-          <Stack align={large ? "stretch" : "flex-end"} gap="pairTight">
-            {time ? (
-              <AppText type="cardTitle" tone={soonest ? 'red' : 'textOnGlass'}>{time}</AppText>
-            ) : (
-              <AppText type="body" tone="textQuietOnGlass">{noTimeLabel}</AppText>
-            )}
-            {time && timeLabel ? (
-              <AppText type="label" tone="textQuietOnGlass">{timeLabel}</AppText>
-            ) : null}
-          </Stack>
-        }>
-          <AppText type="cardTitle" tone="textOnGlass">{name}</AppText>
-          <AppText type="label" tone="textQuietOnGlass">{address}</AppText>
-        </LabelValue>
+        {renderMapCardContent({ name, address, time, timeLabel, noTimeLabel, soonest, large })}
       </RaisedSurface>
     </GlassSurface>
   );

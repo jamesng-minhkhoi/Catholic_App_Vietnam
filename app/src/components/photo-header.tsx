@@ -1,3 +1,4 @@
+import { FinderPhotoHeader } from '@/primitives/parts/finder-photo-header';
 import { Box } from '@/primitives/parts/box';
 import type { ReactNode } from 'react';
 
@@ -9,6 +10,7 @@ import { SoftEdge } from '@/primitives/soft-edge';
 
 export type PhotoHeaderProps = {
   variant?: PhotoVariant;
+  finder?: boolean;
   focal?: PhotoFillProps['focal'];
   source?: PictureSource;
   label: string;
@@ -20,7 +22,7 @@ export type PhotoHeaderProps = {
   children?: ReactNode;
 };
 
-export function PhotoHeader({
+function renderPhotoHeader({
   variant,
   source,
   focal,
@@ -45,4 +47,8 @@ export function PhotoHeader({
       </Box>
     </PhotoBackdrop>
   );
+}
+
+export function PhotoHeader(props: PhotoHeaderProps) {
+  return props.finder && props.title ? <FinderPhotoHeader title={props.title}>{props.children}</FinderPhotoHeader> : renderPhotoHeader(props);
 }

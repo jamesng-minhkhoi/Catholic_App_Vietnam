@@ -112,3 +112,29 @@ test('opening becomes visible even when native text layout never arrives', async
     dimensions.mockRestore();
   }
 });
+
+test('approved engraved initial preserves the complete spoken verse and the following illustration', async () => {
+  const window = Dimensions.get('window');
+  const dimensions = jest.spyOn(Dimensions, 'get').mockReturnValue({ ...window, fontScale: 1 });
+  try {
+    await render(<ReadingText openingArt={{ initial: 'N', source: 1 }}
+      verses={[{ number: 14, text: 'Nội dung mẫu' }, { number: 15, text: 'Câu mẫu' }, { number: 16, text: 'Tiếp theo' }]}
+      illustrations={[{ afterVerse: 15, source: 2, aspect: 1074 / 922, label: 'Tranh khắc', caption: 'Nguồn tranh' }]} />);
+    expect(screen.getByRole('text', { name: 'Nội dung mẫu' })).toBeOnTheScreen();
+    const textRun = screen.getByText('ội dung mẫu', { includeHiddenElements: true });
+    const measured = textRun.parent?.parent;
+    if (!measured) throw new Error('Missing opening paragraph');
+    await fireEvent(measured, 'textLayout', { nativeEvent: { lines: [{ text: 'ội dung mẫu' }] } });
+    expect(screen.getByText('ội dung mẫu', { includeHiddenElements: true })).toBeOnTheScreen();
+    expect(screen.getByText('Nguồn tranh')).toBeOnTheScreen();
+  } finally {
+    dimensions.mockRestore();
+  }
+});
+
+test('never removes a different initial or renders an illustration for an absent verse', async () => {
+  await render(<ReadingText openingArt={{ initial: 'N', source: 1 }} verses={[{ number: 14, text: 'Khác' }]}
+    illustrations={[{ afterVerse: 15, source: 2, aspect: 1, label: 'Tranh', caption: 'Nguồn tranh' }]} />);
+  expect(screen.getByRole('text', { name: 'Khác' })).toBeOnTheScreen();
+  expect(screen.queryByText('Nguồn tranh')).not.toBeOnTheScreen();
+});

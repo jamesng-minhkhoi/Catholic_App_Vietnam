@@ -21,7 +21,7 @@ function validHourProgress(value: SavedData['hourProgress']) {
 }
 
 function hydrate(persisted: Partial<SavedData>): SavedData {
-  return { ...initial, ...bookmarkIds('readingIds', persisted.readingIds), ...bookmarkIds('dayIds', persisted.dayIds),
+  return { ...initial, homeChurchId: typeof persisted.homeChurchId === 'string' ? persisted.homeChurchId : null, ...bookmarkIds('readingIds', persisted.readingIds), ...bookmarkIds('dayIds', persisted.dayIds),
     ...arrayField('bible', persisted.bible), ...arrayField('prayers', persisted.prayers),
     ...arrayField('churches', persisted.churches), ...arrayField('recentHistory', persisted.recentHistory), hourProgress: validHourProgress(persisted.hourProgress),
     ...(persisted.readingPosition !== undefined ? { readingPosition: persisted.readingPosition } : {}) };

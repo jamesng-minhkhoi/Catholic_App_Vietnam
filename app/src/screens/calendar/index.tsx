@@ -1,16 +1,14 @@
 import { useEffect, useReducer } from 'react';
 import { router, useLocalSearchParams, useIsFocused, useNavigation } from 'expo-router';
-import { useAgenda, picture } from '@/data/hooks/use-agenda';
+import { useAgenda, picture, agendaTitle, agendaFeastPhoto } from '@/data/hooks/use-agenda';
 import { useWords } from '@/i18n/use-words';
 import { MonthGrid } from '@/components/month-grid';
 import { TimelineRow } from '@/components/timeline-row';
-import { FeastCard } from '@/components/feast-card';
 import { MonthBreak } from '@/components/month-break';
 import { AppText } from '@/primitives/app-text';
 import { Stack } from '@/primitives/stack';
 import { PageFrame } from '@/primitives/page-frame';
 import { GuideCoach, useGuideArrival } from '@/primitives/guide-coach';
-import { Press } from '@/primitives/press';
 import { ScrollList } from '@/primitives/scroll-list';
 import { Spinner } from '@/primitives/spinner';
 
@@ -54,8 +52,8 @@ function rowInfo(item: Day, words: ReturnType<typeof useWords>) {
   const { subtitle, vestmentVariant } = daySubtitle(item.record);
   const label = [date, title ?? calendar.noDayData, subtitle].filter(Boolean).join(', ');
   return {
-    label, title, subtitle, vestmentVariant, day: item.day, weekday: common.weekdayShort(item.weekday),
-    today: item.today, chevron: item.today, thumb: item.today ? picture(item.record?.thumbAsset) : undefined,
+    label, title: agendaTitle(title, item.weekday), subtitle, vestmentVariant, day: item.day, weekday: common.weekdayShort(item.weekday),
+    today: item.today, chevron: item.today, feastPhoto: item.greatFeast ? agendaFeastPhoto(item.record?.wideAsset) ?? picture(item.record?.wideAsset) : undefined,
     missingText: calendar.noDayData,
   };
 }
@@ -87,14 +85,7 @@ export default function CalendarScreen() {
               <>
                 {item.monthBreak &&
                   <MonthBreak title={common.monthYear(common.monthTitle(item.month), item.year)} />}
-                {item.greatFeast && info.title ? (
-                  <Press label={info.label} onPress={open}>
-                    <TimelineRow {...info}>
-                      <FeastCard title={info.title} subtitle={info.subtitle} vestmentVariant={info.vestmentVariant}
-                        label={info.label} source={picture(item.record?.wideAsset)} />
-                    </TimelineRow>
-                  </Press>
-                ) : <TimelineRow {...info} onPress={open} last={item === grid.last} />}
+                <TimelineRow {...info} agenda onPress={open} last={item === grid.last} />
               </>
             );
           }} />

@@ -67,3 +67,14 @@ No sound in the first release.
 
 ### Haven V5 actual phone frame (owner correction, 1 Jan 2027)
 - `app/assets/photos/haven-phone-stock.webp`: Jakub Żerdzicki, [front-facing stock photograph](https://unsplash.com/photos/a-black-and-white-photo-of-a-cell-phone-YP11byzfrYo), photographed on Sony ILCE-7RM3A; [Unsplash License](https://unsplash.com/license), free commercial use, modification and distribution. Cropped and extracted the transparent display aperture and outside background; camera, buttons and metal frame retain original photograph pixels. No brand affiliation claimed.
+
+## 2 January 2027: approved visual source replacements
+
+The artifact source manifest is preserved unchanged as evidence of approval. The following shippable derivatives replace the non-shippable H2 stand-in and correspond to Y1 artwork (same engravings, original 1866 public-domain scan source, not the 1974 reprint). No permission or claim about religious text follows from artwork rights.
+
+- `app/assets/photos/hero.jpg`: real St. Nicholas Cathedral above the rose garden, Đà Lạt, Deepak-nsk, photo 28 Apr 2023, [author's CC0 dedication and source](https://commons.wikimedia.org/wiki/File:St._Nicholas_Cathedral_tower_above_rose_garden,_Da_Lat.jpg). Cropped portrait, re-encoded; description “Tháp chuông Nhà thờ Chính tòa Thánh Nicôla bên vườn hồng”. Replaces the AI hero, not the approved Church Finder header.
+- `app/assets/photos/approved-c4/bible-bronze-serpent.jpg`: Gustave Doré, The Bronze Serpent, 1866, [PD-Art, original scan](https://commons.wikimedia.org/wiki/File:042.The_Bronze_Serpent.jpg), recorded source SHA1 `8e784cd5c1feef2dde54288e9b0b4dbba0cac10f`. Cropped to approved 1074×922 as a contextual image for Gio-an 3,14–15; caption names Numbers 21,4–9.
+- `app/assets/photos/approved-c4/bible-creation-light.jpg`: Gustave Doré, The Creation of Light, 1866, [PD-Art, original scan](https://commons.wikimedia.org/wiki/File:001.The_Creation_of_Light.jpg), original SHA256 `e62b32789013c898b29833022546306c7ebc4d2c70110c21e27071c5d50363e9`. Cropped to approved 1170×1144, thematic reference before Gio-an 3,19; caption names Genesis 1,1–5.
+- `app/assets/photos/approved-c4/reader-initial-n.jpg`: exact approved N crop (Ferrara 1497, Jennings 1908), [Project Gutenberg source no. 65847](https://www.gutenberg.org/ebooks/65847), public domain by age in the US. Decorative only, shown on matching first letter at normal size; full words remain available to accessibility.
+
+All source pages checked 2 January 2027. No copyrighted Scripture reconstructed; sample chapter remains explicitly labelled, production text gate unchanged.

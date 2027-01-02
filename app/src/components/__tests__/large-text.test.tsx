@@ -1,6 +1,6 @@
 import { expect, jest, test } from '@jest/globals';
 import type { ReactNode } from 'react';
-import { render, screen } from '@testing-library/react-native';
+import { fireEvent, render, screen } from '@testing-library/react-native';
 
 import { MapCard } from '@/components/map-card';
 import { tokens } from '@/theme/tokens.generated';
@@ -118,4 +118,21 @@ test('stat time fits one line', async () => {
   scale();
   await render(<StatTile label="Mass" value="17:30" />);
   expect(screen.getByText('17:30').props).toMatchObject({ adjustsFontSizeToFit: true, numberOfLines: 1 });
+});
+
+
+test('large calendar picker keeps the arrow next to a wrapping full month label', async () => {
+  scale();
+  const onPick = jest.fn();
+  await render(<MonthGrid monthLabel="Tháng 12" yearLabel="2027" pickLabel="Chọn ngày" onPick={onPick}
+    previousLabel="Prev" nextLabel="Next" weekdays={['T4']} weeks={[[]]} onChooseDay={jest.fn()} />);
+  const text = screen.getByText('Tháng 12 2027');
+  const lane = text.parent;
+  expect(lane).toHaveStyle({ flex: 1 });
+  expect(lane?.parent).toHaveStyle({ flexDirection: 'row', alignItems: 'center' });
+  expect(lane?.parent?.props.style.flexWrap).toBeUndefined();
+  expect(text.props.allowFontScaling).toBe(true);
+  expect(text.props.numberOfLines).toBeUndefined();
+  await fireEvent.press(screen.getByRole('button', { name: 'Chọn ngày' }));
+  expect(onPick).toHaveBeenCalledTimes(1);
 });

@@ -1,3 +1,4 @@
+import { Image } from 'expo-image';
 import { StatusBar } from 'expo-status-bar';
 import { useIsFocused } from 'expo-router';
 import { useContext, type ReactNode } from 'react';
@@ -14,6 +15,7 @@ export type PageFrameProps = {
   footer?: ReactNode;
   floatingTabAction?: ReactNode;
   lightStatus?: boolean;
+  readerOrnament?: boolean;
   variant?: PageFrameVariant;
 };
 
@@ -48,7 +50,7 @@ function prayerTheme(variant: PageFrameVariant) {
 }
 
 export function PageFrame(props: PageFrameProps) {
-  const { children, photoBar, footer, floatingTabAction, lightStatus, variant = 'page' } = props;
+  const { children, photoBar, footer, floatingTabAction, lightStatus, readerOrnament, variant = 'page' } = props;
   const theme = useTheme();
   const insets = useContext(SafeAreaInsetsContext);
   const statusStyle = usePageStatus(lightStatus);
@@ -56,6 +58,8 @@ export function PageFrame(props: PageFrameProps) {
   if (prayerMode) return <ThemeScope mode={prayerMode}><PageFrame {...props} variant="reading" lightStatus={lightStatus} /></ThemeScope>;
   return <View style={[styles.page, layoutFor(variant, theme, insets)]}>
     {statusStyle && <StatusBar style={statusStyle} />}
+    {readerOrnament && <Image source={require('../../assets/photos/approved-c4/reader-ornament.png')}
+      style={styles.readerOrnament} contentFit="fill" accessible={false} pointerEvents="none" />}
     {children}
     {photoOverlay(photoBar, theme, insets)}
     {floatingTabAction && <View pointerEvents="box-none" style={[styles.overlay, { bottom: theme.edge.tabBar.height }]}>{floatingTabAction}</View>}
@@ -67,6 +71,7 @@ export function PageFrame(props: PageFrameProps) {
 const styles = StyleSheet.create({
   overlay: { position: 'absolute', left: 0, right: 0 },
   page: { flex: 1 },
+  readerOrnament: { position: 'absolute', top: 0, left: 0, width: '100%', aspectRatio: 390 / 56 },
 });
 
 export function usePageMode() {

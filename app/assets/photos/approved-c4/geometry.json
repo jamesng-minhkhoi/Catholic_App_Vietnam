@@ -1,0 +1,37 @@
+{
+  "size": [
+    173,
+    236
+  ],
+  "outerPath": "M0 236V104A116 116 0 0 1 86.5 2A116 116 0 0 1 173 104V236Z",
+  "photoPath": "M8 236V104A108 108 0 0 1 86.5 12.8A108 108 0 0 1 165 104V236Z",
+  "innerEdgePath": "M8 240V104A108 108 0 0 1 86.5 12.8A108 108 0 0 1 165 104V240Z",
+  "jointsPath": "M0.0 104.0L8.4 104.7M173.0 104.0L164.6 104.7M6.0 76.2L13.9 79.0M167.0 76.2L159.1 79.0M18.5 50.7L25.6 55.3M154.5 50.7L147.4 55.3M36.9 29.0L42.6 35.2M136.1 29.0L130.4 35.2M60.0 12.4L64.1 19.8M113.0 12.4L108.9 19.8M86.5 2.0L88.6 10.1M86.5 2.0L84.4 10.1M0 142H8M165 142H173M0 180H8M165 180H173M0 218H8M165 218H173",
+  "stoneEdge": 8,
+  "springLineY": 104,
+  "outerRadius": 116,
+  "innerRadius": 108,
+  "outerApexY": 2,
+  "innerApexY": 12.8,
+  "joints": {
+    "stroke": "#8A8274",
+    "width": 1
+  },
+  "innerEdge": {
+    "stroke": "#4B443A",
+    "opacity": 0.75,
+    "width": 1.5
+  },
+  "grid": {
+    "columnsX": [
+      16,
+      201
+    ],
+    "columnWidth": 173,
+    "columnGap": 12,
+    "rowPitch": 328,
+    "firstRowY": 308,
+    "textBelowFrame": 6
+  },
+  "photoFit": "xMidYMid slice"
+}

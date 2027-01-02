@@ -1,3 +1,5 @@
+import { Fragment } from 'react';
+import { ReaderArt, type ReaderIllustration } from '@/primitives/parts/reader-art';
 import { PreviewReading } from '@/primitives/parts/welcome-demo';
 import { VerseSpans, type VerseSpan } from '@/primitives/parts/verse-spans';
 import { AppText } from '@/primitives/app-text';
@@ -11,17 +13,19 @@ export type ReadingTextProps = {
   heading?: string;
   reference?: string;
   dropCap?: string;
+  openingArt?: { initial: string; source: number };
+  illustrations?: readonly ReaderIllustration[];
   verses: readonly ReadingVerse[];
   missingText?: string;
   onChoose?: (number: number) => void;
   onMark?: (number: number) => void;
 };
 
-function paragraphsOf(verses: readonly ReadingVerse[]) {
+function paragraphsOf(verses: readonly ReadingVerse[], illustrations?: readonly ReaderIllustration[]) {
   const paragraphs: ReadingVerse[][] = [];
   for (const verse of verses) {
     const current = paragraphs[paragraphs.length - 1];
-    if (!current || verse.startsParagraph) paragraphs.push([verse]);
+    if (!current || verse.startsParagraph || illustrations?.some(art => art.afterVerse === current.at(-1)?.number)) paragraphs.push([verse]);
     else current.push(verse);
   }
   return paragraphs;
@@ -40,9 +44,12 @@ export function ReadingText(props: ReadingTextProps) {
       {props.verses.length ? null : (
         <AppText type="reading" textStep={props.textStep} tone="textQuiet">{props.missingText}</AppText>
       )}
-      {paragraphsOf(props.verses).map((verses, index) => (
-        <VerseSpans textStep={props.textStep} key={verses[0]?.number} verses={verses} dropCap={index === 0 ? props.dropCap : undefined}
-          onPress={props.onChoose} onLongPress={props.onMark} />
+      {paragraphsOf(props.verses, props.illustrations).map((verses, index) => (
+        <Fragment key={verses[0]?.number}>
+          <VerseSpans textStep={props.textStep} verses={verses} dropCap={index === 0 ? props.dropCap : undefined}
+            openingArt={index === 0 ? props.openingArt : undefined} onPress={props.onChoose} onLongPress={props.onMark} />
+          {props.illustrations?.filter(art => art.afterVerse === verses.at(-1)?.number).map(art => <ReaderArt key={art.afterVerse} {...art} />)}
+        </Fragment>
       ))}
     </Stack>
   );

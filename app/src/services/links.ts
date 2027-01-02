@@ -10,6 +10,11 @@ export function mapsUrl(coords: Coordinates): string {
   return `https://www.google.com/maps/search/?api=1&query=${coords.lat},${coords.lng}`;
 }
 
+export function directionsUrl(coords: Coordinates): string {
+  if (!isValidCoordinates(coords)) throw new Error('invalid-coordinates');
+  return `https://www.google.com/maps/dir/?api=1&destination=${encodeURIComponent(`${coords.lat},${coords.lng}`)}`;
+}
+
 export function phoneUrl(phone: string): string | null {
   const cleaned = phone.trim().replace(/[^\d+]/g, '');
   const digits = cleaned.replace(/\+/g, '');
@@ -29,6 +34,10 @@ export function webUrl(url: string): string | null {
 
 export async function openMaps(coords: Coordinates): Promise<void> {
   await Linking.openURL(mapsUrl(coords));
+}
+
+export async function openDirections(coords: Coordinates): Promise<void> {
+  await Linking.openURL(directionsUrl(coords));
 }
 
 export async function openPhone(phone: string): Promise<void> {
@@ -56,4 +65,11 @@ function isValidCoordinates(coords: Coordinates): boolean {
     coords.lng >= -180 &&
     coords.lng <= 180
   );
+}
+
+function churchMapsSearchUrl(query: string): string {
+  return 'https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent(query.trim());
+}
+export async function openChurchMapsSearch(query: string): Promise<void> {
+  if (query.trim()) await Linking.openURL(churchMapsSearchUrl(query));
 }

@@ -130,6 +130,9 @@ export const fr: Words = {
     hourNotFound: 'Office introuvable',
   },
   churchDetail: {
+    homeChurch: 'Mon église',
+    setHomeChurch: 'Choisir comme mon église',
+    removeHomeChurch: 'Retirer mon église',
     photoSource: 'Crédit photo de l’église',
     saveChurch: 'Enregistrer cette église',
     call: 'Appeler',
@@ -150,6 +153,10 @@ export const fr: Words = {
     bookNotFound: 'Livre introuvable',
   },
   bibleReader: {
+    serpentArtLabel: "Gravure : Moïse montre le serpent de bronze",
+    serpentArtCaption: "Le serpent d’airain · Gustave Doré, 1866 (Nb 21,4–9)",
+    lightArtLabel: "Gravure : la lumière perce les nuages sombres",
+    lightArtCaption: "La création de la lumière · Gustave Doré, 1866 (Gn 1,1–5)",
     switchChapter: 'Changer de chapitre',
     chapter: (chapter: number): string => `Chapitre ${chapter}`,
     versesFromTo: (start: number, end: number): string => `Versets ${start} à ${end}`,
@@ -163,6 +170,7 @@ export const fr: Words = {
     copyNotAllowed: 'Cette édition n’autorise pas la copie',
   },
   map: {
+    approxDistance: (distance: string) => `Environ ${distance} à vol d’oiseau`,
     youAreHere: 'Vous êtes ici',
     backToMe: 'Revenir à ma position',
     noTime: 'Aucun horaire disponible',
@@ -381,6 +389,7 @@ export const fr: Words = {
     bookOrChapterNotFound: 'Livre ou chapitre introuvable',
   },
   churches: {
+    externalSearch: 'Chercher sur Google Maps',
     searchPlaceholder: 'Église, quartier, province',
     searchPlaceholderShort: 'Église, quartier',
     nearYou: 'À proximité',

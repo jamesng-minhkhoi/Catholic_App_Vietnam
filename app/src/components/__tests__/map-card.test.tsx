@@ -67,6 +67,14 @@ describe('MapCard', () => {
     expect(screen.getByText('17:30')).toHaveStyle({ color: tokens.color.red.light });
   });
 
+  test('shows the unverified status with a compact visible address and full spoken facts', async () => {
+    const spoken = 'Chợ Đũi (Huyện Sỹ), 1 Tôn Thất Tùng, phường Bến Thành, Thành phố Hồ Chí Minh, Chưa xác minh giờ lễ';
+    await render(<MapCard name="Chợ Đũi" address="1 Tôn Thất Tùng" noTimeLabel="Chưa xác minh giờ lễ" spokenLabel={spoken} onPress={jest.fn()} />);
+    expect(screen.getByText('Chưa xác minh giờ lễ')).toHaveStyle({ fontSize: tokens.type.label.size });
+    expect(screen.queryByText('Thành phố Hồ Chí Minh')).toBeNull();
+    expect(screen.getByRole('button', { name: spoken })).toBeOnTheScreen();
+  });
+
   test('hides when not visible', async () => {
     await render(
       <MapCard name="Nha tho Duc Ba" address="Quan 1" visible={false} noTimeLabel="Khong co le" />,

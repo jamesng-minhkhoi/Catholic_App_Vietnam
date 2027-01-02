@@ -1,4 +1,6 @@
 import { useEffect, useState } from 'react';
+import { Image } from 'expo-image';
+import initialGeometry from '../../../assets/photos/approved-c4/reader-initial-geometry.json';
 import { prefix, splitVerses, type VerseRun, type VerseSpan } from './verse-split';
 import { useLargeText } from '@/primitives/parts/use-large-text';
 import { Pressable, StyleSheet, Text, View, useWindowDimensions, type TextProps, type TextStyle } from 'react-native';
@@ -14,6 +16,7 @@ export type VerseSpansProps = {
   textStep?: number;
   verses: readonly VerseSpan[];
   dropCap?: string;
+  openingArt?: { initial: string; source: number };
   onPress?: (number: number) => void;
   onLongPress?: (number: number) => void;
 };
@@ -82,7 +85,15 @@ function paragraph(theme: Theme, props: VerseSpansProps, runs: readonly VerseRun
   );
 }
 
-const styles = StyleSheet.create({ target: { flex: 1 }, pending: { opacity: 0 } });
+const styles = StyleSheet.create({ target: { flex: 1 }, pending: { opacity: 0 }, openingArt: { width: initialGeometry.size[0], aspectRatio: initialGeometry.size[0] / initialGeometry.size[1] } });
+
+function visualOpeningVerses(props: VerseSpansProps) {
+  const art = props.openingArt;
+  // Full original text remains in VerseTargets; only visible typography replaces N.
+  return art && props.verses[0]?.text.startsWith(art.initial)
+    ? [{ ...props.verses[0], continued: true, text: props.verses[0].text.slice(art.initial.length) }, ...props.verses.slice(1)]
+    : props.verses;
+}
 
 function Opening({ props }: { props: VerseSpansProps }) {
   const theme = useTheme();
@@ -93,14 +104,20 @@ function Opening({ props }: { props: VerseSpansProps }) {
     const frame = requestAnimationFrame(() => setFallback(true));
     return () => cancelAnimationFrame(frame);
   }, [lines]);
-  const { head, tail } = splitVerses(props.verses, lines ?? []);
+  const art = props.openingArt;
+  const visual = visualOpeningVerses(props);
+  const { head, tail } = splitVerses(visual, lines ?? [], art ? 3 : 2);
   const measure: TextProps['onTextLayout'] = event => setLines(event.nativeEvent.lines);
   const lineHeight = Math.max(theme.type.dropCap.lineHeight, readingStyle(theme, props.textStep).lineHeight * 2);
   const dropCapStyle: TextStyle = { ...theme.type.dropCap, lineHeight, color: theme.color.textLargeGrey };
   return (
     <View style={lines || fallback ? undefined : styles.pending}>
       <Stack direction="row" align="flex-start" gap="s8">
-        <Text style={dropCapStyle} allowFontScaling>{props.dropCap}</Text>
+        {art ? <Stack direction="row" align="flex-start" gap="s4">
+          <Text style={{ ...theme.type.small, color: theme.color.textLargeGrey }} accessible={false}
+            importantForAccessibility="no-hide-descendants">{props.verses[0]?.number}</Text>
+          <Image source={art.source} style={styles.openingArt} contentFit="contain" accessible={false} />
+        </Stack> : <Text style={dropCapStyle} allowFontScaling>{props.dropCap}</Text>}
         <Stack fill>
           {paragraph(theme, props, head, lines ? undefined : measure)}
         </Stack>
@@ -115,12 +132,13 @@ export function VerseSpans(props: VerseSpansProps) {
   const large = useLargeText();
   const { fontScale } = useWindowDimensions();
   const [width, setWidth] = useState(0);
-  const key = props.dropCap && JSON.stringify([width, fontScale, props.textStep, props.dropCap, props.verses.map(v => [v.number, v.text])]);
+  const opening = props.dropCap || (props.openingArt && props.verses[0]?.text.startsWith(props.openingArt.initial));
+  const key = opening ? JSON.stringify([width, fontScale, props.textStep, props.dropCap, props.openingArt?.initial, props.verses.map(v => [v.number, v.text])]) : undefined;
   return (
     <View style={{ minHeight: theme.size.touchMin * props.verses.length }}
-      onLayout={props.dropCap ? event => setWidth(event.nativeEvent.layout.width) : undefined}>
+      onLayout={opening ? event => setWidth(event.nativeEvent.layout.width) : undefined}>
       <VerseTargets {...props} dropCap={large ? props.dropCap : undefined} />
-      {props.dropCap && !large ? <Opening key={key} props={props} /> : paragraph(theme, props, props.verses)}
+      {opening && !large ? <Opening key={key} props={props} /> : paragraph(theme, props, props.verses)}
     </View>
   );
 }

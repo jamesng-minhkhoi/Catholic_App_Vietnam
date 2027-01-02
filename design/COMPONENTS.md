@@ -197,6 +197,7 @@ One name per P0 part. `BeadRing` (S6) is P1 and omitted here.
 - `ChapterNav`
 - `ChipRow`
 - `ChurchCard`
+- `ChurchDirectoryGrid` (owner-approved C4, 2 January 2027)
 - `DayCell`
 - `DownloadRow`
 - `Empty`
@@ -241,3 +242,8 @@ One name per P0 part. `BeadRing` (S6) is P1 and omitted here.
 | Switch, DateWheel, TabBar | The phone's own parts with our red | value, label, change | style |
 
 `TextLinkButton` is `Button` with the variant `text`.
+
+## Owner-approved C4 Church Finder (2 Jan 2027)
+| Part | Made of | States | Used on |
+|---|---|---|---|
+| ChurchDirectoryGrid | Original C4 pointed arch photo geometry and exact frame asset; existing Stack, AppText, RaisedSurface and ScrollList; 12pt column gap | Two columns, one at large text; absent real photo omitted; no duplicate avatar | directory and search |
