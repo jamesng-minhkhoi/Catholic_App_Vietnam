@@ -44,6 +44,9 @@ function useHourSpeech(model: ReturnType<typeof useHourReader>) {
   return useReadAloud(data?.sourceId, available, data?.sample === true,
     (data?.id ?? '') + ':' + index, part && available ? [{ label: part.titleVi, text: part.text }] : []);
 }
+function showHourFooter(part: unknown, available: boolean, active: boolean) {
+  return Boolean(part && available && !active);
+}
 export default function HourReaderScreen() {
   const model = useHourReader();
   const { available, common, nightPrayer, textSize, e1, readAloud, textStep, data, status, index, select, failed, weekday, back, part, dark, mode, round, tabs, last, busy, next } = model;
@@ -57,7 +60,7 @@ export default function HourReaderScreen() {
       <Stack fill>
         {failed && <AppText>{common.actionFailed}</AppText>}
         {available && <StepTabs mode={mode} tabs={tabs} activeKey={String(index)} onSelect={key => { speech.stop(); select(Number(key)); }} />}
-        <ScrollList variant="reading" bottomInset="none" key={String(index)} data={[data]} renderItem={item => <Stack gap="s20" padY="s32">
+        <ScrollList variant="reading" bottomInset="none" floatingFooter={<ReadAloudPlayer session={speech} words={readAloud} />} showFloatingFooter={speech.active} key={String(index)} data={[data]} renderItem={item => <Stack gap="s20" padY="s32">
           <Stack gap="s4" padY="s32">
             <AppText type="title" role="header" align="center">{item.titleVi}</AppText>
             {weekday !== undefined && <AppText type="title" align="center" tone="textQuiet">{common.weekdayLong(weekday)}</AppText>}
@@ -67,10 +70,9 @@ export default function HourReaderScreen() {
             <AppText align="center">{common.unlicensedText}</AppText>}
           <Row icon="info" label={common.openSource} onPress={() => router.push({ pathname: '/source/[id]', params: { id: item.sourceId } })} />
         </Stack>} />
-        {part && available && <NightPrayerFooter mode={mode} current={index + 1} total={data.parts.length}
+        {part && showHourFooter(part, available, speech.active) && <NightPrayerFooter mode={mode} current={index + 1} total={data.parts.length}
           stepTitle={part.titleVi} stepCounter={nightPrayer.partOf(index + 1, data.parts.length)}
-          nextLabel={last ? common.done : common.next} busy={busy} busyLabel={common.next} onNext={next}
-          readAloudPlayer={speech.active ? <ReadAloudPlayer session={speech} words={readAloud} /> : undefined} />}
+          nextLabel={last ? common.done : common.next} busy={busy} busyLabel={common.next} onNext={next} />}
       </Stack>}
   </PageFrame>;
 }

@@ -15,7 +15,6 @@ import { PageFrame } from '@/primitives/page-frame';
 import { Stack } from '@/primitives/stack';
 import { ScrollList } from '@/primitives/scroll-list';
 import { Spinner } from '@/primitives/spinner';
-import { SoftEdge } from '@/primitives/soft-edge';
 import { AppText } from '@/primitives/app-text';
 import { SavedNotice } from '@/components/saved-notice';
 
@@ -70,7 +69,7 @@ export default function BibleReaderScreen() {
       <Empty icon="book-open" title={bibleReader.chapterNotInEdition} actionLabel={common.back} onAction={back} /> :
       <Stack fill>
         <Stack fill>
-          <ScrollList variant="reading" bottomInset="textFade" data={[chapter]} renderItem={() => <Stack gap="s20">
+          <ScrollList variant="reading" bottomInset="textFade" floatingFooter={<ReadAloudPlayer session={speech} words={readAloud} />} showFloatingFooter={speech.active} data={[chapter]} renderItem={() => <Stack gap="s20">
         {failed && <AppText role="alert" live>{common.actionFailed}</AppText>}
         {data?.sample && verses.length > 0 && <SavedNotice icon="info" title={e1.sample} detail={common.unlicensedText} />}
         <ReadingText textStep={textStep} heading={`${metadata.nameVi} ${chapter}`} reference={verses.length ? bibleReader.versesFromTo(verses[0].number, verses[verses.length - 1].number) : undefined}
@@ -78,12 +77,11 @@ export default function BibleReaderScreen() {
           illustrations={illustrations} openingArt={openingArt} markedLabel={bibleReader.highlighted} missingText={common.unlicensedText} onChoose={openVerse} onMark={openVerse} verses={verses} />
         {data && <Group><Row icon="info" label={common.sourceText} onPress={() => router.push({ pathname: '/source/[id]', params: { id: data.sourceId } })} /></Group>}
           </Stack>} />
-          <SoftEdge variant="textFade" placement="bottom" />
         </Stack>
-        <Stack padY="s8">{speech.active ? <ReadAloudPlayer session={speech} words={readAloud} /> : <ChapterNav title={bibleReader.chapter(chapter)} previousLabel={chapterPicker.readChapter(chapter - 1)}
+        {!speech.active && <Stack padY="s8"><ChapterNav title={bibleReader.chapter(chapter)} previousLabel={chapterPicker.readChapter(chapter - 1)}
           nextLabel={chapterPicker.readChapter(chapter + 1)} atFirst={chapter <= 1} atLast={chapter >= metadata.chapters}
           onPrevious={() => select(chapter - 1)} onNext={() => select(chapter + 1)} chooseLabel={bibleReader.switchChapter}
-          onChoose={() => router.replace({ pathname: '/bible/[book]', params: { book } })} />}</Stack>
+          onChoose={() => router.replace({ pathname: '/bible/[book]', params: { book } })} /></Stack>}
       </Stack>}
   </PageFrame>;
 }

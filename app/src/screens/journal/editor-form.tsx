@@ -18,7 +18,7 @@ export function EditorForm({ churchId, name, existing }: { churchId: string; nam
   const { common, journal } = useWords(); const { language } = usePreferences();
   const { id, date, note, setNote, photo, busy, error, pick, removePhoto, close, save, setDateValue } = useJournalEditor(churchId, existing, { photoFailed: journal.photoFailed, failed: journal.failed, close: common.close, cancelEdit: journal.cancelEdit, back: common.back }, router.back);
   return <Sheet size="tall" material="solid"><Stack fill gap="s12">
-    <SheetHeader title={journal.editTitle(name)} closeLabel={common.close} onClose={close} />
+    <SheetHeader capDisplayTitle title={journal.editTitle(name)} closeLabel={common.close} onClose={close} />
     <ScrollList data={[id]} bottomInset="none" variant="reading" renderItem={() => <Stack gap="s16">
       <AppText type="section" role="header">{journal.photo}</AppText>
       {photo && <><Photo source={{ uri: journalPhotoSource(photo) }} label={journal.photoLabel} privateLocal frameHeight="churchPhotoHeight" /><AppText tone="textQuiet">{journal.privatePhoto}</AppText></>}

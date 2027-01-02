@@ -17,7 +17,6 @@ import { AppText } from '@/primitives/app-text';
 import { Stack } from '@/primitives/stack';
 import { PageFrame } from '@/primitives/page-frame';
 import { ScrollList } from '@/primitives/scroll-list';
-import { SoftEdge } from '@/primitives/soft-edge';
 import { Spinner } from '@/primitives/spinner';
 import { GuideCoach, useGuideFlow } from '@/primitives/guide-coach';
 
@@ -79,7 +78,7 @@ export default function ReadingsScreen() {
   return (
     <PageFrame variant="reading">
       <Stack fill>
-        <Stack fill><ScrollList key={part.id} variant="reading" bottomInset="textFade" data={[part]} fixedBar={bar}
+        <Stack fill><ScrollList key={part.id} variant="reading" bottomInset="textFade" floatingFooter={<ReadAloudPlayer session={speech} words={readAloud} />} showFloatingFooter={speech.active} data={[part]} fixedBar={bar}
           header={<>
             {bookmark.failed && <AppText type="body" role="alert" live>{common.actionFailed}</AppText>}
             <ChipRow reading items={chips} selectedKey={part.id} onChoose={key => { speech.stop(); select(key); }} fade />
@@ -95,8 +94,7 @@ export default function ReadingsScreen() {
               </Group>
             </Stack>
           )} />
-        <SoftEdge variant="textFade" placement="bottom" /></Stack>
-        <ReadAloudPlayer session={speech} words={readAloud} />
+        </Stack>
       </Stack>
       <GuideCoach scene="reading" words={guide} doneLabel={common.done} />
     </PageFrame>

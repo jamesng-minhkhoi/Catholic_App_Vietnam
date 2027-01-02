@@ -29,7 +29,7 @@ export default function PrayerReaderScreen() {
     <TopBar insetByParent backLabel={common.back} onBack={back} reader={{ fontLabel: textSize.title, fontGlyph: e1.previewGlyph, onFont: () => router.push('/text-settings'),
       saveLabel: common.save, savedLabel: common.saved, selected: bookmark.selected, disabled: bookmark.disabled, onSave: bookmark.toggle }} />
     {status === 'loading' ? <Spinner /> : !data ? <Empty icon="book-open" title={prayerReader.prayerNotFound} actionLabel={common.back} onAction={back} /> :
-      <Stack fill><ScrollList variant="reading" bottomInset="none" data={[data]} renderItem={prayer => <Stack gap="s20">
+      <Stack fill><ScrollList variant="reading" bottomInset="none" floatingFooter={<ReadAloudPlayer session={speech} words={readAloud} />} showFloatingFooter={speech.active} data={[data]} renderItem={prayer => <Stack gap="s20">
         <Stack gap="s4"><AppText type="title" role="header">{prayer.titleVi}</AppText>
         <AppText type="title" tone="textQuiet">{prayer.collectionVi}</AppText></Stack>
         <ReadAloudStart session={speech} words={readAloud} />
@@ -39,6 +39,6 @@ export default function PrayerReaderScreen() {
           <AppText type="reading" textStep={textStep}>{block.text}</AppText>
         </Stack>) : <AppText type="reading" textStep={textStep}>{common.unlicensedPrayer}</AppText>}
         <Group><Row icon="info" label={common.sourceText} onPress={() => router.push({ pathname: '/source/[id]', params: { id: prayer.sourceId } })} /></Group>
-      </Stack>} /><ReadAloudPlayer session={speech} words={readAloud} /></Stack>}
+      </Stack>} /></Stack>}
   </PageFrame>;
 }
