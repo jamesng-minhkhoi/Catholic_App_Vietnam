@@ -12,6 +12,7 @@ jest.mock('expo-network', () => ({
   NetworkStateType: { UNKNOWN: 'UNKNOWN', NONE: 'NONE' },
 }));
 jest.mock('expo-router', () => ({
+  useFocusEffect: (effect: () => void | (() => void)) => jest.requireActual<typeof import('react')>('react').useEffect(effect, [effect]),
   Redirect: jest.fn(() => null),
   router: { push: jest.fn(), replace: jest.fn(), navigate: jest.fn(), canGoBack: jest.fn(), back: jest.fn() },
   useLocalSearchParams: jest.fn(),

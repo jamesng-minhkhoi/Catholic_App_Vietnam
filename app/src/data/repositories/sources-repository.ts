@@ -2,7 +2,11 @@ import previewSources from '../sample/churches-preview-sources.json';
 import sourcesJson from '../sample/sources.json';
 import type { SourceItem, SourcesData } from '../contracts/sources';
 
-const data = sourcesJson as unknown as SourcesData;
+type RawSource = Omit<SourceItem, 'readAloudAllowed'> & { readAloudAllowed?: unknown };
+const data = sourcesJson as unknown as Omit<SourcesData, 'items'> & { items: RawSource[] };
+function normalize(source: RawSource): SourceItem {
+  return { ...source, readAloudAllowed: source.readAloudAllowed === true };
+}
 
 export interface SourcesRepository {
   getData(): Promise<SourcesData>;
@@ -12,7 +16,8 @@ export interface SourcesRepository {
 export class SampleSourcesRepository implements SourcesRepository {
   private readonly data: SourcesData;
   constructor(preview = false) {
-    this.data = preview ? { ...data, items: [...data.items, ...previewSources as SourceItem[]] } : data;
+    const items = preview ? [...data.items, ...previewSources as RawSource[]] : data.items;
+    this.data = { ...data, items: items.map(normalize) };
   }
   getData(): Promise<SourcesData> {
     return Promise.resolve(this.data);

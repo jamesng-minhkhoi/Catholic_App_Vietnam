@@ -7,7 +7,8 @@
       "distribution": "store",
       "autoIncrement": true,
       "env": {
-        "APP_BETA": "1"
+        "APP_BETA": "1",
+        "EXPO_PUBLIC_READ_ALOUD_PREVIEW": "1"
       },
       "ios": {
         "simulator": false,
@@ -22,7 +23,8 @@
       "extends": "beta",
       "env": {
         "APP_BETA": "1",
-        "APP_IOS_ASCII_TARGET": "1"
+        "APP_IOS_ASCII_TARGET": "1",
+        "EXPO_PUBLIC_READ_ALOUD_PREVIEW": "1"
       }
     }
   },

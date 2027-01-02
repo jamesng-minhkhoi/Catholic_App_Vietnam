@@ -12,6 +12,18 @@ const chapters = (count: number): string => `${count} chapitre${count > 1 ? 's' 
 
 // Preview copy pending review by a native French speaker before production.
 export const fr: Words = {
+  readAloud: {
+    later: 'Plus tard', downloadVoice: 'Télécharger une voix',
+    start: 'Lire à voix haute', pause: 'Pause', resume: 'Continuer', stop: 'Arrêter la lecture', retry: 'Réessayer',
+    unavailable: 'Cette source ne permet pas la lecture à voix haute', noVoice: 'Voix vietnamienne non installée',
+    voiceInstructionsIos: 'Téléchargez une voix dans Réglages › Accessibilité › Contenu énoncé › Voix, puis réessayez.',
+    voiceInstructionsAndroid: 'Téléchargez une voix vietnamienne hors ligne dans les paramètres de synthèse vocale, puis réessayez.',
+    voiceFailed: 'Lecture interrompue', headphones: 'Écouteurs déconnectés', interrupted: 'Audio en pause',
+    progress: (index: number, total: number) => `${index} sur ${total}`, verse: (number: string) => `Verset ${number}`,
+    paragraph: (number: number) => `Paragraphe ${number}`, rate: (speed: number) => `Vitesse, ${speed === 1 ? 'normale' : String(speed).replace('.', ',') + '×'}`,
+    rateVisible: (speed: number) => `${String(speed).replace('.', ',')}×`, understood: 'Compris',
+    waiting: 'Vérification de la voix', silentHint: 'Activez la sonnerie et le volume.',
+  },
   common: {
     back: 'Retour',
     close: 'Fermer',

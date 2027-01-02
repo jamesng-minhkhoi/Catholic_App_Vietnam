@@ -20,6 +20,18 @@ const weekdayShortEn = ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'];
 const monthName = (month: number): string => monthNamesEn[month - 1] ?? String(month);
 
 export const en: Words = {
+  readAloud: {
+    later: 'Later', downloadVoice: 'Download voice',
+    start: 'Read aloud', pause: 'Pause', resume: 'Continue', stop: 'Stop reading', retry: 'Try again',
+    unavailable: 'This source has not permitted read aloud', noVoice: 'No Vietnamese voice installed',
+    voiceInstructionsIos: 'Download a voice in Settings › Accessibility › Spoken Content › Voices, then try again.',
+    voiceInstructionsAndroid: 'Download a Vietnamese offline voice in text-to-speech settings, then try again.',
+    voiceFailed: 'Could not continue reading', headphones: 'Headphones disconnected', interrupted: 'Audio paused',
+    progress: (index: number, total: number) => `${index} of ${total}`, verse: (number: string) => `Verse ${number}`,
+    paragraph: (number: number) => `Paragraph ${number}`, rate: (speed: number) => `Reading speed, ${speed === 1 ? 'normal' : speed + '×'}`,
+    rateVisible: (speed: number) => `${speed}×`, understood: 'Got it',
+    waiting: 'Checking voice', silentHint: 'Turn on sound and volume.',
+  },
   common: {
     back: 'Back',
     close: 'Close',

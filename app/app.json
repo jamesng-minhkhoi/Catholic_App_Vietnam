@@ -21,7 +21,16 @@
         "backgroundImage": "./assets/android-icon-background.png",
         "monochromeImage": "./assets/android-icon-monochrome.png"
       },
-      "package": "com.doclap.ngaymoi"
+      "package": "com.doclap.ngaymoi",
+      "blockedPermissions": [
+        "android.permission.RECORD_AUDIO",
+        "android.permission.READ_EXTERNAL_STORAGE",
+        "android.permission.WRITE_EXTERNAL_STORAGE",
+        "android.permission.READ_MEDIA_IMAGES",
+        "android.permission.READ_MEDIA_VIDEO",
+        "android.permission.READ_MEDIA_VISUAL_USER_SELECTED",
+        "android.permission.READ_MEDIA_AUDIO"
+      ]
     },
     "plugins": [
       "expo-router",
@@ -46,7 +55,16 @@
           "isAndroidForegroundServiceEnabled": false
         }
       ],
-      "./plugins/with-optional-location.cjs"
+      "./plugins/with-optional-location.cjs",
+      [
+        "expo-image-picker",
+        {
+          "cameraPermission": "Ngày Mới dùng máy ảnh khi bạn chọn chụp ảnh cho nhật ký viếng nhà thờ.",
+          "photosPermission": "Ngày Mới chỉ lưu ảnh bạn chọn cho nhật ký viếng nhà thờ.",
+          "microphonePermission": false
+        }
+      ],
+      "./plugins/with-private-journal.cjs"
     ],
     "experiments": {
       "typedRoutes": true

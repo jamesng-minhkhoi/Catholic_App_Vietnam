@@ -13,6 +13,11 @@ export type IconShape =
   | ({ kind: 'ellipse'; cx: string; cy: string; rx: string; ry: string } & IconStroke);
 
 export const iconShapes = {
+  speaker: [{ kind: 'path', d: 'M4 9h4l5-4v14l-5-4H4zM16 9a4 4 0 0 1 0 6M18.6 6.5a7.4 7.4 0 0 1 0 11' }],
+  pause: [{ kind: 'path', d: 'M9 5v14M15 5v14', strokeWidth: '3' }],
+  play: [{ kind: 'path', d: 'M8 5l12 7-12 7z', fill: 'current' }],
+  stop: [{ kind: 'rect', x: '7', y: '7', width: '10', height: '10', rx: '1.5' }],
+
   moon: [{ kind: 'path', d: 'M20 14.2A8.4 8.4 0 1 1 9.8 4a6.8 6.8 0 0 0 10.2 10.2z' }],
   'chevron-left': [{ kind: 'path', d: 'M15 5.3l-4.3 4.3a3.4 3.4 0 0 0 0 4.8l4.3 4.3' }],
   prayer: [{ kind: 'rect', x: '8', y: '10.5', width: '8', height: '10.5', rx: '2.5' }, { kind: 'path', d: 'M12 2.5c1.7 1.8 2.2 2.8 2.2 3.7a2.2 2.2 0 0 1-4.4 0c0-.9.5-1.9 2.2-3.7z' }],

@@ -2,6 +2,18 @@ const weekdayLongVi = ['Thứ Hai', 'Thứ Ba', 'Thứ Tư', 'Thứ Năm', 'Th�
 const weekdayShortVi = ['T2', 'T3', 'T4', 'T5', 'T6', 'T7', 'CN'];
 
 export const vi = {
+  readAloud: {
+    later: 'Để sau', downloadVoice: 'Tải giọng',
+    start: 'Đọc thành tiếng', pause: 'Tạm dừng', resume: 'Đọc tiếp', stop: 'Dừng đọc', retry: 'Thử lại',
+    unavailable: 'Nguồn chưa cho phép đọc thành tiếng', noVoice: 'Máy chưa có giọng tiếng Việt',
+    voiceInstructionsIos: 'Tải giọng trong máy rồi thử lại: Cài đặt › Trợ năng › Nội dung được đọc › Giọng nói.',
+    voiceInstructionsAndroid: 'Tải một lần giọng tiếng Việt trong phần chuyển văn bản thành giọng nói, rồi thử lại.',
+    voiceFailed: 'Không đọc tiếp được', headphones: 'Đã rút tai nghe', interrupted: 'Đã tạm dừng âm thanh',
+    progress: (index: number, total: number) => `${index} trên ${total}`, verse: (number: string) => `Câu ${number}`,
+    paragraph: (number: number) => `Đoạn ${number}`, rate: (speed: number) => `Tốc độ đọc, ${speed === 1 ? 'bình thường' : String(speed).replace('.', ',') + '×'}`,
+    rateVisible: (speed: number) => `${String(speed).replace('.', ',')}×`, understood: 'Đã hiểu',
+    waiting: 'Đang kiểm tra giọng', silentHint: 'Cần bật chuông và âm lượng.',
+  },
   common: {
     back: 'Quay lại',
     close: 'Đóng',

@@ -214,6 +214,8 @@ One name per P0 part. `BeadRing` (S6) is P1 and omitted here.
 - `MonthGrid`
 - `NightPrayerFooter`
 - `PhotoHeader`
+- `ReadAloudStart` (approved read-aloud ready state)
+- `ReadAloudPlayer` (approved read-aloud playing/paused states)
 - `ReadingText`
 - `ResultRow`
 - `Row`
@@ -247,3 +249,7 @@ One name per P0 part. `BeadRing` (S6) is P1 and omitted here.
 | Part | Made of | States | Used on |
 |---|---|---|---|
 | ChurchDirectoryGrid | Original C4 pointed arch photo geometry and exact frame asset; existing Stack, AppText, RaisedSurface and ScrollList; 12pt column gap | Two columns, one at large text; absent real photo omitted; no duplicate avatar | directory and search |
+
+### Read-aloud controls (`read-aloud-controls.tsx`)
+
+Owner-approved read-aloud artifact: after reader heading, one full-width red Button with white speaker icon and label. During speech, replace it (and applicable reader footer) with floating GlassSurface panel: verse/part and count, round stop icon, red Pause/Continue Button, compact rate circle; at 200% use stacked labelled controls, no clipped text. Reuse Button, RoundButton, Stack, GlassSurface, AppText, Press and existing tokens. Stop when leaving the reader, keep current verse when paused, underline it without automatic accessibility announcements. Approved icon roles speaker, stop, pause, play are functional additions to existing Icon primitive, not new visual variants.
