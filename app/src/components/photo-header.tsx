@@ -1,5 +1,6 @@
 import { FinderPhotoHeader } from '@/primitives/parts/finder-photo-header';
 import { Box } from '@/primitives/parts/box';
+import { displayHeadingScale, TextScaleContext } from '@/primitives/parts/text-scale-context';
 import type { ReactNode } from 'react';
 
 import type { PictureSource } from '@/primitives/avatar';
@@ -45,8 +46,10 @@ function renderPhotoHeader({
       {variant === 'welcome' || variant === 'day' ? null : <SoftEdge variant="photoWords" placement="bottom" />}
       <Box padX="s20" padY={hero ? undefined : 's24'} gap={hero ? 'rowAccessory' : 'pairTight'}>
         <Box gap={hero ? undefined : 'pairTight'}>
-          {title ? <AppText type="title" tone="onPhoto" role="header" requestAccessibilityFocus={focusTitle}>{title}</AppText> : null}
-          {subtitle ? <AppText type="title" tone="onPhotoSecondary">{subtitle}</AppText> : null}
+          <TextScaleContext.Provider value={displayHeadingScale}>
+            {title ? <AppText type="title" tone="onPhoto" role="header" requestAccessibilityFocus={focusTitle}>{title}</AppText> : null}
+            {subtitle ? <AppText type="title" tone="onPhotoSecondary">{subtitle}</AppText> : null}
+          </TextScaleContext.Provider>
         </Box>
         {meta ? <AppText type="label" tone="onPhotoMeta">{meta}</AppText> : null}
         {children}

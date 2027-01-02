@@ -17,10 +17,10 @@ export function ReadAloudStart({ session, words }: { session: ReadAloudUI; words
   if (!session.permitted) return <AppText type="label" tone="textQuiet">{words.unavailable}</AppText>;
   return <Stack gap="s8">
     <Button label={words.start} variant="main" leadingIcon="speaker" onPress={() => session.start()} />
-    {session.state.phase === 'noVoice' && <GlassSurface variant="panel" readableTint>
+    {session.state.phase === 'noVoice' && <GlassSurface variant="panel">
       <Stack gap="s8" pad="s16">
-        <AppText type="section" role="header">{words.noVoice}</AppText>
-        <AppText type="body">{session.isIos ? words.voiceInstructionsIos : words.voiceInstructionsAndroid}</AppText>
+        <AppText type="section" role="header" tone="textOnGlass">{words.noVoice}</AppText>
+        <AppText type="body" tone="textOnGlass">{session.isIos ? words.voiceInstructionsIos : words.voiceInstructionsAndroid}</AppText>
         {session.isIos ? <Button label={words.understood} onPress={session.dismissNoVoice} /> : <Stack direction="row" stackAtLargeText gap="s8"><Stack fill><Button label={words.later} variant="second" onPress={session.dismissNoVoice} /></Stack><Stack fill><Button label={words.downloadVoice} onPress={session.openVoiceSettings} /></Stack></Stack>}
       </Stack>
     </GlassSurface>}

@@ -394,6 +394,7 @@ export const fr: Words = {
   },
   bible: {
     searchPlaceholder: 'Rechercher un livre, un verset, un mot',
+    searchPlaceholderShort: 'Rechercher',
     oldTestament: 'Ancien Testament',
     newTestament: 'Nouveau Testament',
     booksCount: (count: number): string => `${count} livre${count > 1 ? 's' : ''}`,

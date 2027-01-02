@@ -1,5 +1,6 @@
 import { describe, expect, jest, test } from '@jest/globals';
 import { fireEvent, render, screen } from '@testing-library/react-native';
+import { Dimensions } from 'react-native';
 
 import { Button } from '@/primitives/button';
 import { ChoiceChip } from '@/primitives/choice-chip';
@@ -99,4 +100,17 @@ describe('buttons and chips', () => {
     expect(onChangeText).toHaveBeenCalledWith('');
     expect(onClear).toHaveBeenCalledTimes(1);
   });
+});
+
+
+test.each([1, 3.1])('short search hint remains readable and spoken label stays complete at scale %s', async scale => {
+  const window = Dimensions.get('window');
+  const dim = jest.spyOn(Dimensions, 'get').mockReturnValue({ ...window, fontScale: scale });
+  try {
+    await render(<SearchField value="" onChangeText={() => undefined} placeholder="Tìm sách, câu, từ" largePlaceholder="Tìm sách" clearLabel="Xoá" />);
+    const field = screen.getByLabelText('Tìm sách, câu, từ');
+    expect(field.props.placeholder).toBe(scale === 1 ? 'Tìm sách, câu, từ' : 'Tìm sách');
+    expect(field.props.allowFontScaling).toBe(true);
+    expect(field.props.maxFontSizeMultiplier).toBe(2);
+  } finally { dim.mockRestore(); }
 });

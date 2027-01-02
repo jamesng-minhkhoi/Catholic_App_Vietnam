@@ -402,6 +402,7 @@ export const en: Words = {
   },
   bible: {
     searchPlaceholder: 'Search books, verses, words',
+    searchPlaceholderShort: 'Search',
     oldTestament: 'Old Testament',
     newTestament: 'New Testament',
     booksCount: (count: number): string => `${count} books`,

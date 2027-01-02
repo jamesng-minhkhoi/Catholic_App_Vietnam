@@ -10,7 +10,7 @@ import { motion, tokenTiming, useReducedMotionSafe } from '@/theme/motion';
 import { AppText } from './app-text';
 import { Button } from './button';
 import { GlassSurface } from './glass-surface';
-import { TextScaleContext } from './parts/text-scale-context';
+import { displayHeadingScale, TextScaleContext } from './parts/text-scale-context';
 import { useLargeText } from './parts/use-large-text';
 import { Press } from './press';
 
@@ -19,7 +19,6 @@ type Props = {
   onSkip: () => void; onNext: () => void; children: ReactNode;
 };
 const illustration = { maxFontSizeMultiplier: 1 };
-const heading = { maxFontSizeMultiplier: 2 };
 const art = [require('../../assets/photos/haven-v5-1.webp'), require('../../assets/photos/haven-v5-2.webp'), require('../../assets/photos/haven-v5-3.webp')];
 
 function header(props: Props, theme: ReturnType<typeof useTheme>) {
@@ -41,7 +40,7 @@ function header(props: Props, theme: ReturnType<typeof useTheme>) {
 }
 function copy(props: Props, theme: ReturnType<typeof useTheme>, pageLabel: string) {
   return <View style={{ marginTop: theme.space.s12, gap: theme.haven.heroCopyGap }}>
-    <TextScaleContext.Provider value={heading}><AppText type="title" tone="onPhoto" role="header" label={pageLabel}>{props.title}</AppText></TextScaleContext.Provider>
+    <TextScaleContext.Provider value={displayHeadingScale}><AppText type="title" tone="onPhoto" role="header" label={pageLabel}>{props.title}</AppText></TextScaleContext.Provider>
     <AppText tone="onPhoto">{props.body}</AppText>
   </View>;
 }

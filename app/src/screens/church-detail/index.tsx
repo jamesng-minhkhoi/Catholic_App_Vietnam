@@ -33,7 +33,7 @@ export default function ChurchDetailScreen() {
   if (!data) return <PageFrame>{status === 'loading' ? <Spinner /> : <Empty icon="church" title={churchDetail.churchNotFound}
     actionLabel={common.back} onAction={back} />}</PageFrame>;
   const photoSourceId = data.photoSourceId;
-  return <PageFrame variant="edgeToEdge" lightStatus photoBar={bar}>
+  return <PageFrame variant="edgeToEdge" lightStatus protectPhotoStatus photoBar={bar}>
     <ScrollList variant="photo" bottomInset="none" data={[data]} renderItem={item => <>
       <PhotoHeader variant="church" label={item.nameVi} photoDecorative source={picture(item.photoAsset)} />
       <WhiteSheet><Stack gap="s20">
