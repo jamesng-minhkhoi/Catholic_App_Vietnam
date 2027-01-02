@@ -27,7 +27,7 @@ describe('journal protected native database gate', () => {
   it('opens only journal.db in the exact dedicated local directory after affirmative verification', async () => {
     const closeAsync = jest.fn(async () => undefined);
     jest.mocked(openDatabaseAsync).mockResolvedValue({ closeAsync } as unknown as Awaited<ReturnType<typeof openDatabaseAsync>>);
-    const db = await openProtectedJournalDatabase(async () => true);
+    const db = await openProtectedJournalDatabase(async () => true, openDatabaseAsync);
     expect(mockDir).toHaveBeenCalledWith('file:///app/Documents/', 'journal');
     expect(openDatabaseAsync).toHaveBeenCalledWith('journal.db', {}, 'file:///app/Documents/journal/');
     await db.close();

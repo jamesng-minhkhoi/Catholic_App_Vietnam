@@ -137,6 +137,9 @@ export const en: Words = {
     stepOf: (position: number, total: number): string => `${position} of ${total}`,
     hourNotFound: 'This Hour was not found',
   },
+  journal: {
+    title: 'Your visits', add: 'Record a visit', hint: 'Date, photo, note. Only on this device.', editTitle: (church: string) => `Visit to ${church}`, date: 'Visit date', note: 'Note (optional)', photo: 'Photo (optional)', take: 'Take photo', choose: 'Choose photo', change: 'Change photo', removePhoto: 'Remove photo', photoLabel: 'Visit photo', privatePhoto: 'Photo does not retain location, time or device metadata.', save: 'Save', edit: 'Edit', editOrDelete: 'Edit or delete', delete: 'Delete visit', confirmDelete: 'Delete this visit, its photo and note?', unavailable: 'Journal is unavailable. Data stays on this device.', photoFailed: 'Could not add photo. You can still save a date and note.', failed: 'Could not save changes. Try again.', position: (n: number, total: number) => `${n} of ${total}`, previous: 'Previous visit', next: 'Next visit', entries: 'Church visit journal', export: 'Export journal', exportNotice: 'An unencrypted ZIP contains photos and notes. Share only if you choose.', deleteAll: 'Delete visit journal', deleteAllNotice: 'Delete all visits and photos on this device?', empty: 'No visits yet', cancelEdit: 'Discard unsaved changes?',
+  },
   churchDetail: {
     homeChurch: 'My church',
     setHomeChurch: 'Set as my church',

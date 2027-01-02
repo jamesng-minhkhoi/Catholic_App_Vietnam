@@ -1,4 +1,4 @@
-import { openDatabaseAsync, type SQLiteDatabase } from 'expo-sqlite';
+import type { SQLiteDatabase } from 'expo-sqlite';
 import { Directory, Paths } from 'expo-file-system';
 import { Platform } from 'react-native';
 
@@ -42,7 +42,9 @@ function connection(db: SQLiteDatabase): JournalConnection {
 /** Future native boundary must set and verify backup exclusions before this is called.
  * Unsupported/unverified platforms fail closed; no directory or DB is created by default.
  * No caller is wired until native privacy + photo sanitization QA passes. */
-export async function openProtectedJournalDatabase(verifyNativeBackupExclusion: (journalUri: string) => Promise<boolean>): Promise<JournalConnection> {
+type OpenNativeDatabase = typeof import('expo-sqlite').openDatabaseAsync;
+const lazyOpen: OpenNativeDatabase = async (...args) => (await import('expo-sqlite')).openDatabaseAsync(...args);
+export async function openProtectedJournalDatabase(verifyNativeBackupExclusion: (journalUri: string) => Promise<boolean>, openDatabaseAsync: OpenNativeDatabase = lazyOpen): Promise<JournalConnection> {
   if (Platform.OS !== 'ios' && Platform.OS !== 'android') throw new Error('journal-platform-unsupported');
   const root = new Directory(Paths.document, 'journal');
   if (!root.exists || await verifyNativeBackupExclusion(root.uri) !== true) throw new Error('journal-backup-protection-unverified');

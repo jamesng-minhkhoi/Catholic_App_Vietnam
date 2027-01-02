@@ -105,5 +105,19 @@ export class JournalRepository {
     });
   }
 
+  count(): Promise<number> {
+    return this.serialize(async () => (await this.db.first<{ count: number }>('SELECT COUNT(*) AS count FROM visits'))?.count ?? 0);
+  }
+
+  /** Only the explicit private export action may request this snapshot. No browsing screen uses it. */
+  snapshotForExport(): Promise<readonly JournalVisit[]> {
+    return this.serialize(async () => (await this.db.all<Row>('SELECT * FROM visits ORDER BY church_id, visited_on DESC, id')).map(mapRow));
+  }
+
+  /** Offline crash recovery: local files not referenced by any committed visit are safe to remove. */
+  attachedPhotoFiles(): Promise<ReadonlySet<string>> {
+    return this.serialize(async () => new Set((await this.db.all<{ photo_file: string }>('SELECT photo_file FROM visits WHERE photo_file IS NOT NULL')).map(row => row.photo_file)));
+  }
+
   close(): Promise<void> { return this.serialize(() => this.db.close()); }
 }

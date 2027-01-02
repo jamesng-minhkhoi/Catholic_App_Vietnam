@@ -119,6 +119,9 @@ export const vi = {
     stepOf: (position: number, total: number): string => `${position} trên ${total}`,
     hourNotFound: 'Không tìm thấy giờ kinh này',
   },
+  journal: {
+    title: 'Lần viếng của bạn', add: 'Ghi lần viếng', hint: 'Ngày, ảnh, ghi chú. Chỉ trên máy này.', editTitle: (church: string) => `Lần viếng ${church}`, date: 'Ngày viếng', note: 'Ghi chú (không bắt buộc)', photo: 'Ảnh (không bắt buộc)', take: 'Chụp ảnh', choose: 'Chọn ảnh', change: 'Đổi ảnh', removePhoto: 'Bỏ ảnh', photoLabel: 'Ảnh lần viếng', privatePhoto: 'Ảnh không lưu thông tin vị trí, thời gian hay thiết bị.', save: 'Lưu', edit: 'Sửa', editOrDelete: 'Sửa hoặc xoá', delete: 'Xoá lần viếng', confirmDelete: 'Xoá lần viếng cùng ảnh và ghi chú?', unavailable: 'Nhật ký chưa khả dụng. Dữ liệu vẫn chỉ lưu trên máy này.', photoFailed: 'Không thể thêm ảnh. Bạn vẫn có thể lưu ngày và ghi chú.', failed: 'Không thể lưu thay đổi. Thử lại nhé.', position: (n: number, total: number) => `${n} trên ${total}`, previous: 'Lần trước', next: 'Lần sau', entries: 'Nhật ký viếng nhà thờ', export: 'Xuất nhật ký', exportNotice: 'Tệp ZIP không mã hoá gồm ảnh và ghi chú. Chỉ chia sẻ khi bạn chọn.', deleteAll: 'Xoá nhật ký viếng', deleteAllNotice: 'Xoá tất cả lần viếng và ảnh trên máy này?', empty: 'Chưa có lần viếng nào', cancelEdit: 'Bỏ thay đổi chưa lưu?',
+  },
   churchDetail: {
     homeChurch: 'Nhà thờ của tôi',
     setHomeChurch: 'Đặt làm nhà thờ của tôi',

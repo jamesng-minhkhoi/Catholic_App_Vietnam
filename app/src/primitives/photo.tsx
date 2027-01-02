@@ -6,13 +6,16 @@ export type PhotoProps = {
   source?: PictureSource;
   shape?: RadiusName;
   label: string;
+  privateLocal?: boolean;
+  frameHeight?: 'churchPhotoHeight' | 'thumb';
+  frameWidth?: 'thumb';
 };
 
-export function Photo({ source, shape = 'photo', label }: PhotoProps) {
+export function Photo({ source, shape = 'photo', label, privateLocal, frameHeight, frameWidth }: PhotoProps) {
   const theme = useTheme();
   const frame = {
-    width: '100%' as const,
-    height: '100%' as const,
+    width: frameWidth ? theme.size[frameWidth] : '100%' as const,
+    height: frameHeight ? theme.size[frameHeight] : '100%' as const,
     borderRadius: theme.radius[shape],
     backgroundColor: theme.color.group,
     alignItems: 'center' as const,
@@ -23,6 +26,7 @@ export function Photo({ source, shape = 'photo', label }: PhotoProps) {
   return (
     <Picture
       source={source}
+      privateLocal={privateLocal}
       label={label}
       accessible
       frame={frame}

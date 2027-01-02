@@ -1,3 +1,4 @@
+import { Section as JournalSection } from '@/screens/journal/section';
 import { useChurchDirections } from '@/data/hooks/use-church-map';
 import { Button } from '@/primitives/button';
 import { router, useLocalSearchParams } from 'expo-router';
@@ -36,6 +37,7 @@ export default function ChurchDetailScreen() {
       <PhotoHeader variant="church" label={item.nameVi} title={item.nameVi} source={picture(item.photoAsset)} />
       <WhiteSheet><Stack gap="s20">
         <AppText type="name">{item.addressVi}</AppText>
+        {!item.sample && <JournalSection churchId={item.id} />}
         {directions.usable && <Button label={churchDetail.directions} onPress={directions.open} />}
         {!item.sample && <Button variant="second" label={home.selected ? churchDetail.removeHomeChurch : churchDetail.setHomeChurch} onPress={home.toggle} disabled={home.disabled} />}
         {(directions.failed || home.failed || bookmark.failed) && <AppText>{common.actionFailed}</AppText>}

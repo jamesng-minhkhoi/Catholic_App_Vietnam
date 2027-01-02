@@ -129,6 +129,9 @@ export const fr: Words = {
     stepOf: (position: number, total: number): string => `${position} sur ${total}`,
     hourNotFound: 'Office introuvable',
   },
+  journal: {
+    title: 'Vos visites', add: 'Noter une visite', hint: 'Date, photo, note. Sur cet appareil uniquement.', editTitle: (church: string) => `Visite à ${church}`, date: 'Date de visite', note: 'Note (facultative)', photo: 'Photo (facultative)', take: 'Prendre une photo', choose: 'Choisir une photo', change: 'Changer la photo', removePhoto: 'Retirer la photo', photoLabel: 'Photo de la visite', privatePhoto: 'La photo ne conserve pas les métadonnées de lieu, de date ni d’appareil.', save: 'Enregistrer', edit: 'Modifier', editOrDelete: 'Modifier ou supprimer', delete: 'Supprimer la visite', confirmDelete: 'Supprimer cette visite, sa photo et sa note ?', unavailable: 'Le journal est indisponible. Les données restent sur cet appareil.', photoFailed: 'Impossible d’ajouter la photo. Vous pouvez toujours enregistrer une date et une note.', failed: 'Impossible d’enregistrer les modifications. Réessayez.', position: (n: number, total: number) => `${n} sur ${total}`, previous: 'Visite précédente', next: 'Visite suivante', entries: 'Journal des visites', export: 'Exporter le journal', exportNotice: 'Un ZIP non chiffré contient les photos et les notes. Ne partagez que si vous le souhaitez.', deleteAll: 'Supprimer le journal', deleteAllNotice: 'Supprimer toutes les visites et photos de cet appareil ?', empty: 'Aucune visite', cancelEdit: 'Ignorer les modifications non enregistrées ?',
+  },
   churchDetail: {
     homeChurch: 'Mon église',
     setHomeChurch: 'Choisir comme mon église',
