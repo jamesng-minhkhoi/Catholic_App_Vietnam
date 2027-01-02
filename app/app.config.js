@@ -22,18 +22,29 @@ function betaConfig(config) {
   };
 }
 
+function configureAndroidMaps(config) {
+  // Android Maps uses a separately provisioned, package/certificate-restricted SDK key.
+  // Do not enable Google Places, map IDs, or any other billable service.
+  const key = process.env.NGAYMOI_ANDROID_MAPS_KEY?.trim();
+  // Keep list-only Android builds free of the native Maps dependency/GLES2 requirement.
+  // iOS remains autolinked. Enabling a Google Maps key is a separate native build decision:
+  // explicitly re-enable Android autolinking and verify device capability/fallback first.
+  const androidMapsExcluded = require('./package.json').expo?.autolinking?.android?.exclude?.includes('expo-maps') === true;
+  if (key && androidMapsExcluded) {
+    throw new Error('Android Maps is list-only in this build. Re-enable native Android Maps and verify device compatibility before configuring a key.');
+  }
+  return key ? {
+    ...config,
+    android: { ...config.android, config: { ...config.android?.config, googleMaps: { apiKey: key } } },
+    extra: { ...config.extra, androidMapsConfigured: true },
+  } : { ...config, extra: { ...config.extra, androidMapsConfigured: false } };
+}
+
 module.exports = ({ config }) => {
   const release = process.env.APP_RELEASE === '1' || process.env.EAS_BUILD_PROFILE === 'production';
   if (release) {
     throw new Error('Release blocked: the live DataProvider still uses synthetic sample repositories. Replace with validated, rights-cleared content packs and complete the release checklist in STATUS.md before enabling production builds.');
   }
-  // Android Maps uses a separately provisioned, package/certificate-restricted SDK key.
-  // Do not enable Google Places, map IDs, or any other billable service.
-  const key = process.env.NGAYMOI_ANDROID_MAPS_KEY?.trim();
-  const configured = key ? {
-    ...config,
-    android: { ...config.android, config: { ...config.android?.config, googleMaps: { apiKey: key } } },
-    extra: { ...config.extra, androidMapsConfigured: true },
-  } : config;
+  const configured = configureAndroidMaps(config);
   return process.env.APP_BETA === '1' ? betaConfig(configured) : configured;
 };
