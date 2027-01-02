@@ -1,8 +1,10 @@
-import { StyleSheet, act, dispatchGuide, getGuideStep, expect, fireEvent, jest, nav, offline, params, press, render, screen, test } from '@/data/hooks/day-test-utils';
+import { AccessibilityInfo, StyleSheet, act, dispatchGuide, getGuideStep, expect, fireEvent, jest, nav, offline, params, press, render, screen, test } from '@/data/hooks/day-test-utils';
 import { createSampleRepositories, DataProvider } from '@/data/hooks';
 import ReadingsScreen from '../index';
 
 test('offline parts, bookmark, settings, source and both verse gestures', async () => {
+  const reader = jest.spyOn(AccessibilityInfo, 'isScreenReaderEnabled').mockResolvedValue(true);
+  try {
   await render(<DataProvider network={offline()}><ReadingsScreen /></DataProvider>);
   expect(screen.getByText('1 Ga 2,12-17')).toBeOnTheScreen();
   await press('Chữ và màu trang');
@@ -27,6 +29,7 @@ test('offline parts, bookmark, settings, source and both verse gestures', async 
   nav.canGoBack.mockReturnValue(true);
   await press('Quay lại');
   expect(nav.back).toHaveBeenCalled();
+  } finally { reader.mockRestore(); }
 });
 
 test('unlicensed reading retains source and reference', async () => {

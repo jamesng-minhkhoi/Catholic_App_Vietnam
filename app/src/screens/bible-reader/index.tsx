@@ -1,3 +1,6 @@
+import { useReadAloud } from '@/data/hooks/use-read-aloud';
+import { ReadAloudStart } from '@/components/read-aloud-start';
+import { ReadAloudPlayer } from '@/components/read-aloud-player';
 import { router, useLocalSearchParams } from 'expo-router';
 import { useBibleReaderData } from '@/data/hooks/use-bible';
 import { usePreferences } from '@/data/hooks/use-preferences';
@@ -12,7 +15,6 @@ import { PageFrame } from '@/primitives/page-frame';
 import { Stack } from '@/primitives/stack';
 import { ScrollList } from '@/primitives/scroll-list';
 import { Spinner } from '@/primitives/spinner';
-import { SoftEdge } from '@/primitives/soft-edge';
 import { AppText } from '@/primitives/app-text';
 import { SavedNotice } from '@/components/saved-notice';
 
@@ -36,16 +38,24 @@ function editorialFor(book: string, chapter: number, available: boolean,
   };
 }
 
+function useBibleSpeech(book: string, chapter: number, result: ReturnType<typeof useBibleReaderData>, words: ReturnType<typeof useWords>['readAloud']) {
+  const { data, verses } = result;
+  return useReadAloud(data?.sourceId, Boolean(data?.textAvailable && verses.length), data?.sample === true,
+    book + '/' + chapter, verses.map(v => ({ label: words.verse(String(v.number)), text: v.text })));
+}
 export default function BibleReaderScreen() {
   const { book, chapter: raw, verse } = useLocalSearchParams<{ book: string; chapter: string; verse?: string }>();
   const chapter = Number(raw);
-  const { common, bibleReader, chapterPicker, textSize, e1 } = useWords();
+  const { common, bibleReader, chapterPicker, textSize, e1, readAloud } = useWords();
   const { textStep } = usePreferences();
-  const { metadata, data, bookmark, position, verses, loading, failed } = useBibleReaderData(book, chapter, verse);
+  const result = useBibleReaderData(book, chapter, verse);
+  const { metadata, data, bookmark, position, verses, loading, failed } = result;
+  const speech = useBibleSpeech(book, chapter, result, readAloud);
   const { illustrations, openingArt } = editorialFor(book, chapter, Boolean(data?.textAvailable), verses[0], bibleReader);
   const select = (value: number) => router.replace({ pathname: '/bible/[book]/[chapter]', params: { book, chapter: String(value) } });
   const back = () => router.canGoBack() ? router.back() : router.replace('/bible');
   function openVerse(number: number) {
+    speech.pause();
     if (!metadata) return;
     void position.record(number);
     router.push({ pathname: '/verse-actions', params: { book, chapter: String(chapter), verse: String(number), reference: `${metadata.nameVi} ${chapter},${number}` } });
@@ -59,19 +69,19 @@ export default function BibleReaderScreen() {
       <Empty icon="book-open" title={bibleReader.chapterNotInEdition} actionLabel={common.back} onAction={back} /> :
       <Stack fill>
         <Stack fill>
-          <ScrollList variant="reading" bottomInset="textFade" data={[chapter]} renderItem={() => <Stack gap="s20">
-        {failed && <AppText>{common.actionFailed}</AppText>}
+          <ScrollList variant="reading" bottomInset="textFade" floatingFooter={<ReadAloudPlayer session={speech} words={readAloud} />} showFloatingFooter={speech.active} data={[chapter]} renderItem={() => <Stack gap="s20">
+        {failed && <AppText role="alert" live>{common.actionFailed}</AppText>}
         {data?.sample && verses.length > 0 && <SavedNotice icon="info" title={e1.sample} detail={common.unlicensedText} />}
         <ReadingText textStep={textStep} heading={`${metadata.nameVi} ${chapter}`} reference={verses.length ? bibleReader.versesFromTo(verses[0].number, verses[verses.length - 1].number) : undefined}
-          illustrations={illustrations} openingArt={openingArt} missingText={common.unlicensedText} onChoose={openVerse} onMark={openVerse} verses={verses} />
+          afterHeading={<ReadAloudStart session={speech} words={readAloud} />} speakingIndex={speech.speakingIndex}
+          illustrations={illustrations} openingArt={openingArt} markedLabel={bibleReader.highlighted} missingText={common.unlicensedText} onChoose={openVerse} onMark={openVerse} verses={verses} />
         {data && <Group><Row icon="info" label={common.sourceText} onPress={() => router.push({ pathname: '/source/[id]', params: { id: data.sourceId } })} /></Group>}
           </Stack>} />
-          <SoftEdge variant="textFade" placement="bottom" />
         </Stack>
-        <Stack padY="s8"><ChapterNav title={bibleReader.chapter(chapter)} previousLabel={chapterPicker.readChapter(chapter - 1)}
+        {!speech.active && <Stack padY="s8"><ChapterNav title={bibleReader.chapter(chapter)} previousLabel={chapterPicker.readChapter(chapter - 1)}
           nextLabel={chapterPicker.readChapter(chapter + 1)} atFirst={chapter <= 1} atLast={chapter >= metadata.chapters}
           onPrevious={() => select(chapter - 1)} onNext={() => select(chapter + 1)} chooseLabel={bibleReader.switchChapter}
-          onChoose={() => router.replace({ pathname: '/bible/[book]', params: { book } })} /></Stack>
+          onChoose={() => router.replace({ pathname: '/bible/[book]', params: { book } })} /></Stack>}
       </Stack>}
   </PageFrame>;
 }

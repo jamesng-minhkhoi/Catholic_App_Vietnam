@@ -2,6 +2,7 @@ import { expect, jest, test } from '@jest/globals';
 import type { ReactNode } from 'react';
 import { fireEvent, render, screen } from '@testing-library/react-native';
 
+import { Button } from '@/primitives/button';
 import { MapCard } from '@/components/map-card';
 import { tokens } from '@/theme/tokens.generated';
 
@@ -135,4 +136,15 @@ test('large calendar picker keeps the arrow next to a wrapping full month label'
   expect(text.props.numberOfLines).toBeUndefined();
   await fireEvent.press(screen.getByRole('button', { name: 'Chọn ngày' }));
   expect(onPick).toHaveBeenCalledTimes(1);
+});
+test('long primary CTA keeps its full label at system 200 percent with a dedicated vertical lane', async () => {
+  scale();
+  const label = 'Chọn nhà thờ để xem thông tin chi tiết';
+  await render(<Button label={label} leadingIcon="church" />);
+  const button = screen.getByRole('button', { name: label });
+  const text = screen.getByText(label);
+  expect(text.props.allowFontScaling).toBe(true);
+  expect(text.props.numberOfLines).toBeUndefined();
+  expect(text.parent).toHaveStyle({ flexDirection: 'column', width: '100%' });
+  expect(button).toHaveStyle({ minHeight: tokens.size.button, paddingVertical: tokens.space.s8 });
 });

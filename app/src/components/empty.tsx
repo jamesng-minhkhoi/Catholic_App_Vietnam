@@ -40,7 +40,7 @@ export function Empty({
         <Icon name={icon} size="iconEmpty" tone="textLargeGrey" />
       </Box>
       <Stack gap="pairTight">
-        <AppText type="name" tone="text">{title}</AppText>
+        <AppText type="name" tone="text" role="header">{title}</AppText>
         {detail ? <AppText type="name" tone="textQuiet">{detail}</AppText> : null}
       </Stack>
       <Stack gap="groupTight">

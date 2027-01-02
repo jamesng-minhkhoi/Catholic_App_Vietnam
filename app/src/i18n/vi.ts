@@ -2,6 +2,18 @@ const weekdayLongVi = ['Thứ Hai', 'Thứ Ba', 'Thứ Tư', 'Thứ Năm', 'Th�
 const weekdayShortVi = ['T2', 'T3', 'T4', 'T5', 'T6', 'T7', 'CN'];
 
 export const vi = {
+  readAloud: {
+    later: 'Để sau', downloadVoice: 'Tải giọng',
+    start: 'Đọc thành tiếng', pause: 'Tạm dừng', resume: 'Đọc tiếp', stop: 'Dừng đọc', retry: 'Thử lại',
+    unavailable: 'Nguồn chưa cho phép đọc thành tiếng', noVoice: 'Máy chưa có giọng tiếng Việt',
+    voiceInstructionsIos: 'Tải giọng trong máy rồi thử lại: Cài đặt › Trợ năng › Nội dung được đọc › Giọng nói.',
+    voiceInstructionsAndroid: 'Tải một lần giọng tiếng Việt trong phần chuyển văn bản thành giọng nói, rồi thử lại.',
+    voiceFailed: 'Không đọc tiếp được', headphones: 'Đã rút tai nghe', interrupted: 'Đã tạm dừng âm thanh',
+    progress: (index: number, total: number) => `${index} trên ${total}`, verse: (number: string) => `Câu ${number}`,
+    paragraph: (number: number) => `Đoạn ${number}`, rate: (speed: number) => `Tốc độ đọc, ${speed === 1 ? 'bình thường' : String(speed).replace('.', ',') + '×'}`,
+    rateVisible: (speed: number) => `${String(speed).replace('.', ',')}×`, understood: 'Đã hiểu',
+    waiting: 'Đang kiểm tra giọng', silentHint: 'Cần bật chuông và âm lượng.',
+  },
   common: {
     back: 'Quay lại',
     close: 'Đóng',
@@ -119,6 +131,9 @@ export const vi = {
     stepOf: (position: number, total: number): string => `${position} trên ${total}`,
     hourNotFound: 'Không tìm thấy giờ kinh này',
   },
+  journal: {
+    title: 'Lần viếng của bạn', add: 'Ghi lần viếng', hint: 'Ngày, ảnh, ghi chú. Chỉ trên máy này.', editTitle: (church: string) => `Lần viếng ${church}`, date: 'Ngày viếng', note: 'Ghi chú (không bắt buộc)', photo: 'Ảnh (không bắt buộc)', take: 'Chụp ảnh', choose: 'Chọn ảnh', change: 'Đổi ảnh', removePhoto: 'Bỏ ảnh', photoLabel: 'Ảnh lần viếng', privatePhoto: 'Ảnh không lưu thông tin vị trí, thời gian hay thiết bị.', save: 'Lưu', edit: 'Sửa', editOrDelete: 'Sửa hoặc xoá', delete: 'Xoá lần viếng', confirmDelete: 'Xoá lần viếng cùng ảnh và ghi chú?', unavailable: 'Nhật ký chưa khả dụng. Dữ liệu vẫn chỉ lưu trên máy này.', photoFailed: 'Không thể thêm ảnh. Bạn vẫn có thể lưu ngày và ghi chú.', failed: 'Không thể lưu thay đổi. Thử lại nhé.', position: (n: number, total: number) => `${n} trên ${total}`, previous: 'Lần trước', next: 'Lần sau', entries: 'Nhật ký viếng nhà thờ', export: 'Xuất nhật ký', exportNotice: 'Tệp ZIP không mã hoá gồm ảnh và ghi chú. Chỉ chia sẻ khi bạn chọn.', deleteAll: 'Xoá nhật ký viếng', deleteAllNotice: 'Xoá tất cả lần viếng và ảnh trên máy này?', empty: 'Chưa có lần viếng nào', cancelEdit: 'Bỏ thay đổi chưa lưu?',
+  },
   churchDetail: {
     homeChurch: 'Nhà thờ của tôi',
     setHomeChurch: 'Đặt làm nhà thờ của tôi',
@@ -157,6 +172,7 @@ export const vi = {
     share: 'Chia sẻ',
     note: 'Ghi chú',
     highlight: 'Tô sáng',
+    highlighted: 'Đã tô sáng',
     copyNotAllowed: 'Bản dịch này không cho sao chép',
   },
   map: {
@@ -368,6 +384,7 @@ export const vi = {
   },
   bible: {
     searchPlaceholder: 'Tìm sách, câu, từ',
+    searchPlaceholderShort: 'Tìm sách',
     oldTestament: 'Cựu Ước',
     newTestament: 'Tân Ước',
     booksCount: (count: number): string => `${count} sách`,

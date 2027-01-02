@@ -3,6 +3,7 @@ const rule = require('../rules/scalable-text');
 
 createTester().run('scalable-text', rule, {
   valid: [
+    { code: 'const displayHeadingScale = { maxFontSizeMultiplier: 2 };', filename: 'src/primitives/parts/text-scale-context.ts' },
     {
       code: 'const illustration = { maxFontSizeMultiplier: 1 };',
       filename: 'src/primitives/welcome-frame.tsx',
@@ -21,6 +22,7 @@ createTester().run('scalable-text', rule, {
     },
   ],
   invalid: [
+    { code: 'const bad = { maxFontSizeMultiplier: 1 };', filename: 'src/primitives/parts/text-scale-context.ts', errors: 1 },
     {
       code: 'const illustration = { maxFontSizeMultiplier: 1 };',
       filename: 'src/primitives/app-text.tsx',

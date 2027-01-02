@@ -6,6 +6,7 @@ import { useLargeText } from '@/primitives/parts/use-large-text';
 import { Pressable, StyleSheet, Text, View, useWindowDimensions, type TextProps, type TextStyle } from 'react-native';
 
 import { useTheme, type Theme } from '@/theme/use-theme';
+import { useScreenReaderStatus } from '@/services/accessibility-state';
 
 import { readingStyle } from '../app-text';
 import { Stack } from '../stack';
@@ -17,6 +18,7 @@ export type VerseSpansProps = {
   verses: readonly VerseSpan[];
   dropCap?: string;
   openingArt?: { initial: string; source: number };
+  markedLabel?: string;
   onPress?: (number: number) => void;
   onLongPress?: (number: number) => void;
 };
@@ -38,8 +40,9 @@ function verseHandlers(verse: VerseSpan, props: VerseSpansProps) {
 
 // Native text can flatten inline runs into one accessibility element.
 function VerseTargets(props: VerseSpansProps) {
+  const readerEnabled = useScreenReaderStatus() === true;
   return (
-    <View pointerEvents="box-none" style={StyleSheet.absoluteFill}>
+    <View pointerEvents={readerEnabled ? "box-none" : "none"} style={StyleSheet.absoluteFill}>
       {props.verses.map((verse, index) => {
         const handlers = verseHandlers(verse, props);
         return (
@@ -49,8 +52,8 @@ function VerseTargets(props: VerseSpansProps) {
             accessible
             accessibilityRole={handlers.interactive ? 'button' : 'text'}
             accessibilityLabel={verse.text}
-            accessibilityValue={{ text: [index === 0 && props.dropCap, verse.marker ?? String(verse.number)].filter(Boolean).join(' ') }}
-            accessibilityState={{ selected: Boolean(verse.marked) }}
+            accessibilityValue={{ text: [index === 0 && props.dropCap, verse.marker ?? String(verse.number), verse.marked && props.markedLabel].filter(Boolean).join(' ') }}
+            accessibilityState={{ selected: Boolean(verse.chosen) }}
             onPress={handlers.onPress}
             onLongPress={handlers.onLongPress}
           />

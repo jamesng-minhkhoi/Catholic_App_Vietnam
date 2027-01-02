@@ -1,0 +1,11 @@
+<manifest xmlns:android="http://schemas.android.com/apk/res/android">
+  <!-- Android package visibility for the installed system text-to-speech engine. -->
+  <queries>
+    <intent>
+      <action android:name="android.intent.action.TTS_SERVICE" />
+    </intent>
+    <intent>
+      <action android:name="android.speech.tts.engine.INSTALL_TTS_DATA" />
+    </intent>
+  </queries>
+</manifest>

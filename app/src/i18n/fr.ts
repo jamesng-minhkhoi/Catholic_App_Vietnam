@@ -12,6 +12,18 @@ const chapters = (count: number): string => `${count} chapitre${count > 1 ? 's' 
 
 // Preview copy pending review by a native French speaker before production.
 export const fr: Words = {
+  readAloud: {
+    later: 'Plus tard', downloadVoice: 'Télécharger une voix',
+    start: 'Lire à voix haute', pause: 'Pause', resume: 'Continuer', stop: 'Arrêter la lecture', retry: 'Réessayer',
+    unavailable: 'Cette source ne permet pas la lecture à voix haute', noVoice: 'Voix vietnamienne non installée',
+    voiceInstructionsIos: 'Téléchargez une voix dans Réglages › Accessibilité › Contenu énoncé › Voix, puis réessayez.',
+    voiceInstructionsAndroid: 'Téléchargez une voix vietnamienne hors ligne dans les paramètres de synthèse vocale, puis réessayez.',
+    voiceFailed: 'Lecture interrompue', headphones: 'Écouteurs déconnectés', interrupted: 'Audio en pause',
+    progress: (index: number, total: number) => `${index} sur ${total}`, verse: (number: string) => `Verset ${number}`,
+    paragraph: (number: number) => `Paragraphe ${number}`, rate: (speed: number) => `Vitesse, ${speed === 1 ? 'normale' : String(speed).replace('.', ',') + '×'}`,
+    rateVisible: (speed: number) => `${String(speed).replace('.', ',')}×`, understood: 'Compris',
+    waiting: 'Vérification de la voix', silentHint: 'Activez la sonnerie et le volume.',
+  },
   common: {
     back: 'Retour',
     close: 'Fermer',
@@ -129,6 +141,9 @@ export const fr: Words = {
     stepOf: (position: number, total: number): string => `${position} sur ${total}`,
     hourNotFound: 'Office introuvable',
   },
+  journal: {
+    title: 'Vos visites', add: 'Noter une visite', hint: 'Date, photo, note. Sur cet appareil uniquement.', editTitle: (church: string) => `Visite à ${church}`, date: 'Date de visite', note: 'Note (facultative)', photo: 'Photo (facultative)', take: 'Prendre une photo', choose: 'Choisir une photo', change: 'Changer la photo', removePhoto: 'Retirer la photo', photoLabel: 'Photo de la visite', privatePhoto: 'La photo ne conserve pas les métadonnées de lieu, de date ni d’appareil.', save: 'Enregistrer', edit: 'Modifier', editOrDelete: 'Modifier ou supprimer', delete: 'Supprimer la visite', confirmDelete: 'Supprimer cette visite, sa photo et sa note ?', unavailable: 'Le journal est indisponible. Les données restent sur cet appareil.', photoFailed: 'Impossible d’ajouter la photo. Vous pouvez toujours enregistrer une date et une note.', failed: 'Impossible d’enregistrer les modifications. Réessayez.', position: (n: number, total: number) => `${n} sur ${total}`, previous: 'Visite précédente', next: 'Visite suivante', entries: 'Journal des visites', export: 'Exporter le journal', exportNotice: 'Un ZIP non chiffré contient les photos et les notes. Ne partagez que si vous le souhaitez.', deleteAll: 'Supprimer le journal', deleteAllNotice: 'Supprimer toutes les visites et photos de cet appareil ?', empty: 'Aucune visite', cancelEdit: 'Ignorer les modifications non enregistrées ?',
+  },
   churchDetail: {
     homeChurch: 'Mon église',
     setHomeChurch: 'Choisir comme mon église',
@@ -167,6 +182,7 @@ export const fr: Words = {
     share: 'Partager',
     note: 'Note',
     highlight: 'Surligner',
+    highlighted: 'Surligné',
     copyNotAllowed: 'Cette édition n’autorise pas la copie',
   },
   map: {
@@ -378,6 +394,7 @@ export const fr: Words = {
   },
   bible: {
     searchPlaceholder: 'Rechercher un livre, un verset, un mot',
+    searchPlaceholderShort: 'Rechercher',
     oldTestament: 'Ancien Testament',
     newTestament: 'Nouveau Testament',
     booksCount: (count: number): string => `${count} livre${count > 1 ? 's' : ''}`,

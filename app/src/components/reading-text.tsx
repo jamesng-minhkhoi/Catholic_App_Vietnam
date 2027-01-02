@@ -1,4 +1,4 @@
-import { Fragment } from 'react';
+import { Fragment, type ReactNode } from 'react';
 import { ReaderArt, type ReaderIllustration } from '@/primitives/parts/reader-art';
 import { PreviewReading } from '@/primitives/parts/welcome-demo';
 import { VerseSpans, type VerseSpan } from '@/primitives/parts/verse-spans';
@@ -17,8 +17,11 @@ export type ReadingTextProps = {
   illustrations?: readonly ReaderIllustration[];
   verses: readonly ReadingVerse[];
   missingText?: string;
+  markedLabel?: string;
   onChoose?: (number: number) => void;
   onMark?: (number: number) => void;
+  afterHeading?: ReactNode;
+  speakingIndex?: number;
 };
 
 function paragraphsOf(verses: readonly ReadingVerse[], illustrations?: readonly ReaderIllustration[]) {
@@ -41,13 +44,14 @@ export function ReadingText(props: ReadingTextProps) {
           {props.reference ? <AppText type="title" tone="textLargeGrey">{props.reference}</AppText> : null}
         </Stack>
       ) : null}
+      {props.afterHeading}
       {props.verses.length ? null : (
         <AppText type="reading" textStep={props.textStep} tone="textQuiet">{props.missingText}</AppText>
       )}
-      {paragraphsOf(props.verses, props.illustrations).map((verses, index) => (
+      {paragraphsOf(props.speakingIndex === undefined ? props.verses : props.verses.map((verse, i) => ({ ...verse, chosen: i === props.speakingIndex || verse.chosen })), props.illustrations).map((verses, index) => (
         <Fragment key={verses[0]?.number}>
           <VerseSpans textStep={props.textStep} verses={verses} dropCap={index === 0 ? props.dropCap : undefined}
-            openingArt={index === 0 ? props.openingArt : undefined} onPress={props.onChoose} onLongPress={props.onMark} />
+            openingArt={index === 0 ? props.openingArt : undefined} markedLabel={props.markedLabel} onPress={props.onChoose} onLongPress={props.onMark} />
           {props.illustrations?.filter(art => art.afterVerse === verses.at(-1)?.number).map(art => <ReaderArt key={art.afterVerse} {...art} />)}
         </Fragment>
       ))}

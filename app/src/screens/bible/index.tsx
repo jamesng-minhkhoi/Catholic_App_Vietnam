@@ -35,7 +35,7 @@ export default function BibleScreen() {
       <ScrollList variant="photo" data={[testament]} renderItem={() => <>
         <PhotoHeader variant="day" label={tabs.bible} title={tabs.bible} source={picture('places/night-light-standin')}>
           <SearchField value="" onChangeText={query => router.push({ pathname: '/bible/search', params: { query } })}
-            placeholder={bible.searchPlaceholder} clearLabel={common.clearSearch} />
+            placeholder={bible.searchPlaceholder} largePlaceholder={bible.searchPlaceholderShort} clearLabel={common.clearSearch} />
           {position && <HeroContinueRow label={bible.continueFromVerse(position.verse)} title={`${position.bookNameVi} ${position.chapter}`}
             subtitle={bible.continueFromVerse(position.verse)} onPress={() => router.push({ pathname: '/bible/[book]/[chapter]',
               params: { book: position.bookId, chapter: String(position.chapter), verse: String(position.verse) } })} />}

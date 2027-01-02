@@ -1,3 +1,4 @@
+import { journalService } from '../repositories/journal-local';
 import { useState } from 'react';
 import { useRepositories, useResetUserData } from '../provider';
 import { shareNotes, clearNoteExports } from '../../services/notes-export';
@@ -27,6 +28,7 @@ export function useUserDataActions() {
       if (!await confirmDestructive(title, message, cancel, title)) return;
       await reminderService.cancelAll();
       await clearNoteExports();
+      await journalService.clear();
       await reset();
     } catch { setError('failed'); } finally { setBusy(false); }
   }

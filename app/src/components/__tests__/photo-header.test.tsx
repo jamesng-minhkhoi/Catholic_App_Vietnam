@@ -2,6 +2,7 @@ import { describe, expect, jest, test } from '@jest/globals';
 import type { SharedValue } from 'react-native-reanimated';
 import { tokens } from '@/theme/tokens.generated';
 import { Press } from '@/primitives/press';
+import { AppText } from '@/primitives/app-text';
 import { fireEvent, render, screen } from '@testing-library/react-native';
 
 import { PhotoHeader } from '@/components/photo-header';
@@ -86,4 +87,14 @@ test('pull grows the backdrop and upward scroll reveals a small title', async ()
   await screen.rerender(header(tokens.edge.photoWordsHeight / 2));
   const titles = screen.getAllByText('Title', { includeHiddenElements: true });
   expect(titles[1].parent).toHaveStyle({ opacity: 0.5 });
+});
+
+
+test.each([false, true])('photo heading caps only display text, finder=%s', async finder => {
+  await render(<PhotoHeader finder label="Kinh Thánh" title="Kinh Thánh"><AppText>Body content</AppText></PhotoHeader>);
+  const title = screen.getByRole('header', { name: 'Kinh Thánh' });
+  expect(title.props.allowFontScaling).toBe(true);
+  expect(title.props.maxFontSizeMultiplier).toBe(2);
+  expect(title.props.numberOfLines).toBeUndefined();
+  expect(screen.getByText('Body content').props.maxFontSizeMultiplier).toBeUndefined();
 });

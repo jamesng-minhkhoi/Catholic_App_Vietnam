@@ -105,7 +105,8 @@ export function Button({
   fullWidth = true,
 }: ButtonProps) {
   const theme = useTheme();
-  const largeWelcome = useLargeText() && variant === 'welcome';
+  const large = useLargeText();
+  const largeWelcome = large && variant === 'welcome';
   const spokenLabel = spokenLabelFor(label, busy, busyLabel);
   const { pressed, animatedStyle, focusStyle, pressableProps } = useTappable({ label: spokenLabel, disabled, busy, onPress });
   const look = lookFor(variant, Boolean(disabled), pressed, busy, theme);
@@ -121,10 +122,10 @@ export function Button({
         focusOutline={focusStyle}
         animated={animatedStyle}
         pressableStyle={[styles.pressable, { minHeight: look.height, paddingHorizontal: look.padding },
-          largeWelcome && { paddingVertical: theme.space.s8 }]}
+          large && { paddingVertical: theme.space.s8 }]}
         pressableProps={{ ...pressableProps, accessibilityLabel: spokenLabel, accessibilityHint: reason }}
       >
-        <ButtonContent wrap={largeWelcome} completed={completed} busy={busy} label={label} type={look.type} tone={look.tone} leadingIcon={leadingIcon} />
+        <ButtonContent wrap={large} completed={completed} busy={busy} label={label} type={look.type} tone={look.tone} leadingIcon={leadingIcon} />
       </RaisedSurface>
       {reason ? <AppText type="label" tone="textQuiet" align="center">{reason}</AppText> : null}
     </View>

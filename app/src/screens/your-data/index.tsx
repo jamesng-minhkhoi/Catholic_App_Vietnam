@@ -1,3 +1,4 @@
+import { useJournalCount, useJournalActions } from '@/data/hooks/use-journal';
 import { router } from 'expo-router';
 import { useUserDataActions } from '@/data/hooks/use-user-data';
 import { useNotes } from '@/data/hooks/use-notes';
@@ -24,9 +25,10 @@ function useLocalCounts() {
 }
 
 export default function YourDataScreen() {
-  const { common, yourData } = useWords();
+  const { common, yourData, journal } = useWords();
   const { loading, count, churches, history } = useLocalCounts();
   const actions = useUserDataActions();
+  const journalCount = useJournalCount(); const journalActions = useJournalActions();
   const back = () => router.canGoBack() ? router.back() : router.replace('/settings');
   return <PageFrame>
     <TopBar insetByParent backLabel={common.back} onBack={back} />
@@ -37,6 +39,12 @@ export default function YourDataScreen() {
         <Row label={yourData.savedChurches} value={yourData.itemsCount(churches)} onPress={() => router.push('/saved')} divider />
         <Row variant="value" label={yourData.recentlyRead} detail={yourData.helpContinue} value={yourData.itemsCount(history)} />
       </Group>}
+      <Group>
+        <Row label={journal.entries} value={journalCount.status === 'ready' ? yourData.itemsCount(journalCount.data) : undefined} variant="value" loading={journalCount.status === 'loading'} divider />
+        <Row label={journal.export} detail={journal.exportNotice} disabled={journalActions.busy || journalCount.status !== 'ready' || journalCount.data === 0} onPress={() => journalActions.exportJournal(journal.export, journal.exportNotice, common.close)} divider />
+        <Row label={journal.deleteAll} disabled={journalActions.busy || journalCount.status !== 'ready' || journalCount.data === 0} onPress={() => journalActions.clear(journal.deleteAll, journal.deleteAllNotice, common.close)} />
+      </Group>
+      {journalActions.error && <AppText role="alert">{journal.failed}</AppText>}
       <Group>
         <Row label={yourData.exportNotes} disabled={actions.busy} onPress={() => actions.exportNotes(yourData.exportNotes)} divider />
         <Row variant="switch" label={yourData.anonymousErrors} detail={yourData.privacyNote} switchValue={false} disabled divider />

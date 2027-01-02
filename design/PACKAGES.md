@@ -13,6 +13,9 @@ Minimal package list for the first release (34 P0 screens, Expo SDK 58, iOS firs
 
 | Package | Version | Exact purpose | Screen or rule | Why `app/package.json` does not cover it | Expo Go or dev build | Licence |
 |---|---|---|---|---|---|---|
+| `expo-speech` | ~58.0.4 | On-device read aloud of explicitly permitted text, offline Vietnamese voice only | Owner-approved Accessibility / 2 Jan 2027 | Native TTS, not microphone or audio recording | Native rebuild | MIT |
+| `expo-image-picker` | ~58.0.10 | Optional selected photo or photo-only capture for visit journal | Owner-approved Journal B / 2 Jan 2027 | OS selected-item picker and explicit camera permission | Native rebuild; camera optional, microphone blocked | MIT |
+| `expo-image-manipulator` | ~58.0.16 | Re-encode selected visit photo to 2048px JPEG, validate metadata removal | Owner-approved Journal B / 2 Jan 2027 | Native image decode/re-encode | Native rebuild | MIT |
 | `expo-iap` | 6.9.0 | Optional one-time consumable tips, approved by James | #12 B, More → Support | Expo SDK 58 has no built-in StoreKit or Play Billing client | Add `expo-iap` config plugin and rebuild native app. Expo Go supports preview only | MIT |
 | `expo-sqlite` | expo install picks it | Local immutable `content.db` (calendar, readings, 73-book Bible, prayers, churches, FTS5 diacritic-folded search) and separate `user.db` (saved, notes, history, preferences) | T1, T2, T3, T4, S1, S3, S4, S5, S7, S8, S9, S11, S12, S14, S15, S16, S17, S19, S20, S21, S22, S24, S25, S26, S28, S29; PRD Sec 6 | No database or local FTS search package is installed | Expo Go (dev build recommended for native FTS and pack verification) | MIT |
 | `expo-maps` | expo install picks it | Native map view (Apple Maps on iOS, Google Maps on Android) with custom Mass-time pill pins, user blue dot, and recenter | S11 (`Bản đồ`), DESIGN.md ("Native parts", Decision 6), PRD S06 | No map view package is installed | Needs development build | MIT |

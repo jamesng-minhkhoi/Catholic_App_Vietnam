@@ -10,6 +10,8 @@ import { GlassSurface } from './glass-surface';
 import { Icon } from './icon';
 import { Press } from './press';
 import { focusRingStyle } from './parts/focus';
+import { useLargeText } from './parts/use-large-text';
+import { displayHeadingScale } from './parts/text-scale-context';
 
 export type SearchFieldVariant = 'bible' | 'churches' | 'preview';
 
@@ -17,6 +19,7 @@ export type SearchFieldProps = {
   value: string;
   onChangeText: (text: string) => void;
   placeholder: string;
+  largePlaceholder?: string;
   label?: string;
   clearLabel: string;
   variant?: SearchFieldVariant;
@@ -43,7 +46,7 @@ function useClearMotion(value: string) {
       }));
     }
   };
-  return { leaving, exitStyle, leave };
+  return { leaving: reduced ? '' : leaving, exitStyle, leave };
 }
 
 function previewField(value: string, theme: ReturnType<typeof useTheme>) {
@@ -60,12 +63,25 @@ function previewField(value: string, theme: ReturnType<typeof useTheme>) {
   );
 }
 
+function useSearchText(placeholder: string, largePlaceholder?: string) {
+  const large = useLargeText();
+  return { visiblePlaceholder: large && largePlaceholder ? largePlaceholder : placeholder,
+    textScale: largePlaceholder ? displayHeadingScale : {} };
+}
+
+function clearButton(enabled: boolean, label: string, clear: () => void) {
+  return enabled ? <Press label={label} onPress={clear} scale="round" square>
+    <Icon name="close" size="iconClear" tone="iconMuted" />
+  </Press> : null;
+}
+
 export function SearchField({
-  value, onChangeText, placeholder, label, clearLabel, variant = 'bible', onClear, editable = true, autoFocus,
+  value, onChangeText, placeholder, largePlaceholder, label, clearLabel, variant = 'bible', onClear, editable = true, autoFocus,
 }: SearchFieldProps) {
   const theme = useTheme();
   const [focused, setFocused] = useState(false);
   const radius = theme.radius.pill;
+  const { visiblePlaceholder, textScale } = useSearchText(placeholder, largePlaceholder);
   const focusStyle = focusRingStyle(focused, theme.dark);
 
   const { leaving, exitStyle, leave } = useClearMotion(value);
@@ -93,14 +109,16 @@ export function SearchField({
     >
       <Icon name="search" size="iconSmall" tone="text" />
       {leaving && !value ? (
-        <Animated.Text numberOfLines={1} accessible={false} pointerEvents="none"
+        <Animated.Text numberOfLines={1} accessible={false} pointerEvents="none" {...textScale}
           style={[styles.ghost, theme.type.body, { color: theme.color.text,
             left: theme.padding.buttonHorizontal + theme.size.iconSmall + theme.gap.searchIcon }, exitStyle]}>{leaving}</Animated.Text>
       ) : null}
       <TextInput
         value={value}
         onChangeText={onChangeText}
-        placeholder={leaving ? undefined : placeholder}
+        placeholder={leaving ? undefined : visiblePlaceholder}
+        allowFontScaling
+        {...textScale}
         placeholderTextColor={theme.color.textQuiet}
         accessibilityLabel={label ?? placeholder}
         editable={editable}
@@ -112,11 +130,7 @@ export function SearchField({
         onBlur={() => setFocused(false)}
         style={[styles.input, { ...theme.type.body, color: theme.color.text }]}
       />
-      {editable && value.length > 0 ? (
-        <Press label={clearLabel} onPress={clear} scale="round" square>
-          <Icon name="close" size="iconClear" tone="iconMuted" />
-        </Press>
-      ) : null}
+      {clearButton(editable && value.length > 0, clearLabel, clear)}
     </View>
   );
 }

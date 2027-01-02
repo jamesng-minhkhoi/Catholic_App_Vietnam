@@ -6,12 +6,14 @@ import { StyleSheet, View } from 'react-native';
 import { SafeAreaInsetsContext } from 'react-native-safe-area-context';
 
 import { ThemeScope, useTheme, type Theme } from '@/theme/use-theme';
+import { useLargeText } from './parts/use-large-text';
 
 export type PageFrameVariant = 'page' | 'edgeToEdge' | 'calendar' | 'reading' | 'nightPrayer' | 'dayPrayer';
 
 export type PageFrameProps = {
   children?: ReactNode;
   photoBar?: ReactNode;
+  protectPhotoStatus?: boolean;
   footer?: ReactNode;
   floatingTabAction?: ReactNode;
   lightStatus?: boolean;
@@ -45,6 +47,11 @@ function photoOverlay(photoBar: ReactNode, theme: Theme, insets: Insets) {
   return photoBar && <View style={[styles.overlay, { top: Math.max(insets?.top ?? 0, theme.size.statusBar) }]}>{photoBar}</View>;
 }
 
+function photoStatusGuard(enabled: boolean | undefined, large: boolean, theme: Theme, insets: Insets) {
+  return enabled && large && <View pointerEvents="none" accessibilityElementsHidden importantForAccessibility="no-hide-descendants"
+    style={[styles.overlay, { top: 0, height: Math.max(insets?.top ?? 0, theme.size.statusBar), backgroundColor: theme.color.photoBackdrop }]} />;
+}
+
 function prayerTheme(variant: PageFrameVariant) {
   return variant === 'nightPrayer' ? 'dark' : variant === 'dayPrayer' ? 'light' : null;
 }
@@ -54,6 +61,7 @@ export function PageFrame(props: PageFrameProps) {
   const theme = useTheme();
   const insets = useContext(SafeAreaInsetsContext);
   const statusStyle = usePageStatus(lightStatus);
+  const largeText = useLargeText();
   const prayerMode = prayerTheme(variant);
   if (prayerMode) return <ThemeScope mode={prayerMode}><PageFrame {...props} variant="reading" lightStatus={lightStatus} /></ThemeScope>;
   return <View style={[styles.page, layoutFor(variant, theme, insets)]}>
@@ -61,6 +69,7 @@ export function PageFrame(props: PageFrameProps) {
     {readerOrnament && <Image source={require('../../assets/photos/approved-c4/reader-ornament.png')}
       style={styles.readerOrnament} contentFit="fill" accessible={false} pointerEvents="none" />}
     {children}
+    {photoStatusGuard(props.protectPhotoStatus, largeText, theme, insets)}
     {photoOverlay(photoBar, theme, insets)}
     {floatingTabAction && <View pointerEvents="box-none" style={[styles.overlay, { bottom: theme.edge.tabBar.height }]}>{floatingTabAction}</View>}
     {footer && <View style={{ paddingHorizontal: theme.size.sideMargin, paddingVertical: theme.space.s8,

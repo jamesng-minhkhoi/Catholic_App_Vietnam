@@ -6,6 +6,7 @@ import { ThemeScope, useTheme, type Theme } from '@/theme/use-theme';
 
 import { PageFrame } from './page-frame';
 import { SoftEdge } from './soft-edge';
+import { useFloatingFooter } from './parts/floating-footer';
 
 export type ScrollListVariant = 'plain' | 'grouped' | 'timeline' | 'sticky' | 'photo' | 'reading';
 export type ScrollBottomInset = 'tabBar' | 'cta' | 'none' | 'textFade';
@@ -19,6 +20,8 @@ export type ScrollListProps<ItemT> = {
   onRefresh?: () => void;
   empty?: ReactNode;
   fixedBar?: ReactElement;
+  floatingFooter?: ReactElement;
+  showFloatingFooter?: boolean;
   header?: ReactNode;
   footer?: ReactNode;
   bottomInset?: ScrollBottomInset;
@@ -55,6 +58,21 @@ function topEdge(variant: ScrollListVariant): ReactElement | undefined {
   return variant === 'sticky' ? <SoftEdge variant="statusBar" placement="top" /> : undefined;
 }
 
+function readerBottomEdge(inset: ScrollBottomInset, overlay: ReactElement | false | undefined, theme: Theme) {
+  return inset === 'textFade' && !overlay && <View pointerEvents="none" style={[StyleSheet.absoluteFill, { marginHorizontal: theme.size.sideMargin }]}>
+    <SoftEdge variant="textFade" placement="bottom" />
+  </View>;
+}
+
+function fixedBarOverlay(bar: ReactElement | undefined, fade: ReturnType<typeof useAnimatedStyle<{ opacity: number }>>, margin: number) {
+  return bar && <>
+    <Animated.View pointerEvents="none" style={[StyleSheet.absoluteFill, fade]}>
+      <SoftEdge variant="statusBar" placement="top" />
+    </Animated.View>
+    <View pointerEvents="box-none" style={[styles.bar, { paddingHorizontal: margin }]}>{bar}</View>
+  </>;
+}
+
 function scrollEvents(variant: ScrollListVariant, bar: ReactElement | undefined, offset: SharedValue<number>, changed?: (offset: number) => void) {
   if (variant !== 'photo' && !bar && !changed) return {};
   return {
@@ -72,14 +90,15 @@ export function ScrollList<ItemT>({
   refreshing = false,
   onRefresh,
   empty,
-  fixedBar, header,
+  fixedBar, floatingFooter, showFloatingFooter = true, header,
   footer,
   bottomInset = 'tabBar',
   stickyHeaderIndices, onScrollOffsetChange,
 }: ScrollListProps<ItemT>) {
   const theme = useTheme();
   const scrollOffset = useSharedValue(0);
-  const bottom = insetFor(bottomInset, theme);
+  const floating = useFloatingFooter(floatingFooter, theme, showFloatingFooter);
+  const bottom = Math.max(insetFor(bottomInset, theme), floating.clearance);
   const isEmpty = Boolean(empty) && data.length === 0;
 
   const barHeight = theme.size.roundButton + theme.space.s4 * 2;
@@ -88,7 +107,7 @@ export function ScrollList<ItemT>({
   const margin = theme.size.sideMargin;
   const bleed = variant === 'reading' || Boolean(fixedBar);
   const list = (
-    <View style={[styles.wrap, bleed && { marginHorizontal: -margin }]}>
+    <View onLayout={floating.onLayout} style={[styles.wrap, bleed && { marginHorizontal: -margin }]}>
       <FlatList<ItemT>
         data={data}
         {...events}
@@ -104,13 +123,10 @@ export function ScrollList<ItemT>({
         contentContainerStyle={[contentStyle(variant, isEmpty, bottom, theme),
           fixedBar && { paddingTop: barHeight, paddingHorizontal: margin }]}
       />
+      {readerBottomEdge(bottomInset, floating.overlay, theme)}
+      {floating.overlay}
       {topEdge(variant)}
-      {fixedBar && <>
-        <Animated.View pointerEvents="none" style={[StyleSheet.absoluteFill, fade]}>
-          <SoftEdge variant="statusBar" placement="top" />
-        </Animated.View>
-        <View pointerEvents="box-none" style={[styles.bar, { paddingHorizontal: margin }]}>{fixedBar}</View>
-      </>}
+      {fixedBarOverlay(fixedBar, fade, margin)}
     </View>
   );
   if (variant !== 'timeline') return list;
@@ -123,3 +139,6 @@ const styles = StyleSheet.create({
   content: { flexGrow: 1 },
   grow: { flexGrow: 1 },
 });
+
+export { ScrollRail } from "./parts/scroll-rail";
+export { SwipePage } from "./parts/swipe-page";

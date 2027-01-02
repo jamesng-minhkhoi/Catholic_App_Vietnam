@@ -2,7 +2,9 @@ import { afterEach, beforeEach, jest } from '@jest/globals';
 import { impactAsync } from 'expo-haptics';
 import { router, useLocalSearchParams } from 'expo-router';
 import { fireEvent, screen } from '@testing-library/react-native';
-export { StyleSheet } from 'react-native';
+export { AccessibilityInfo, Dimensions, StyleSheet } from 'react-native';
+export { SafeAreaInsetsContext } from 'react-native-safe-area-context';
+export { tokens } from '@/theme/tokens.generated';
 export { act, fireEvent, render, screen } from '@testing-library/react-native';
 export { expect, jest, test } from '@jest/globals';
 
@@ -12,6 +14,7 @@ jest.mock('expo-network', () => ({
   NetworkStateType: { UNKNOWN: 'UNKNOWN', NONE: 'NONE' },
 }));
 jest.mock('expo-router', () => ({
+  useFocusEffect: (effect: () => void | (() => void)) => jest.requireActual<typeof import('react')>('react').useEffect(effect, [effect]),
   Redirect: jest.fn(() => null),
   router: { push: jest.fn(), replace: jest.fn(), navigate: jest.fn(), canGoBack: jest.fn(), back: jest.fn() },
   useLocalSearchParams: jest.fn(),

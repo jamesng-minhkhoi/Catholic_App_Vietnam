@@ -20,6 +20,18 @@ const weekdayShortEn = ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'];
 const monthName = (month: number): string => monthNamesEn[month - 1] ?? String(month);
 
 export const en: Words = {
+  readAloud: {
+    later: 'Later', downloadVoice: 'Download voice',
+    start: 'Read aloud', pause: 'Pause', resume: 'Continue', stop: 'Stop reading', retry: 'Try again',
+    unavailable: 'This source has not permitted read aloud', noVoice: 'No Vietnamese voice installed',
+    voiceInstructionsIos: 'Download a voice in Settings › Accessibility › Spoken Content › Voices, then try again.',
+    voiceInstructionsAndroid: 'Download a Vietnamese offline voice in text-to-speech settings, then try again.',
+    voiceFailed: 'Could not continue reading', headphones: 'Headphones disconnected', interrupted: 'Audio paused',
+    progress: (index: number, total: number) => `${index} of ${total}`, verse: (number: string) => `Verse ${number}`,
+    paragraph: (number: number) => `Paragraph ${number}`, rate: (speed: number) => `Reading speed, ${speed === 1 ? 'normal' : speed + '×'}`,
+    rateVisible: (speed: number) => `${speed}×`, understood: 'Got it',
+    waiting: 'Checking voice', silentHint: 'Turn on sound and volume.',
+  },
   common: {
     back: 'Back',
     close: 'Close',
@@ -137,6 +149,9 @@ export const en: Words = {
     stepOf: (position: number, total: number): string => `${position} of ${total}`,
     hourNotFound: 'This Hour was not found',
   },
+  journal: {
+    title: 'Your visits', add: 'Record a visit', hint: 'Date, photo, note. Only on this device.', editTitle: (church: string) => `Visit to ${church}`, date: 'Visit date', note: 'Note (optional)', photo: 'Photo (optional)', take: 'Take photo', choose: 'Choose photo', change: 'Change photo', removePhoto: 'Remove photo', photoLabel: 'Visit photo', privatePhoto: 'Photo does not retain location, time or device metadata.', save: 'Save', edit: 'Edit', editOrDelete: 'Edit or delete', delete: 'Delete visit', confirmDelete: 'Delete this visit, its photo and note?', unavailable: 'Journal is unavailable. Data stays on this device.', photoFailed: 'Could not add photo. You can still save a date and note.', failed: 'Could not save changes. Try again.', position: (n: number, total: number) => `${n} of ${total}`, previous: 'Previous visit', next: 'Next visit', entries: 'Church visit journal', export: 'Export journal', exportNotice: 'An unencrypted ZIP contains photos and notes. Share only if you choose.', deleteAll: 'Delete visit journal', deleteAllNotice: 'Delete all visits and photos on this device?', empty: 'No visits yet', cancelEdit: 'Discard unsaved changes?',
+  },
   churchDetail: {
     homeChurch: 'My church',
     setHomeChurch: 'Set as my church',
@@ -175,6 +190,7 @@ export const en: Words = {
     share: 'Share',
     note: 'Note',
     highlight: 'Highlight',
+    highlighted: 'Highlighted',
     copyNotAllowed: 'This edition does not allow copying',
   },
   map: {
@@ -386,6 +402,7 @@ export const en: Words = {
   },
   bible: {
     searchPlaceholder: 'Search books, verses, words',
+    searchPlaceholderShort: 'Search',
     oldTestament: 'Old Testament',
     newTestament: 'New Testament',
     booksCount: (count: number): string => `${count} books`,
