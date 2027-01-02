@@ -1,4 +1,5 @@
 const rules = {
+  'floating-surface': require('./rules/floating-surface'),
   'no-raw-values': require('./rules/no-raw-values'),
   'no-inline-style': require('./rules/no-inline-style'),
   'no-raw-native': require('./rules/no-raw-native'),

@@ -1,0 +1,27 @@
+name: Design contract lint
+on:
+  pull_request:
+    paths:
+      - 'app/**'
+      - 'design/**'
+      - 'DESIGN.md'
+      - '.github/workflows/design-contract-lint.yml'
+permissions:
+  contents: read
+jobs:
+  design-contract-lint:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    defaults:
+      run:
+        working-directory: app
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38
+        with:
+          node-version: '24'
+      - run: npm ci
+      - run: npm run lint
+      - run: npm test -- --runInBand eslint-rules/__tests__
