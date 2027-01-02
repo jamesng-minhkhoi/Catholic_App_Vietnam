@@ -384,6 +384,7 @@ export const vi = {
   },
   bible: {
     searchPlaceholder: 'Tìm sách, câu, từ',
+    searchPlaceholderShort: 'Tìm sách',
     oldTestament: 'Cựu Ước',
     newTestament: 'Tân Ước',
     booksCount: (count: number): string => `${count} sách`,

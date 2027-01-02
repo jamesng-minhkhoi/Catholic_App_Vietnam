@@ -42,6 +42,9 @@ module.exports = {
         const name = propertyKey(node);
         if (name === 'maxFontSizeMultiplier' && /(?:^|\/)src\/primitives\/welcome-frame\.tsx$/.test(norm(filename))
           && [1, 2].includes(node.value.value)) return;
+        // Shared display title and single-line search hint cap leaves body/reader scaling unrestricted.
+        if (name === 'maxFontSizeMultiplier' && /(?:^|\/)src\/primitives\/parts\/text-scale-context\.ts$/.test(norm(filename))
+          && node.value.value === 2) return;
         if (name === 'maxFontSizeMultiplier') {
           report(node, name);
           return;

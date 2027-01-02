@@ -68,6 +68,7 @@ module.exports = [
   {
     files: SRC_FILES,
     rules: {
+      'contract/floating-surface': 'error',
       'contract/no-raw-values': 'error',
       'contract/no-inline-style': 'error',
       'contract/no-raw-native': 'error',

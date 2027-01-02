@@ -36,11 +36,11 @@ function renderPlayerButtons(session: ReadAloudUI, words: Copy, large: boolean) 
 export function ReadAloudPlayer({ session, words }: { session: ReadAloudUI; words: Copy }) {
   const large = useLargeText();
   if (!session.active) return null;
-  return <GlassSurface variant="panel" readableTint>
+  return <GlassSurface variant="panel">
     <Stack gap="s8" pad="s12">
       <Stack direction="row" stackAtLargeText align="center" justify="space-between">
-        <AppText type="section">{session.unitLabel}</AppText>
-        <AppText type="label" tone="textQuiet">{playerSubtitle(session, words)}</AppText>
+        <AppText type="section" tone="textOnGlass">{session.unitLabel}</AppText>
+        <AppText type="label" tone="textQuietOnGlass">{playerSubtitle(session, words)}</AppText>
       </Stack>
       {renderPlayerButtons(session, words, large)}
     </Stack>
