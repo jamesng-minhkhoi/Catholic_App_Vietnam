@@ -36,6 +36,10 @@ export function Picture({ label, accessible, frame, ...content }: PictureInput) 
   );
 }
 
+function localImageProps(privateLocal?: boolean) {
+  return privateLocal ? { cachePolicy: 'none' as const, contentFit: 'contain' as const }
+    : { contentFit: 'cover' as const };
+}
 function PictureContent({
   source,
   fallbackIcon,
@@ -57,8 +61,7 @@ function PictureContent({
       {showSkeleton ? <Skeleton shape="fill" /> : null}
       <Image
         source={source}
-        cachePolicy={privateLocal ? 'none' : undefined}
-        contentFit={privateLocal ? 'contain' : 'cover'}
+        {...localImageProps(privateLocal)}
         transition={reduced ? 0 : fadeInMs}
         style={StyleSheet.absoluteFill}
         accessible={false}
