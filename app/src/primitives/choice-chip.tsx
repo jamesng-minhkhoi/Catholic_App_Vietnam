@@ -3,18 +3,20 @@ import { StyleSheet, Text } from 'react-native';
 import { useTheme, type ColorName, type Theme } from '@/theme/use-theme';
 
 import { AppText } from './app-text';
+import { Icon } from './icon';
 import { RaisedSurface } from './parts/raised-surface';
 import { unavailableBackground } from './parts/unavailable-background';
 import { useTappable } from './parts/use-tappable';
 import { SmallText } from './small-text';
 
-export type ChoiceChipRole = 'radio' | 'tab';
+export type ChoiceChipRole = 'radio' | 'tab' | 'button';
 
 export type ChoiceChipProps = {
   label: string;
   spokenLabel?: string;
   count?: string;
   emoji?: string;
+  removable?: boolean;
   selected?: boolean;
   disabled?: boolean;
   role?: ChoiceChipRole;
@@ -39,15 +41,24 @@ function lookFor(disabled: boolean, chosen: boolean, theme: Theme): ChipLook {
 }
 
 function selectionFor(role: ChoiceChipRole, selected?: boolean) {
+  if (role === 'button') return { selected: undefined, checked: undefined };
   if (role === 'tab') return { selected, checked: undefined };
   return { selected: undefined, checked: selected };
 }
 
-function chosenFor(selected: boolean | undefined, pressed: boolean, disabled: boolean | undefined): boolean {
-  return !disabled && (Boolean(selected) || pressed);
+function chosenFor(selected: boolean | undefined, pressed: boolean, disabled: boolean | undefined, removable?: boolean): boolean {
+  if (removable || disabled) return false;
+  return Boolean(selected) || pressed;
 }
 
-function spacingFor(emoji: string | undefined, theme: Theme) {
+function spacingFor(emoji: string | undefined, removable: boolean | undefined, theme: Theme) {
+  if (removable) {
+    return {
+      paddingLeft: theme.padding.chipEmojiLeft,
+      paddingRight: theme.gap.groupTight,
+      gap: theme.gap.rowAccessory,
+    };
+  }
   if (emoji) {
     return {
       paddingLeft: theme.padding.chipEmojiLeft,
@@ -71,22 +82,24 @@ export function ChoiceChip({
   spokenLabel,
   count,
   emoji,
+  removable,
   selected,
   disabled,
   role = 'radio',
   onPress,
 }: ChoiceChipProps) {
   const theme = useTheme();
+  const effectiveRole: ChoiceChipRole = removable ? 'button' : role;
   const { pressed, animatedStyle, focusStyle, pressableProps } = useTappable({
     label: labelFor(spokenLabel, label, count),
-    role,
+    role: effectiveRole,
     disabled,
-    ...selectionFor(role, selected),
+    ...selectionFor(effectiveRole, selected),
     onPress,
   });
-  const chosen = chosenFor(selected, pressed, disabled);
+  const chosen = chosenFor(selected, pressed, disabled, removable);
   const look = lookFor(Boolean(disabled), chosen, theme);
-  const spacing = spacingFor(emoji, theme);
+  const spacing = spacingFor(emoji, removable, theme);
   const countTone: ColorName = disabled ? 'textQuiet' : 'chipCount';
 
   return (
@@ -108,9 +121,10 @@ export function ChoiceChip({
       ]}
       pressableProps={pressableProps}
     >
-      {emoji ? <Text accessible={false} style={{ fontSize: theme.size.emojiChip }}>{emoji}</Text> : null}
+      {!removable && emoji ? <Text accessible={false} style={{ fontSize: theme.size.emojiChip }}>{emoji}</Text> : null}
       <AppText type="chip" tone={look.tone}>{label}</AppText>
-      {count ? <SmallText size="label" tone={countTone} raised>{count}</SmallText> : null}
+      {!removable && count ? <SmallText size="label" tone={countTone} raised>{count}</SmallText> : null}
+      {removable ? <Icon name="close" size="iconChevron" tone="textQuiet" /> : null}
     </RaisedSurface>
   );
 }

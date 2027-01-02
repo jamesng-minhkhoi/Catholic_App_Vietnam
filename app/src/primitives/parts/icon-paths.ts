@@ -67,6 +67,7 @@ export const iconShapes = {
   'tab-today-solid': [{ kind: 'path', d: 'M4 11.3 10.5 5.1a2.2 2.2 0 0 1 3 0L20 11.3V17.5a3 3 0 0 1-3 3H7a3 3 0 0 1-3-3z', fill: 'current' }, { kind: 'path', d: 'M9.3 16h5.4', stroke: 'cutout' }],
   list: [{ kind: 'path', d: 'M9 6.2h11M9 12h11M9 17.8h11' }, { kind: 'path', d: 'M4.5 6.2h.01M4.5 12h.01M4.5 17.8h.01', strokeWidth: '2.8' }],
   'tab-bible': [{ kind: 'path', d: 'M8 3.5h9a2.5 2.5 0 0 1 2.5 2.5v14.5H7.5A3 3 0 0 1 4.5 17.5V7A3.5 3.5 0 0 1 8 3.5z', fill: 'none' }, { kind: 'path', d: 'M12 7v6.4M9.7 9.3h4.6', stroke: 'current' }, { kind: 'path', d: 'M5 17.3h14', stroke: 'current' }],
+  filter: [{ kind: 'path', d: 'M4 7h16M7 12h10M10 17h4' }],
   search: [{ kind: 'circle', cx: '10.8', cy: '10.8', r: '6.8' }, { kind: 'path', d: 'M16 16l4.2 4.2' }],
 } as const satisfies Record<string, readonly IconShape[]>;
 

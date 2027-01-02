@@ -45,8 +45,10 @@ test('raised-chip rows reserve shadow space without shifting the control edges',
   await render(<SideScroll fade shadowGutter />);
   const scroll = screen.root?.children[0];
   if (!scroll || typeof scroll === 'string') throw new Error('Missing scroll view');
+  const wrap = StyleSheet.flatten(screen.root?.props.style);
   const viewport = StyleSheet.flatten(scroll.props.style);
   const content = StyleSheet.flatten(scroll.props.contentContainerStyle);
-  expect(viewport).toMatchObject({ marginHorizontal: -s16, marginTop: -s12, marginBottom: -s20 });
+  expect(wrap).toMatchObject({ marginHorizontal: -s16 });
+  expect(viewport).toMatchObject({ marginTop: -s12, marginBottom: -s20 });
   expect(content).toMatchObject({ paddingHorizontal: s16, paddingTop: s12, paddingBottom: s20 });
 });

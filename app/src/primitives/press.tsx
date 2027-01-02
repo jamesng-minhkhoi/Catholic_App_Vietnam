@@ -20,6 +20,7 @@ export type PressProps = {
   scale?: TappableScale;
   fill?: boolean;
   square?: boolean;
+  compact?: boolean;
   preview?: 'rest' | 'pressed';
   onBounds?: (bounds: { x: number; width: number }) => void;
 };
@@ -40,7 +41,7 @@ export function Press({
   onLongPress,
   scale,
   fill,
-  square, preview,
+  square, compact, preview,
   onBounds,
 }: PressProps) {
   const theme = useTheme();
@@ -56,18 +57,19 @@ export function Press({
     onLongPress,
   });
 
-  const minHeight = preview && Platform.OS === 'android' ? theme.size.avatar : theme.size.touchMin;
+  const minHeight = compact ? undefined : preview && Platform.OS === 'android' ? theme.size.avatar : theme.size.touchMin;
+  const hitSlop = compact ? { top: theme.space.s12, bottom: theme.space.s12, left: theme.space.s8, right: theme.space.s8 } : undefined;
   const layout = {
     ...previewStyle(preview, theme),
     minHeight,
-    minWidth: theme.size.touchMin,
+    minWidth: compact ? undefined : theme.size.touchMin,
     flex: fill ? 1 : undefined,
   };
 
   return (
     <Animated.View onLayout={onBounds ? ({ nativeEvent: { layout } }) => onBounds({ x: layout.x, width: layout.width }) : undefined}
       style={[layout, square ? { aspectRatio: 1 } : null, focusStyle, animatedStyle]}>
-      <Pressable {...pressableProps} style={{ alignItems: 'center', justifyContent: 'center', minHeight }}>
+      <Pressable {...pressableProps} hitSlop={hitSlop} style={{ alignItems: 'center', justifyContent: 'center', minHeight }}>
         {children}
       </Pressable>
     </Animated.View>

@@ -1,70 +1,69 @@
 import { useState } from 'react';
 import { router, useIsFocused, useLocalSearchParams } from 'expo-router';
-import { ChipRow } from '@/components/chip-row';
 import { FloatingMapButton } from '@/components/floating-map-button';
+import { ChurchDirectoryGrid } from '@/components/church-directory-grid';
+import { TopBar } from '@/components/top-bar';
 import { Stack } from '@/primitives/stack';
 import { Button } from '@/primitives/button';
-import { FinderPanel } from '../church-map/finder-panel';
-import { useAccessibleMapPreference, useChurchReturnFocus } from '@/data/hooks/use-church-list-focus';
-import { useChurchMapAvailability } from '@/data/hooks/use-church-map';
-import { useChurchDirectory, churchPreviewName, churchPreviewStreet } from '@/data/hooks/use-churches';
-import { useWords } from '@/i18n/use-words';
-import { picture, churchArchPicture } from '@/data/hooks/pictures';
-import { ChurchDirectoryGrid } from '@/components/church-directory-grid';
-import { Row } from '@/components/row';
-import { PhotoHeader } from '@/components/photo-header';
-import { TopBar } from '@/components/top-bar';
 import { PageFrame } from '@/primitives/page-frame';
 import { AppText } from '@/primitives/app-text';
 import { Spinner } from '@/primitives/spinner';
 import { SoftEdge } from '@/primitives/soft-edge';
-import { Empty } from '@/components/empty';
 import { GuideCoach, useGuideArrival, useGuideFlow } from '@/primitives/guide-coach';
+import { FinderPanel } from '../church-map/finder-panel';
+import { useAccessibleMapPreference, useChurchReturnFocus } from '@/data/hooks/use-church-list-focus';
+import { useChurchMapAvailability } from '@/data/hooks/use-church-map';
+import { mapAllowed, mapButtonAllowed } from '@/data/hooks/church-directory-helpers';
+import { useChurchDirectoryView } from '@/data/hooks/use-church-directory-view';
+import { churchRowEntry, filterActionLabel, thirdLineDisplay, visibleDirectoryRows } from '@/data/hooks/use-church-directory-props';
+import { useChurchCoverage, churchPreviewName } from '@/data/hooks/use-churches';
+import { picture, churchArchPicture } from '@/data/hooks/pictures';
+import { useWords } from '@/i18n/use-words';
+import { EmptyState } from './empty-state';
+import { EveningFooter } from './evening-footer';
+import { ListHeader } from './list-header';
+import { usePlaceRouteSync } from './use-place-route-sync';
 
-function mapAllowed(available: boolean, guideStep: number, hasPlace: boolean, hasMapChurches: boolean) {
-  return available && guideStep !== 7 && !hasPlace && hasMapChurches;
-}
+const HEADER_FOLD_OFFSET = 184;
 
 export default function ChurchesScreen() {
   const { common, churches, churchDetail, tabs, guide, map } = useWords();
   const focused = useIsFocused();
   useGuideArrival('churches', focused);
   const flow = useGuideFlow();
-  const { place: id, view } = useLocalSearchParams<{ place?: string; view?: string }>();
-  const [filter, setFilter] = useState('');
+  const { place: placeParam, view: viewParam } = useLocalSearchParams<{ place?: string; view?: string }>();
+  usePlaceRouteSync(placeParam);
+  const coverage = useChurchCoverage();
+  const view = useChurchDirectoryView();
   const [headerVisible, setHeaderVisible] = useState(true);
-  const { rows, place, coverage, status, homeChurchId, hasMapChurches } = useChurchDirectory(id, filter);
   const capability = useChurchMapAvailability();
-  const canMap = mapAllowed(capability.available, flow.step, Boolean(place), hasMapChurches);
-  const { showMap, focusHeading, setPreferList } = useAccessibleMapPreference(focused, canMap, capability.screenReader, view === 'list');
+  const mapInput = {
+    available: capability.available, guideStep: flow.step, hasActiveFilter: view.activeCount > 0,
+    locationDenied: view.state.locationDenied, onlyUnknown: view.state.onlyUnknown, hasMapChurches: view.hasMapChurches,
+  };
+  const canMap = mapAllowed({ ...mapInput, stayOnList: view.state.stayOnList });
+  const canMapButton = mapButtonAllowed({ ...mapInput, stayOnList: view.state.stayOnList });
+  const { showMap, focusHeading, setPreferList } = useAccessibleMapPreference(focused, canMap, capability.screenReader, viewParam === 'list');
   const returnFocus = useChurchReturnFocus(focused, capability.screenReader);
-  const search = <TopBar insetByParent search={{ value: '', placeholder: churches.searchPlaceholder, clearLabel: common.clearSearch,
-      onChangeText: query => router.push({ pathname: '/churches/search', params: { query } }) }} />;
-  const canTimedFilter = rows.some(item => !item.sample && item.scheduleStatus === 'verified');
-  const chips = [{ key: 'nearby', label: churches.nearYou }, { key: 'evening', label: churches.eveningMass }, { key: 'sunday', label: churches.sundayChip }];
-  const disabledKeys = canTimedFilter ? ['nearby'] : ['nearby', 'evening', 'sunday'];
-  const header = <>
-    <PhotoHeader finder focusTitle={focusHeading} title={tabs.churches} label={tabs.churches}>{search}</PhotoHeader>
-    <ChipRow items={chips} selectedKey={filter} disabledKeys={disabledKeys} onChoose={key => setFilter(previous => previous === key ? '' : key)} fade />
-    {place && <Row icon="pin" label={place.nameVi} onPress={() => router.push('/churches/place')} />}
-  </>;
-  if (showMap) return <PageFrame>
-    <AppText type="title" role="header">{tabs.churches}</AppText>
-    {search}
+  const search = <TopBar insetByParent actions={[{ key: 'filter', icon: 'filter', label: filterActionLabel(view.activeCount, churches.filterLabel, churches.filterCountLabel), onPress: () => router.push('/churches/filter') }]}
+    search={{ value: '', placeholder: churches.searchPlaceholder, clearLabel: common.clearSearch, onChangeText: query => router.push({ pathname: '/churches/search', params: { query } }) }} />;
+  if (showMap) return <PageFrame><AppText type="title" role="header">{tabs.churches}</AppText>{search}
     <Button variant="compact" label={map.viewList} onPress={() => { setHeaderVisible(true); setPreferList(true); }} />
-    <FinderPanel />
-    <GuideCoach scene="churches" words={guide} doneLabel={common.done} />
-  </PageFrame>;
-  return <PageFrame variant="edgeToEdge" lightStatus={headerVisible}
-    floatingTabAction={canMap ? <FloatingMapButton label={common.map} onPress={() => { setFilter(''); setPreferList(false); if (view === 'list') router.setParams({ view: undefined }); }} /> : undefined}>
-    <Stack fill padX="s16">
-      {status === 'loading' ? <Spinner /> : <ChurchDirectoryGrid header={header}
-        onScrollOffsetChange={offset => setHeaderVisible(offset < 184)}
-        rows={rows.map(item => ({ id: item.id, focusOnReturn: returnFocus.returnId === item.id, name: item.nameVi, address: item.addressVi, displayName: churchPreviewName(item.nameVi), displayAddress: churchPreviewStreet(item.addressVi), photo: churchArchPicture(item.photoAsset) ?? picture(item.photoAsset), status: churchDetail.unverifiedTimes, homeLabel: item.id === homeChurchId ? churchDetail.homeChurch : undefined }))}
-        onChoose={id => { returnFocus.remember(id); router.push({ pathname: '/church/[id]', params: { id } }); }} bottomInset="cta"
-        empty={<Empty icon="church" title={churches.noNearbyChurch} detail={churches.stillFindByPlace} actionLabel={churches.chooseProvince} onAction={() => router.push('/churches/place')} />}
-        footer={coverage && <AppText tone="textQuiet">{coverage.noticeVi}</AppText>} />}
-    </Stack>
+    <FinderPanel /><GuideCoach scene="churches" words={guide} doneLabel={common.done} /></PageFrame>;
+  const { homeRow, rows: visible, showFooter } = visibleDirectoryRows(view.rows, view.state.locationDenied, view.locating);
+  const header = <ListHeader view={view} search={search} focusTitle={focusHeading} hasHomeRow={Boolean(homeRow)} />;
+  const footer = showFooter && <EveningFooter showEveningUnknown={view.showEveningUnknown} hasUserCoords={Boolean(view.state.userCoords)} unknownCount={view.unknownCount} onShowUnknown={view.showUnknown} coverageNotice={coverage.data?.noticeVi} />;
+  const rows = visible.map(item => ({
+    ...churchRowEntry(item, returnFocus.returnId, churchPreviewName(item.church.nameVi), item.isHome ? churchDetail.homeChurch : undefined, thirdLineDisplay(item, churches, churchDetail.unverifiedTimes)),
+    showHomeLabel: !view.state.locationDenied,
+    photo: churchArchPicture(item.church.photoAsset) ?? picture(item.church.photoAsset),
+  }));
+  const mapAction = canMapButton && <FloatingMapButton label={common.map} onPress={() => { view.allowMap(); setPreferList(false); if (viewParam === 'list') router.setParams({ view: undefined }); }} />;
+  return <PageFrame variant="edgeToEdge" lightStatus={headerVisible} floatingTabAction={mapAction || undefined}>
+    <Stack fill padX="s16">{view.status === 'loading' ? <Spinner /> : <ChurchDirectoryGrid header={header}
+      onScrollOffsetChange={offset => setHeaderVisible(offset < HEADER_FOLD_OFFSET)} rows={rows}
+      onChoose={id => { returnFocus.remember(id); router.push({ pathname: '/church/[id]', params: { id } }); }}
+      bottomInset="cta" empty={<EmptyState view={view} />} footer={footer || undefined} />}</Stack>
     {!headerVisible && <SoftEdge variant="statusBar" placement="top" />}
     <GuideCoach scene="churches" words={guide} doneLabel={common.done} />
   </PageFrame>;

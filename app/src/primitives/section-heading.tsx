@@ -11,6 +11,7 @@ export type SectionHeadingProps = {
   caption?: string;
   variant?: 'large' | 'caption';
   onGlass?: boolean;
+  flush?: boolean;
 };
 
 export function SectionHeading({
@@ -19,20 +20,22 @@ export function SectionHeading({
   caption,
   variant = 'large',
   onGlass,
+  flush,
 }: SectionHeadingProps) {
   const theme = useTheme();
   const quietTone = onGlass ? 'textQuietOnGlass' : 'textQuiet';
+  const sidePad = flush ? 0 : theme.space.s4;
 
   if (variant === 'caption') {
     return (
-      <View style={[styles.wrap, { paddingHorizontal: theme.space.s4 }]}>
+      <View style={[styles.wrap, { paddingHorizontal: sidePad }]}>
         <AppText type="label" tone={quietTone}>{caption ?? title}</AppText>
       </View>
     );
   }
 
   return (
-    <View style={[styles.wrap, styles.row, { paddingHorizontal: theme.space.s4, gap: theme.gap.pairTight }]}>
+    <View style={[styles.wrap, styles.row, { paddingHorizontal: sidePad, gap: theme.gap.pairTight }]}>
       <AppText type="section" tone={onGlass ? 'textOnGlass' : 'text'}>{title}</AppText>
       {count ? <SmallText size="label" raised tone={quietTone}>{count}</SmallText> : null}
       {caption ? <AppText type="label" tone={quietTone}>{caption}</AppText> : null}

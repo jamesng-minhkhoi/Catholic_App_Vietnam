@@ -79,7 +79,7 @@ test('reading controls stay inset and shadows have space inside the scroll view'
   expect(StyleSheet.flatten(save.parent?.props.style).width).toBe(44);
   expect(StyleSheet.flatten(save.parent?.parent?.parent?.props.style).paddingVertical).toBe(4);
   const scroller = nodes(screen.root).find(node => node.props.horizontal);
-  expect(StyleSheet.flatten(scroller?.props.style).marginHorizontal).toBe(-16);
+  expect(StyleSheet.flatten(scroller?.parent?.props.style).marginHorizontal).toBe(-16);
   const chips = StyleSheet.flatten(scroller?.props.contentContainerStyle);
   expect([chips.paddingHorizontal, chips.paddingTop, chips.paddingBottom]).toEqual([18, 16, 28]);
   expect(StyleSheet.flatten(screen.getByText('1 Ga 2,12-17').parent?.parent?.props.style).gap).toBe(18);

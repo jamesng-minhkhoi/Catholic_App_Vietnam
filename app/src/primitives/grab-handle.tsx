@@ -11,9 +11,10 @@ export type GrabHandleProps = {
   variant?: GrabHandleVariant;
   label?: string;
   onPress?: () => void;
+  compact?: boolean;
 };
 
-export function GrabHandle({ variant = 'sheet', label, onPress }: GrabHandleProps) {
+export function GrabHandle({ variant = 'sheet', label, onPress, compact }: GrabHandleProps) {
   const theme = useTheme();
   const interactive = variant === 'calendar' && Boolean(onPress);
   const { animatedStyle, focusStyle, pressableProps } = useTappable({
@@ -44,7 +45,8 @@ export function GrabHandle({ variant = 'sheet', label, onPress }: GrabHandleProp
 
   if (!interactive) {
     return (
-      <View style={touch} accessibilityElementsHidden importantForAccessibility="no-hide-descendants">
+      <View style={compact ? { alignItems: 'center', justifyContent: 'center', height: barHeight } : touch}
+        accessibilityElementsHidden importantForAccessibility="no-hide-descendants">
         <View style={bar} />
       </View>
     );

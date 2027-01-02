@@ -28,6 +28,7 @@ export type BoxProps = {
   radius?: RadiusName;
   radiusTop?: RadiusName;
   width?: SizeName;
+  maxWidth?: SizeName;
   height?: SizeName;
   overlapFeastDot?: boolean;
   minHeight?: SizeName;
@@ -91,6 +92,7 @@ function buildStyle(props: BoxProps, theme: Theme): ViewStyle {
     backgroundColor: props.background ? theme.color[props.background] : undefined,
     borderRadius: props.radius ? theme.radius[props.radius] : undefined,
     width: numberSize(theme, props.width),
+    maxWidth: numberSize(theme, props.maxWidth),
     height: numberSize(theme, props.height),
     marginTop: props.overlapFeastDot ? -theme.size.feastDot : undefined,
     minHeight: numberSize(theme, props.minHeight),

@@ -31,6 +31,7 @@ export type StackProps = {
   justify?: StackJustify;
   wrap?: boolean;
   stackAtLargeText?: boolean;
+  stackAlign?: StackAlign;
   fill?: boolean;
 };
 
@@ -61,17 +62,19 @@ export function Stack({
   justify,
   wrap,
   stackAtLargeText,
+  stackAlign,
   fill,
 }: StackProps) {
   const theme = useTheme();
   const large = useLargeText();
+  const collapse = Boolean(large && stackAtLargeText);
   const style = {
-    ...arrangement(direction, Boolean(large && stackAtLargeText), fill),
+    ...arrangement(direction, collapse, fill),
     gap: gap ? gapValue(gap, theme) : undefined,
     padding: pad ? paddingValue(pad) : undefined,
     paddingHorizontal: padX ? paddingValue(padX) : undefined,
     paddingVertical: padY ? paddingValue(padY) : undefined,
-    alignItems: align,
+    alignItems: collapse && stackAlign ? stackAlign : align,
     justifyContent: justify,
     flexWrap: wrap ? ('wrap' as const) : undefined,
   };
