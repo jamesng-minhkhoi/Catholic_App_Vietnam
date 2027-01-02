@@ -52,7 +52,11 @@ public final class ReadAloudSafetyModule: Module {
     // Personal Voice is intentionally outside the feature. Do not prompt for
     // permission to use a person's sensitive voice model.
     if #available(iOS 17.0, *), voice.voiceTraits.contains(.isPersonalVoice) { return false }
-    return !voice.identifier.isEmpty
+    // iOS can also enumerate third-party speech-provider voices, whose
+    // network behavior is opaque. Fail closed to Apple's known system voice
+    // identifier namespaces; unsupported identifiers are intentionally absent.
+    return ["com.apple.voice.", "com.apple.ttsbundle.", "com.apple.eloquence.",
+            "com.apple.speech.synthesis.voice."].contains { voice.identifier.hasPrefix($0) }
   }
 
   private func speakOffline(_ text: String, voiceId: String, rate: Double, promise: Promise) {
