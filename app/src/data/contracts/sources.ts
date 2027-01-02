@@ -11,6 +11,8 @@ export type SourceItem = {
   readonly rightsStatusVi: string;
   readonly rightsCleared: boolean;
   readonly copyAllowed: boolean;
+  /** Read-aloud permission is distinct from text distribution and copy permission. */
+  readonly readAloudAllowed: boolean;
   readonly lastChecked: string;
   readonly lastCheckedLabelVi: string;
   readonly statementVi: string;
