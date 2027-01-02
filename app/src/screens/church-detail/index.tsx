@@ -1,3 +1,4 @@
+import { Section as JournalSection } from '@/screens/journal/section';
 import { useChurchDirections } from '@/data/hooks/use-church-map';
 import { Button } from '@/primitives/button';
 import { router, useLocalSearchParams } from 'expo-router';
@@ -38,6 +39,7 @@ export default function ChurchDetailScreen() {
       <WhiteSheet><Stack gap="s20">
         <AppText type="name" role="header">{item.nameVi}</AppText>
         <FactLine icon="pin" value={item.addressVi} />
+        {!item.sample && <JournalSection churchId={item.id} />}
         {directions.usable && <Button label={churchDetail.directions} onPress={directions.open} />}
         {!item.sample && <Button variant="second" label={home.selected ? churchDetail.removeHomeChurch : churchDetail.setHomeChurch} onPress={home.toggle} disabled={home.disabled} />}
         {(directions.failed || home.failed || bookmark.failed) && <AppText role="alert" live>{common.actionFailed}</AppText>}

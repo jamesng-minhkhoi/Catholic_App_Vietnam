@@ -20,6 +20,7 @@ export type PictureInput = {
   fallbackSize: IconSizeName;
   fallbackTone: ColorName;
   fadeInMs?: number;
+  privateLocal?: boolean;
 };
 
 export function Picture({ label, accessible, frame, ...content }: PictureInput) {
@@ -40,13 +41,14 @@ function PictureContent({
   fallbackIcon,
   fallbackSize,
   fallbackTone,
-  fadeInMs,
+  fadeInMs, privateLocal,
 }: Omit<PictureInput, 'label' | 'accessible' | 'frame'>) {
   const reduced = useReducedMotionSafe();
   const [status, setStatus] = useState<'pending' | 'displayed' | 'failed'>('pending');
   const pending = Boolean(source && fadeInMs) && status === 'pending';
   const showSkeleton = useSpinnerDelay(pending);
   if (!source || status === 'failed') {
+    if (privateLocal) return null;
     return <Icon name={fallbackIcon} size={fallbackSize} tone={fallbackTone} />;
   }
 
@@ -55,7 +57,8 @@ function PictureContent({
       {showSkeleton ? <Skeleton shape="fill" /> : null}
       <Image
         source={source}
-        contentFit="cover"
+        cachePolicy={privateLocal ? 'none' : undefined}
+        contentFit={privateLocal ? 'contain' : 'cover'}
         transition={reduced ? 0 : fadeInMs}
         style={StyleSheet.absoluteFill}
         accessible={false}
