@@ -45,7 +45,8 @@
           "isAndroidBackgroundLocationEnabled": false,
           "isAndroidForegroundServiceEnabled": false
         }
-      ]
+      ],
+      "./plugins/with-optional-location.cjs"
     ],
     "experiments": {
       "typedRoutes": true
