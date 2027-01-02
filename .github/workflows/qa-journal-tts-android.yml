@@ -25,8 +25,8 @@ jobs:
           node-version: '24'
       - name: Confirm candidate app tree
         run: |
-          git merge-base --is-ancestor 295c5a4764093b1ed801dafb496d95612b037269 HEAD
-          git diff --exit-code 295c5a4764093b1ed801dafb496d95612b037269 HEAD -- .
+          git merge-base --is-ancestor 633a1163e57de76b10ee24cc12923494cdce3f58 HEAD
+          git diff --exit-code 633a1163e57de76b10ee24cc12923494cdce3f58 HEAD -- .
       - name: Locked dependencies and regression checks
         run: |
           npm ci
