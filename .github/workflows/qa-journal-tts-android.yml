@@ -1,0 +1,83 @@
+name: Android Journal B and read aloud QA (synthetic only)
+on:
+  push:
+    branches: [qa/journal-tts-android-20270102]
+permissions:
+  contents: read
+jobs:
+  android-journal-tts:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
+    env:
+      APP_BETA: '1'
+      EXPO_PUBLIC_READ_ALOUD_PREVIEW: '1'
+      CI: 'true'
+    defaults:
+      run:
+        working-directory: app
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+        with:
+          persist-credentials: false
+          fetch-depth: 0
+      - uses: actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38
+        with:
+          node-version: '24'
+      - name: Confirm candidate app tree
+        run: |
+          git merge-base --is-ancestor 295c5a4764093b1ed801dafb496d95612b037269 HEAD
+          git diff --exit-code 295c5a4764093b1ed801dafb496d95612b037269 HEAD -- .
+      - name: Locked dependencies and regression checks
+        run: |
+          npm ci
+          npm run check:android-maps
+          npm run typecheck
+          npm run lint
+          npm test -- --runInBand
+          npx --no-install expo-modules-autolinking resolve --platform android --json > /tmp/zeroone-android-link.json
+          npx --no-install expo-modules-autolinking resolve --platform apple --json > /tmp/zeroone-apple-link.json
+          node -e 'const a=require("/tmp/zeroone-android-link.json").modules.map(x=>x.packageName), i=require("/tmp/zeroone-apple-link.json").modules.map(x=>x.packageName);if(a.includes("expo-maps")||!a.includes("expo-location")||!i.includes("expo-maps"))process.exit(1)'
+      - name: Build synthetic native QA APK (not store signed)
+        run: |
+          npx --no-install expo prebuild --platform android --no-install
+          cd android
+          ./gradlew :app:assembleRelease --no-daemon --max-workers=2
+          test -s app/build/outputs/apk/release/app-release.apk
+      - name: Verify actual merged manifest and checksum
+        run: |
+          mkdir -p qa-apk
+          cp android/app/build/outputs/apk/release/app-release.apk qa-apk/ngay-moi-journal-tts-qa.apk
+          sdk_aapt=$(find "${ANDROID_HOME:?}/build-tools" -type f -name aapt | sort -V | tail -1)
+          sdk_aapt2=$(find "${ANDROID_HOME:?}/build-tools" -type f -name aapt2 | sort -V | tail -1)
+          test -x "$sdk_aapt" && test -x "$sdk_aapt2"
+          "$sdk_aapt" dump badging qa-apk/ngay-moi-journal-tts-qa.apk > qa-apk/badging.txt
+          "$sdk_aapt2" dump xmltree --file AndroidManifest.xml qa-apk/ngay-moi-journal-tts-qa.apk > qa-apk/manifest.txt
+          if grep -i 'glEsVersion' qa-apk/manifest.txt; then echo 'Unexpected GLES requirement'; exit 1; fi
+          for feature in android.hardware.location android.hardware.location.gps android.hardware.location.network; do
+            grep -F "uses-feature-not-required: name='$feature'" qa-apk/badging.txt
+            if grep -F "uses-feature: name='$feature'" qa-apk/badging.txt || grep -F "uses-implied-feature: name='$feature'" qa-apk/badging.txt; then
+              echo "Unexpected required location hardware: $feature"
+              exit 1
+            fi
+          done
+          grep -F "uses-permission: name='android.permission.ACCESS_COARSE_LOCATION'" qa-apk/badging.txt
+          grep -F "uses-permission: name='android.permission.ACCESS_FINE_LOCATION'" qa-apk/badging.txt
+          for feature in android.hardware.camera android.hardware.camera.any android.hardware.camera.front android.hardware.camera.autofocus android.hardware.camera.flash android.hardware.microphone; do
+            grep -F "uses-feature-not-required: name='$feature'" qa-apk/badging.txt
+            if grep -F "uses-feature: name='$feature'" qa-apk/badging.txt || grep -F "uses-implied-feature: name='$feature'" qa-apk/badging.txt; then
+              echo "Unexpected required camera/microphone hardware: $feature"; exit 1
+            fi
+          done
+          if grep -E "^uses-permission[^:]*: name='android.permission.(RECORD_AUDIO|READ_MEDIA_(IMAGES|VIDEO|AUDIO|VISUAL_USER_SELECTED)|READ_EXTERNAL_STORAGE|WRITE_EXTERNAL_STORAGE)'" qa-apk/badging.txt; then
+            echo 'Unexpected broad media or microphone permission'; exit 1
+          fi
+          grep -F 'fullBackupContent' qa-apk/manifest.txt
+          grep -F 'dataExtractionRules' qa-apk/manifest.txt
+          grep -E '^package:|^launchable-activity:' qa-apk/badging.txt
+          (cd qa-apk && sha256sum ngay-moi-journal-tts-qa.apk > SHA256SUMS)
+      - uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f
+        with:
+          name: android-journal-tts-qa-apk
+          path: app/qa-apk
+          retention-days: 1
+          if-no-files-found: error
