@@ -1,0 +1,56 @@
+name: Accessibility + S5 Android QA APK (synthetic beta only)
+on:
+  push:
+    branches: [qa/accessibility-android-20270102]
+permissions:
+  contents: read
+jobs:
+  android-qa-apk:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
+    env:
+      APP_BETA: '1'
+      CI: 'true'
+    defaults:
+      run:
+        working-directory: app
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+        with:
+          persist-credentials: false
+          fetch-depth: 0
+      - uses: actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38
+        with:
+          node-version: '24'
+      - name: Confirm app tree exactly equals approved feature commit
+        run: |
+          git merge-base --is-ancestor c9b095d3b25c4d7d836dd8e16007e6aa22c02863 HEAD
+          git diff --exit-code c9b095d3b25c4d7d836dd8e16007e6aa22c02863 HEAD -- .
+          git rev-parse HEAD
+      - name: Locked dependencies and test suite
+        run: |
+          npm ci
+          npm run typecheck
+          npm run lint
+          npm test -- --runInBand
+      - name: Build native QA APK (not store signed)
+        run: |
+          npx --no-install expo prebuild --platform android --no-install
+          cd android
+          ./gradlew :app:assembleRelease --no-daemon --max-workers=2
+          test -s app/build/outputs/apk/release/app-release.apk
+      - name: Verify manifest and checksum
+        run: |
+          mkdir -p qa-apk
+          cp android/app/build/outputs/apk/release/app-release.apk qa-apk/ngay-moi-accessibility-qa.apk
+          sdk_aapt=$(find "${ANDROID_HOME:?}/build-tools" -type f -name aapt | sort -V | tail -1)
+          test -x "$sdk_aapt"
+          "$sdk_aapt" dump badging qa-apk/ngay-moi-accessibility-qa.apk > qa-apk/badging.txt
+          grep -E '^package:|^launchable-activity:' qa-apk/badging.txt
+          (cd qa-apk && sha256sum ngay-moi-accessibility-qa.apk > SHA256SUMS)
+      - uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f
+        with:
+          name: accessibility-android-qa-apk
+          path: app/qa-apk
+          retention-days: 1
+          if-no-files-found: error
