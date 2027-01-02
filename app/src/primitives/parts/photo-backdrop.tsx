@@ -25,12 +25,13 @@ function frame(theme: ReturnType<typeof useTheme>, variant?: PhotoVariant) {
 type BackdropProps = PhotoFillProps & {
   variant?: PhotoVariant;
   label: string;
+  decorative?: boolean;
   children: ReactNode;
   scrollOffset?: PhotoOffset;
   smallTitle?: string;
 };
 
-export function PhotoBackdrop({ variant, source, focal, label, children, scrollOffset, smallTitle }: BackdropProps) {
+export function PhotoBackdrop({ variant, source, focal, label, children, scrollOffset, smallTitle, decorative }: BackdropProps) {
   const theme = useTheme();
   const top = useContext(SafeAreaInsetsContext)?.top ?? 0;
   const hero = variant === 'hero';
@@ -47,7 +48,8 @@ export function PhotoBackdrop({ variant, source, focal, label, children, scrollO
   });
   return (
     <View style={{ minHeight, justifyContent: 'flex-end', paddingTop: hero ? top : 0, paddingBottom }}>
-      <Animated.View pointerEvents="none" accessible accessibilityRole="image" accessibilityLabel={label} style={[StyleSheet.absoluteFill, photo]}>
+      <Animated.View pointerEvents="none" accessible={!decorative} accessibilityRole={decorative ? undefined : "image"}
+        accessibilityElementsHidden={decorative} importantForAccessibility={decorative ? "no-hide-descendants" : "auto"} accessibilityLabel={decorative ? undefined : label} style={[StyleSheet.absoluteFill, photo]}>
         <PhotoFill focal={focal} source={source} gradient={scrim} />
       </Animated.View>
       {children}

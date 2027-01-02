@@ -157,6 +157,7 @@ export const vi = {
     share: 'Chia sẻ',
     note: 'Ghi chú',
     highlight: 'Tô sáng',
+    highlighted: 'Đã tô sáng',
     copyNotAllowed: 'Bản dịch này không cho sao chép',
   },
   map: {

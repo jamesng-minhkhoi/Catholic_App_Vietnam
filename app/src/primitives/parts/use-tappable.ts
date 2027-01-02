@@ -1,4 +1,4 @@
-import { useCallback, useState } from 'react';
+import { useCallback, useEffect, useState } from 'react';
 import { type AccessibilityRole, type AccessibilityState } from 'react-native';
 import { useAnimatedStyle, useSharedValue, withTiming } from 'react-native-reanimated';
 
@@ -28,7 +28,7 @@ function pressScaleFor(scale: TappableScale): number {
 
 function stateFor(options: TappableOptions): AccessibilityState {
   const state: AccessibilityState = {};
-  if (options.disabled !== undefined) state.disabled = options.disabled;
+  if (options.disabled !== undefined || options.busy) state.disabled = Boolean(options.disabled || options.busy);
   if (options.selected !== undefined) state.selected = options.selected;
   if (options.checked !== undefined) state.checked = options.checked;
   if (options.busy !== undefined) state.busy = options.busy;
@@ -42,6 +42,7 @@ export function useTappable(options: TappableOptions) {
   const [pressed, setPressed] = useState(false);
   const [focused, setFocused] = useState(false);
   const scaleValue = useSharedValue<number>(1);
+  useEffect(() => { if (reducedMotion) scaleValue.set(1); }, [reducedMotion, scaleValue]);
   const interactive = !disabled && !busy;
   const pressedScale = pressScaleFor(scale);
   const scaleStyle = useAnimatedStyle(() => ({ transform: [{ scale: scaleValue.get() }] }));

@@ -43,7 +43,7 @@ function useClearMotion(value: string) {
       }));
     }
   };
-  return { leaving, exitStyle, leave };
+  return { leaving: reduced ? '' : leaving, exitStyle, leave };
 }
 
 function previewField(value: string, theme: ReturnType<typeof useTheme>) {

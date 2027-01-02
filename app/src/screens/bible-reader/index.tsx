@@ -60,10 +60,10 @@ export default function BibleReaderScreen() {
       <Stack fill>
         <Stack fill>
           <ScrollList variant="reading" bottomInset="textFade" data={[chapter]} renderItem={() => <Stack gap="s20">
-        {failed && <AppText>{common.actionFailed}</AppText>}
+        {failed && <AppText role="alert" live>{common.actionFailed}</AppText>}
         {data?.sample && verses.length > 0 && <SavedNotice icon="info" title={e1.sample} detail={common.unlicensedText} />}
         <ReadingText textStep={textStep} heading={`${metadata.nameVi} ${chapter}`} reference={verses.length ? bibleReader.versesFromTo(verses[0].number, verses[verses.length - 1].number) : undefined}
-          illustrations={illustrations} openingArt={openingArt} missingText={common.unlicensedText} onChoose={openVerse} onMark={openVerse} verses={verses} />
+          illustrations={illustrations} openingArt={openingArt} markedLabel={bibleReader.highlighted} missingText={common.unlicensedText} onChoose={openVerse} onMark={openVerse} verses={verses} />
         {data && <Group><Row icon="info" label={common.sourceText} onPress={() => router.push({ pathname: '/source/[id]', params: { id: data.sourceId } })} /></Group>}
           </Stack>} />
           <SoftEdge variant="textFade" placement="bottom" />

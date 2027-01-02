@@ -2,6 +2,7 @@ import { useState } from 'react';
 import { Image, type ImageSource } from 'expo-image';
 import { StyleSheet, View, type StyleProp, type ViewStyle } from 'react-native';
 
+import { useReducedMotionSafe } from '@/theme/motion';
 import type { ColorName } from '@/theme/use-theme';
 
 import { Icon, type IconName, type IconSizeName } from '../icon';
@@ -41,6 +42,7 @@ function PictureContent({
   fallbackTone,
   fadeInMs,
 }: Omit<PictureInput, 'label' | 'accessible' | 'frame'>) {
+  const reduced = useReducedMotionSafe();
   const [status, setStatus] = useState<'pending' | 'displayed' | 'failed'>('pending');
   const pending = Boolean(source && fadeInMs) && status === 'pending';
   const showSkeleton = useSpinnerDelay(pending);
@@ -54,7 +56,7 @@ function PictureContent({
       <Image
         source={source}
         contentFit="cover"
-        transition={fadeInMs}
+        transition={reduced ? 0 : fadeInMs}
         style={StyleSheet.absoluteFill}
         accessible={false}
         onDisplay={fadeInMs ? () => setStatus('displayed') : undefined}

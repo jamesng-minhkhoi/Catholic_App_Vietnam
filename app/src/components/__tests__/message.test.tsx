@@ -3,6 +3,7 @@ import { ReduceMotion, withTiming, withDelay } from 'react-native-reanimated';
 import { act, fireEvent, render, screen } from '@testing-library/react-native';
 
 import { Message } from '@/components/message';
+let mockReduced = false;
 
 jest.mock('react-native-reanimated', () => {
   const { View, Text } = jest.requireActual<typeof import('react-native')>('react-native');
@@ -15,7 +16,7 @@ jest.mock('react-native-reanimated', () => {
     Easing: { bezier: () => (value: number) => value, inOut: () => (value: number) => value, ease: (value: number) => value },
     cancelAnimation: jest.fn(),
     useAnimatedStyle: () => ({}),
-    useReducedMotion: () => false,
+    useReducedMotion: () => mockReduced,
     useSharedValue: (value: number) => ({ value, get: () => value, set: jest.fn() }),
     withDelay: jest.fn((_delay: number, value: number) => value),
     withRepeat: (value: number) => value,
@@ -51,4 +52,20 @@ test('dismisses only after the five-second hold and exit', async () => {
   await act(() => { finish?.(true); });
   expect(dismissed).toHaveBeenCalledTimes(1);
   expect(screen.queryByText('Saved')).toBeNull();
+});
+
+
+test('reduced-motion toast remains readable for its full hold without animation', async () => {
+  mockReduced = true;
+  jest.useFakeTimers();
+  jest.mocked(withTiming).mockClear();
+  const dismissed = jest.fn();
+  try {
+    await render(<Message message="Saved" onDismiss={dismissed} />);
+    expect(withTiming).not.toHaveBeenCalled();
+    await act(() => { jest.advanceTimersByTime(4999); });
+    expect(dismissed).not.toHaveBeenCalled();
+    await act(() => { jest.advanceTimersByTime(1); });
+    expect(dismissed).toHaveBeenCalledTimes(1);
+  } finally { mockReduced = false; jest.useRealTimers(); }
 });

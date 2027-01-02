@@ -1,10 +1,10 @@
 import { describe, expect, jest, test } from '@jest/globals';
 import { Dimensions } from 'react-native';
 import { fireEvent, render, renderHook, screen, waitFor } from '@testing-library/react-native';
-
 import { useTheme } from '@/theme/use-theme';
 import { ReadingText } from '@/components/reading-text';
-
+let mockReader = true;
+jest.mock('@/services/accessibility-state', () => ({ useScreenReaderStatus: () => mockReader }));
 jest.mock('react-native-reanimated', () => {
   const { View, Text } = jest.requireActual<typeof import('react-native')>('react-native');
   const Animated = { View, Text, createAnimatedComponent: (component: unknown) => component };
@@ -23,7 +23,6 @@ jest.mock('react-native-reanimated', () => {
     withTiming: (value: number) => value,
   };
 });
-
 describe('ReadingText', () => {
   test('renders verses and sends choose and mark presses', async () => {
     const onChoose = jest.fn();
@@ -47,7 +46,6 @@ describe('ReadingText', () => {
     expect(onMark).toHaveBeenCalledWith(13);
     expect(screen.getByText('1 Ga 2,12-17')).toBeOnTheScreen();
   });
-
   test('shows the missing text when there are no verses', async () => {
     await render(<ReadingText verses={[]} missingText="Chua co ban van" />);
     expect(screen.getByText('Chua co ban van')).toBeOnTheScreen();
@@ -57,9 +55,9 @@ describe('ReadingText', () => {
 test('keeps raised numbers and styled words in one paragraph with separate spoken targets', async () => {
   const { result } = await renderHook(useTheme);
   const { highlight } = result.current.color;
-  await render(<ReadingText verses={[
+  await render(<ReadingText markedLabel="Highlighted" verses={[
     { number: 12, text: 'First' },
-    { number: 13, text: 'Second', marked: true, chosen: true },
+    { number: 13, text: 'Second', marked: true, chosen: true }, { number: 14, text: 'Third', marked: true },
   ]} />);
   const hidden = { includeHiddenElements: true };
   const first = screen.getByText('First', hidden);
@@ -69,8 +67,8 @@ test('keeps raised numbers and styled words in one paragraph with separate spoke
   expect(second).toHaveStyle({ backgroundColor: highlight, textDecorationLine: 'underline' });
   expect(screen.getByText(/¹³/, hidden)).not.toHaveStyle({ backgroundColor: highlight });
   const target = screen.getByRole('text', { name: 'Second' });
-  expect(target.props.accessibilityValue.text).toBe('13');
-  expect(target.props.accessibilityState.selected).toBe(true);
+  expect(target.props.accessibilityValue.text).toBe('13 Highlighted');
+  expect(target.props.accessibilityState.selected).toBe(true); expect(screen.getByRole('text', { name: 'Third' }).props.accessibilityState.selected).toBe(false);
 });
 
 test('split verse retains both actions, styling and a single whole spoken target', async () => {
@@ -137,4 +135,16 @@ test('never removes a different initial or renders an illustration for an absent
     illustrations={[{ afterVerse: 15, source: 2, aspect: 1, label: 'Tranh', caption: 'Nguồn tranh' }]} />);
   expect(screen.getByRole('text', { name: 'Khác' })).toBeOnTheScreen();
   expect(screen.queryByText('Nguồn tranh')).not.toBeOnTheScreen();
+});
+
+
+test('ordinary touch uses the real visible verse instead of invisible assistive target overlay', async () => {
+  mockReader = false;
+  const choose = jest.fn();
+  try {
+    await render(<ReadingText verses={[{ number: 14, text: 'Câu mẫu' }]} onChoose={choose} />);
+    expect(screen.getByRole('button', { name: 'Câu mẫu' }).parent?.props.pointerEvents).toBe('none');
+    await fireEvent.press(screen.getByText('Câu mẫu', { includeHiddenElements: true }));
+    expect(choose).toHaveBeenCalledWith(14);
+  } finally { mockReader = true; }
 });

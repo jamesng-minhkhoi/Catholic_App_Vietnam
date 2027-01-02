@@ -1,5 +1,5 @@
 import { useEffect, useMemo, useState } from 'react';
-import { AccessibilityInfo, Platform, useWindowDimensions } from 'react-native';
+import { Platform, useWindowDimensions } from 'react-native';
 import Constants from 'expo-constants';
 import { requireOptionalNativeModule } from 'expo';
 import { useChurches } from './use-churches';
@@ -11,7 +11,9 @@ import { openDirections, openChurchMapsSearch, type Coordinates } from '../../se
 import { requestChurchLocation } from '../../services/location';
 import type { Church } from '../contracts/churches';
 import { useNetwork } from '../provider';
+import { useScreenReaderStatus } from '../../services/accessibility-state';
 import type { NetworkStatus } from '../../services/network';
+export { useScreenReaderStatus } from '../../services/accessibility-state';
 
 /** Old iOS and Expo Go cannot handle photo-pin selection; the same real list remains available. */
 function platformSupportsMap(): boolean {
@@ -26,16 +28,14 @@ export function useChurchMapAvailability() {
   const network = useNetwork();
   const { fontScale } = useWindowDimensions();
   const [status, setStatus] = useState<NetworkStatus>('unknown');
-  const [screenReader, setReader] = useState(true);
+  const screenReader = useScreenReaderStatus();
   useEffect(() => {
     let active = true;
     void network.getStatus().then(value => { if (active) setStatus(value); }).catch(() => {});
     const unsubscribe = network.subscribe(setStatus);
-    void AccessibilityInfo.isScreenReaderEnabled().then(value => { if (active) setReader(value); }).catch(() => {});
-    const listener = AccessibilityInfo.addEventListener('screenReaderChanged', setReader);
-    return () => { active = false; unsubscribe(); listener.remove(); };
+    return () => { active = false; unsubscribe(); };
   }, [network]);
-  return { available: platformSupportsMap() && status !== 'offline' && !screenReader && fontScale < 1.5, offline: status === 'offline' };
+  return { available: platformSupportsMap() && status !== 'offline' && screenReader === false && fontScale < 1.5, offline: status === 'offline', screenReader };
 }
 
 export function useChurchDirections(church?: Church | null) {

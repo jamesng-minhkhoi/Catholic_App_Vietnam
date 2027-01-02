@@ -17,6 +17,7 @@ export type ReadingTextProps = {
   illustrations?: readonly ReaderIllustration[];
   verses: readonly ReadingVerse[];
   missingText?: string;
+  markedLabel?: string;
   onChoose?: (number: number) => void;
   onMark?: (number: number) => void;
 };
@@ -47,7 +48,7 @@ export function ReadingText(props: ReadingTextProps) {
       {paragraphsOf(props.verses, props.illustrations).map((verses, index) => (
         <Fragment key={verses[0]?.number}>
           <VerseSpans textStep={props.textStep} verses={verses} dropCap={index === 0 ? props.dropCap : undefined}
-            openingArt={index === 0 ? props.openingArt : undefined} onPress={props.onChoose} onLongPress={props.onMark} />
+            openingArt={index === 0 ? props.openingArt : undefined} markedLabel={props.markedLabel} onPress={props.onChoose} onLongPress={props.onMark} />
           {props.illustrations?.filter(art => art.afterVerse === verses.at(-1)?.number).map(art => <ReaderArt key={art.afterVerse} {...art} />)}
         </Fragment>
       ))}

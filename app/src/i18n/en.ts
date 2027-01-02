@@ -175,6 +175,7 @@ export const en: Words = {
     share: 'Share',
     note: 'Note',
     highlight: 'Highlight',
+    highlighted: 'Highlighted',
     copyNotAllowed: 'This edition does not allow copying',
   },
   map: {

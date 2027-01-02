@@ -1,7 +1,8 @@
 import { beforeEach, expect, jest, test } from '@jest/globals';
-import { act, fireEvent, render, screen } from '@testing-library/react-native';
-import { PanResponder } from 'react-native';
+import { act, fireEvent, render, renderHook, screen } from '@testing-library/react-native';
+import { AccessibilityInfo, PanResponder } from 'react-native';
 import { withTiming } from 'react-native-reanimated';
+import { useReducedMotionSafe } from '@/theme/motion';
 import { tokens } from '@/theme/tokens.generated';
 import { Button } from '../../button';
 import { RadioMark } from '../../radio-mark';
@@ -17,7 +18,7 @@ jest.mock('react-native-reanimated', () => {
   return {
     __esModule: true, default: { View, Text },
     Easing: { bezier: jest.fn(), inOut: jest.fn() },
-    ReduceMotion: { Never: 'never' },
+    ReduceMotion: { Never: 'never', System: 'system' },
     FadeIn: { duration: () => ({ reduceMotion: jest.fn() }) },
     useReducedMotion: () => mockReduced,
     useAnimatedStyle: (read: () => object) => read(),
@@ -104,8 +105,35 @@ test('reduced press uses colour and clears it on release', async () => {
   expect(withTiming).not.toHaveBeenCalled();
 });
 
-test('progress still times the fill with reduced motion', async () => {
+test('progress uses native preference and snaps without animation when reduce motion is enabled', async () => {
+  await render(<ProgressBar value={55} label="Download" />);
+  expect(withTiming).toHaveBeenCalledWith(55, expect.objectContaining({ duration: 400, reduceMotion: 'system' }));
   mockReduced = true;
-  await render(<ProgressBar value={55} />);
-  expect(withTiming).toHaveBeenCalledWith(55, expect.objectContaining({ duration: 400, reduceMotion: 'never' }));
+  jest.mocked(withTiming).mockClear();
+  await screen.rerender(<ProgressBar value={65} label="Download" />);
+  expect(withTiming).not.toHaveBeenCalled();
+  expect(screen.getByRole('progressbar', { name: 'Download' }).props.accessibilityValue.now).toBe(65);
+});
+
+
+test('live OS Reduce Motion changes update all controls using one native subscription', async () => {
+  let changed!: (value: boolean) => void;
+  const remove = jest.fn();
+  const subscription = jest.spyOn(AccessibilityInfo, 'addEventListener').mockImplementation((_event, callback) => {
+    changed = callback as (value: boolean) => void;
+    return { remove };
+  });
+  try {
+    const a = await renderHook(useReducedMotionSafe);
+    const b = await renderHook(useReducedMotionSafe);
+    expect(subscription).toHaveBeenCalledTimes(1);
+    expect(a.result.current).toBe(false);
+    await act(() => changed(true));
+    expect(a.result.current).toBe(true);
+    expect(b.result.current).toBe(true);
+    await act(() => changed(false));
+    expect(a.result.current).toBe(false);
+    await a.unmount(); await b.unmount();
+    expect(remove).toHaveBeenCalledTimes(1);
+  } finally { subscription.mockRestore(); }
 });

@@ -30,7 +30,7 @@ function guideFontAction(label: string, glyph: string, onPress: () => void): Top
 export default function ReadingsScreen() {
   const { date, part: initial } = useLocalSearchParams<{ date: string; part?: string }>();
   const { textStep } = usePreferences();
-  const { common, reading, textSize, e1, guide } = useWords();
+  const { common, reading, textSize, e1, guide, bibleReader } = useWords();
   const flow = useGuideFlow();
   const [selected, select] = useState(initial);
   const { data, part, verses, status, chips } = useReadingPart(date, selected);
@@ -67,13 +67,13 @@ export default function ReadingsScreen() {
       <Stack fill>
         <ScrollList key={part.id} variant="reading" bottomInset="textFade" data={[part]} fixedBar={bar}
           header={<>
-            {bookmark.failed && <AppText type="body">{common.actionFailed}</AppText>}
+            {bookmark.failed && <AppText type="body" role="alert" live>{common.actionFailed}</AppText>}
             <ChipRow reading items={chips} selectedKey={part.id} onChoose={select} fade />
           </>}
           renderItem={item => (
             <Stack padX="s4" gap="s20">
               <ReadingText textStep={textStep} heading={item.labelVi} reference={item.reference} dropCap={item.chapterDropCap ?? undefined}
-                verses={verses} missingText={common.unlicensedText} onChoose={openVerse} onMark={openVerse} />
+                verses={verses} markedLabel={bibleReader.highlighted} missingText={common.unlicensedText} onChoose={openVerse} onMark={openVerse} />
               <Group>
                 <Row tall icon="info" label={verses.length ? common.sourceText : common.openSource}
                   onPress={() => router.push({ pathname: '/source/[id]', params: { id: data.sourceId } })} />

@@ -2,7 +2,7 @@ import { afterEach, beforeEach, jest } from '@jest/globals';
 import { impactAsync } from 'expo-haptics';
 import { router, useLocalSearchParams } from 'expo-router';
 import { fireEvent, screen } from '@testing-library/react-native';
-export { StyleSheet } from 'react-native';
+export { AccessibilityInfo, Dimensions, StyleSheet } from 'react-native';
 export { act, fireEvent, render, screen } from '@testing-library/react-native';
 export { expect, jest, test } from '@jest/globals';
 

@@ -21,6 +21,12 @@ export function MessageMotion({ children, onDismiss }: Props) {
       setGone(true);
       callback.current?.();
     }
+    if (reduced) {
+      progress.set(1);
+      const timeout = setTimeout(dismiss, motion.messageMs);
+      return () => { mounted = false; clearTimeout(timeout); };
+    }
+    // Keep the hold duration even if the system toggles after this animation starts.
     const never = ReduceMotion.Never;
     const enter = withTiming(1, { ...timingConfig(motion.toastInMs), reduceMotion: never });
     const leave = withTiming(0, { ...timingConfig(motion.toastOutMs), reduceMotion: never }, finished => {
@@ -31,7 +37,7 @@ export function MessageMotion({ children, onDismiss }: Props) {
       mounted = false;
       cancelAnimation(progress);
     };
-  }, [progress]);
+  }, [progress, reduced]);
 
   const style = useAnimatedStyle(() => ({
     opacity: progress.get(),

@@ -11,6 +11,8 @@ import { SoftEdge } from '@/primitives/soft-edge';
 export type PhotoHeaderProps = {
   variant?: PhotoVariant;
   finder?: boolean;
+  focusTitle?: boolean;
+  photoDecorative?: boolean;
   focal?: PhotoFillProps['focal'];
   source?: PictureSource;
   label: string;
@@ -22,6 +24,10 @@ export type PhotoHeaderProps = {
   children?: ReactNode;
 };
 
+function isDecorativePhoto(photoDecorative: boolean | undefined, title: string | undefined, label: string) {
+  return photoDecorative || Boolean(title && label === title);
+}
+
 function renderPhotoHeader({
   variant,
   source,
@@ -31,15 +37,15 @@ function renderPhotoHeader({
   subtitle,
   meta,
   scrollOffset,
-  children,
+  children, focusTitle, photoDecorative,
 }: PhotoHeaderProps) {
   const hero = variant === 'hero';
   return (
-    <PhotoBackdrop focal={focal} variant={variant} source={source} label={label} scrollOffset={scrollOffset} smallTitle={title}>
+    <PhotoBackdrop focal={focal} variant={variant} source={source} label={label} decorative={isDecorativePhoto(photoDecorative, title, label)} scrollOffset={scrollOffset} smallTitle={title}>
       {variant === 'welcome' || variant === 'day' ? null : <SoftEdge variant="photoWords" placement="bottom" />}
       <Box padX="s20" padY={hero ? undefined : 's24'} gap={hero ? 'rowAccessory' : 'pairTight'}>
         <Box gap={hero ? undefined : 'pairTight'}>
-          {title ? <AppText type="title" tone="onPhoto">{title}</AppText> : null}
+          {title ? <AppText type="title" tone="onPhoto" role="header" requestAccessibilityFocus={focusTitle}>{title}</AppText> : null}
           {subtitle ? <AppText type="title" tone="onPhotoSecondary">{subtitle}</AppText> : null}
         </Box>
         {meta ? <AppText type="label" tone="onPhotoMeta">{meta}</AppText> : null}
@@ -50,5 +56,5 @@ function renderPhotoHeader({
 }
 
 export function PhotoHeader(props: PhotoHeaderProps) {
-  return props.finder && props.title ? <FinderPhotoHeader title={props.title}>{props.children}</FinderPhotoHeader> : renderPhotoHeader(props);
+  return props.finder && props.title ? <FinderPhotoHeader title={props.title} focusTitle={props.focusTitle}>{props.children}</FinderPhotoHeader> : renderPhotoHeader(props);
 }

@@ -41,11 +41,10 @@ export function FieldError({ message }: FieldErrorProps) {
 
   return (
     <Animated.View
-      accessibilityLiveRegion="polite"
       style={[styles.row, { gap: theme.gap.rowAccessory }, animatedStyle]}
     >
       <Icon name="info" size="iconSmall" tone="textQuiet" />
-      <AppText type="label" tone="text">{message}</AppText>
+      <AppText type="label" tone="text" role="alert" live>{message}</AppText>
     </Animated.View>
   );
 }

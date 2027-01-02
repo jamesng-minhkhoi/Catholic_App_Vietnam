@@ -2,6 +2,7 @@ import Animated, { FadeIn, ReduceMotion } from 'react-native-reanimated';
 import { StyleSheet, View } from 'react-native';
 
 import { useTheme, type ColorName, type TypeName } from '@/theme/use-theme';
+import { useReducedMotionSafe } from '@/theme/motion';
 
 import { AppText } from '../app-text';
 import { Icon, type IconName } from '../icon';
@@ -20,6 +21,7 @@ export type ButtonContentProps = {
 
 export function ButtonContent({ wrap, busy, completed, label, type, tone, leadingIcon }: ButtonContentProps) {
   const theme = useTheme();
+  const reduced = useReducedMotionSafe();
   const spinning = useSpinnerDelay(Boolean(busy));
   const checked = completed && !busy;
   return (
@@ -30,7 +32,7 @@ export function ButtonContent({ wrap, busy, completed, label, type, tone, leadin
       </View>
       {spinning || checked ? (
         <Animated.View key={String(checked)} style={styles.spinner}
-          entering={FadeIn.duration(theme.motion.buttonLoadingMs).reduceMotion(ReduceMotion.Never)}>
+          entering={reduced ? undefined : FadeIn.duration(theme.motion.buttonLoadingMs).reduceMotion(ReduceMotion.System)}>
           {checked ? <Icon name="check" size="iconSmall" tone={tone} /> : <SpinnerFace active tone={tone} />}
         </Animated.View>
       ) : null}

@@ -1,6 +1,7 @@
 import type { ReactNode } from 'react';
 import { Pressable, StyleSheet, type PressableProps, type StyleProp, type ViewStyle } from 'react-native';
 import { LinearGradient } from 'expo-linear-gradient';
+import { useAccessibilityFocus } from './use-accessibility-focus';
 import Animated from 'react-native-reanimated';
 
 import type { GradientValue, ShadowValue } from '@/theme/use-theme';
@@ -19,6 +20,7 @@ export type RaisedSurfaceInput = {
   animated?: unknown;
   pressableStyle?: StyleProp<ViewStyle>;
   pressableProps: PressableProps;
+  requestAccessibilityFocus?: boolean;
 };
 
 export function RaisedSurface({
@@ -33,11 +35,12 @@ export function RaisedSurface({
   focusOutline,
   animated,
   pressableStyle,
-  pressableProps,
+  pressableProps, requestAccessibilityFocus,
 }: RaisedSurfaceInput) {
+  const focusRef = useAccessibilityFocus(requestAccessibilityFocus);
   return (
     <Animated.View style={[styles.shadowHost, shadow ? { boxShadow: shadow } : null, { borderRadius: radius, width: side, height, flexGrow: grow ? 1 : undefined }, focusOutline, animated as StyleProp<ViewStyle>]}>
-      <Pressable {...pressableProps} style={[styles.pressable, pressableStyle, { borderRadius: radius, backgroundColor }]}>
+      <Pressable ref={requestAccessibilityFocus ? focusRef : undefined} {...pressableProps} style={[styles.pressable, pressableStyle, { borderRadius: radius, backgroundColor }]}>
         {gradient ? (
           <LinearGradient
             colors={gradient.colors}

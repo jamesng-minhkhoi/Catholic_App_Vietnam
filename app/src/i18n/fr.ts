@@ -167,6 +167,7 @@ export const fr: Words = {
     share: 'Partager',
     note: 'Note',
     highlight: 'Surligner',
+    highlighted: 'Surligné',
     copyNotAllowed: 'Cette édition n’autorise pas la copie',
   },
   map: {

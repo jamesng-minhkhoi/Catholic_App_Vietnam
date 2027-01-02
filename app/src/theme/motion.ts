@@ -1,5 +1,7 @@
 import { Easing, useReducedMotion, withTiming, type WithTimingConfig } from 'react-native-reanimated';
 
+import { useSyncExternalStore } from 'react';
+import { AccessibilityInfo } from 'react-native';
 import { tokens } from './tokens.generated';
 
 export const mainCurve = Easing.bezier(
@@ -57,6 +59,27 @@ export function tokenTiming(toValue: number, duration: DurationName | number = '
   return withTiming(toValue, timingConfig(duration, curve));
 }
 
+// Reanimated reports the setting at startup. Listen for live OS changes with one native subscription.
+const motionListeners = new Set<() => void>();
+let observedMotion: boolean | undefined;
+let motionSubscription: ReturnType<typeof AccessibilityInfo.addEventListener> | undefined;
+function subscribeMotion(listener: () => void) {
+  motionListeners.add(listener);
+  if (motionListeners.size === 1) {
+    motionSubscription = AccessibilityInfo.addEventListener('reduceMotionChanged', value => {
+      observedMotion = value;
+      motionListeners.forEach(notify => notify());
+    });
+  }
+  return () => {
+    motionListeners.delete(listener);
+    if (!motionListeners.size) { motionSubscription?.remove(); motionSubscription = undefined; observedMotion = undefined; }
+  };
+}
+const motionSnapshot = () => observedMotion;
+
 export function useReducedMotionSafe(): boolean {
-  return useReducedMotion() ?? false;
+  const startup = useReducedMotion();
+  const live = useSyncExternalStore(subscribeMotion, motionSnapshot, motionSnapshot);
+  return live ?? startup ?? false;
 }
