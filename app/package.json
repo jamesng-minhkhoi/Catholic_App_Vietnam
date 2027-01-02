@@ -62,7 +62,8 @@
     "check:words": "node scripts/check-words.mjs",
     "check:suppressions": "node scripts/check-suppressions.mjs",
     "test": "jest",
-    "check": "npm run check:tokens && npm run typecheck && npm run lint && npm run check:layers && npm run check:copies && npm run check:unused && npm run check:words && npm run check:suppressions && npm test"
+    "check": "npm run check:tokens && npm run check:android-maps && npm run typecheck && npm run lint && npm run check:layers && npm run check:copies && npm run check:unused && npm run check:words && npm run check:suppressions && npm test",
+    "check:android-maps": "node --test scripts/android-map-compat.node.cjs"
   },
   "private": true,
   "jest": {
@@ -70,6 +71,15 @@
     "moduleNameMapper": {
       "^@/(.*)$": "<rootDir>/src/$1",
       "^@assets/(.*)$": "<rootDir>/assets/$1"
+    }
+  },
+  "expo": {
+    "autolinking": {
+      "android": {
+        "exclude": [
+          "expo-maps"
+        ]
+      }
     }
   }
 }
