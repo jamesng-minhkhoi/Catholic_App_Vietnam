@@ -44,6 +44,12 @@ describe('SheetHeader', () => {
     expect(onCommit).toHaveBeenCalledTimes(1);
   });
 
+  test('caps only the opt-in display title at 200 percent', async () => {
+    await render(<SheetHeader capDisplayTitle title="Lần viếng Tân Định" closeLabel="Đóng" commitLabel="Xong" />);
+    expect(screen.getByText('Lần viếng Tân Định').props.maxFontSizeMultiplier).toBe(2);
+    expect(screen.getByText('Xong').props.maxFontSizeMultiplier).toBeUndefined();
+  });
+
   test('omits the commit button without a label', async () => {
     await render(<SheetHeader title="Chon ngay" closeLabel="Dong" variant="glass" />);
     expect(screen.queryByRole('button', { name: 'Xong' })).toBeNull();

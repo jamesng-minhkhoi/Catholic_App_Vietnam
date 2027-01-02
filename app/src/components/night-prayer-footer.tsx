@@ -1,4 +1,3 @@
-import type { ReactNode } from 'react';
 import { useLargeText } from '@/primitives/parts/use-large-text';
 import { AppText } from '@/primitives/app-text';
 import { Button } from '@/primitives/button';
@@ -8,7 +7,6 @@ import { Stack } from '@/primitives/stack';
 import { ThemeScope } from '@/theme/use-theme';
 
 export type NightPrayerFooterProps = {
-  readAloudPlayer?: ReactNode;
   mode?: 'dark' | 'light';
   stepTitle: string;
   stepCounter: string;
@@ -29,7 +27,7 @@ function renderSegments(total: number, current: number) {
 }
 
 export function NightPrayerFooter({
-  readAloudPlayer, mode = 'dark',
+  mode = 'dark',
   stepTitle,
   stepCounter,
   total,
@@ -40,7 +38,6 @@ export function NightPrayerFooter({
   busyLabel,
 }: NightPrayerFooterProps) {
   const large = useLargeText();
-  if (readAloudPlayer) return <ThemeScope mode={mode}>{readAloudPlayer}</ThemeScope>;
   return (
     <ThemeScope mode={mode}>
       <Box
