@@ -3,6 +3,7 @@ import type { ReactNode } from 'react';
 import { createSampleRepositories } from './repositories/create-sample-repositories';
 import type { Repositories } from './repositories/create-sample-repositories';
 
+import { ChurchFilterProvider } from './hooks/church-filter-store';
 import { PreferencesProvider } from './hooks/use-preferences';
 import { createMemoryStorage, phoneStorage, type Storage } from '../services/storage';
 import type { CalendarDate } from '../logic/date';
@@ -39,7 +40,9 @@ export function DataProvider({ network = networkService, repositories, storage, 
       <DataContext.Provider value={value}>
         <ResetContext.Provider value={reset}>
         <PreferencesProvider key={snapshot.revision} repository={value.preferences}>
-          <Selection.Provider value={selection}>{children}</Selection.Provider>
+          <ChurchFilterProvider>
+            <Selection.Provider value={selection}>{children}</Selection.Provider>
+          </ChurchFilterProvider>
         </PreferencesProvider>
         </ResetContext.Provider>
       </DataContext.Provider>

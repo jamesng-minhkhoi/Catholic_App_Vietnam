@@ -54,4 +54,22 @@ describe('ChipRow', () => {
     await fireEvent.press(screen.getByRole('radio', { name: 'Tan Uoc, 27' }));
     expect(onChoose).toHaveBeenCalledWith('new');
   });
+
+  test('renders removable filter chips as buttons with spoken remove label', async () => {
+    const onChoose = jest.fn();
+    await render(
+      <ChipRow
+        items={[
+          { key: 'place', label: 'TP. HCM', spokenLabel: 'Bỏ lọc TP. Hồ Chí Minh', removable: true },
+          { key: 'day', label: 'Chúa Nhật', spokenLabel: 'Bỏ lọc Chúa Nhật', removable: true },
+        ]}
+        onChoose={onChoose}
+        fade
+      />,
+    );
+    const chip = screen.getByRole('button', { name: 'Bỏ lọc TP. Hồ Chí Minh' });
+    expect(chip.props.accessibilityState?.checked).toBeUndefined();
+    await fireEvent.press(chip);
+    expect(onChoose).toHaveBeenCalledWith('place');
+  });
 });

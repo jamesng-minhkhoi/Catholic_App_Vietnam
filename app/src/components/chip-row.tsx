@@ -9,6 +9,7 @@ export type ChipItem = {
   spokenLabel?: string;
   count?: string;
   emoji?: string;
+  removable?: boolean;
 };
 
 export type ChipRowProps = {
@@ -39,6 +40,7 @@ export function ChipRow({
       spokenLabel={item.spokenLabel}
       count={item.count}
       emoji={item.emoji}
+      removable={item.removable}
       role={role}
       selected={item.key === selectedKey}
       disabled={item.key === disabledKey || disabledKeys?.includes(item.key)}

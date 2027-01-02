@@ -18,6 +18,7 @@ export type ChurchSchedule = {
   readonly sample: boolean;
   readonly groupVi: string;
   readonly times: readonly string[];
+  readonly language?: string;
 };
 
 export type Church = {
@@ -31,6 +32,7 @@ export type Church = {
   readonly wardVi: string;
   readonly provinceVi: string;
   readonly dioceseId: string;
+  readonly kind?: string;
   readonly phone: string | null;
   readonly photoAsset: string | null;
   readonly patronAvatarAsset: string | null;

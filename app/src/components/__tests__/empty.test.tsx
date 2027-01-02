@@ -56,4 +56,13 @@ describe('Empty', () => {
     await fireEvent.press(screen.getByRole('button', { name: 'Thu lai' }));
     expect(onSecondary).toHaveBeenCalledTimes(1);
   });
+
+  test('centered layout centers title/detail and hugs the button width (W1)', async () => {
+    await render(
+      <Empty layout="centered" icon="church" actionVariant="second" title="Chưa tìm thấy" detail="Thử bỏ lọc" actionLabel="Bỏ lọc" />,
+    );
+    expect(screen.getByText('Chưa tìm thấy')).toHaveStyle({ textAlign: 'center' });
+    expect(screen.getByText('Thử bỏ lọc')).toHaveStyle({ textAlign: 'center' });
+    expect(screen.getByRole('button', { name: 'Bỏ lọc' })).toBeOnTheScreen();
+  });
 });

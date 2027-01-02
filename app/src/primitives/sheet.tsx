@@ -15,6 +15,7 @@ export type SheetProps = {
   size?: SheetSize;
   material?: SheetMaterial;
   showHandle?: boolean;
+  compactTop?: boolean;
   handleLabel?: string;
   onHandlePress?: () => void;
 };
@@ -31,11 +32,28 @@ function solidStyle(short: boolean) {
   return short ? styles.solid : [styles.solid, styles.tall];
 }
 
+function solidMetrics(compactTop: boolean, theme: Theme) {
+  return {
+    paddingTop: compactTop ? theme.space.s8 : theme.padding.sheetTop,
+    handleStyle: compactTop ? [styles.handle, { marginBottom: theme.gap.groupTight }] : styles.handle,
+  };
+}
+
+function renderHandle(props: Pick<SheetProps, 'showHandle' | 'compactTop' | 'handleLabel' | 'onHandlePress'>, glass: boolean, handleStyle: object) {
+  if (props.showHandle === false) return null;
+  return (
+    <View style={handleStyle}>
+      <GrabHandle variant={glass ? 'glass' : 'sheet'} compact={props.compactTop} label={props.handleLabel} onPress={props.onHandlePress} />
+    </View>
+  );
+}
+
 export function Sheet({
   children,
   size = 'tall',
   material = 'solid',
   showHandle = true,
+  compactTop = false,
   handleLabel,
   onHandlePress,
 }: SheetProps) {
@@ -45,15 +63,11 @@ export function Sheet({
   const glass = material === 'glass';
   const short = size === 'short';
   const radius = radiusFor(short, glass, theme);
-  const handleVariant = glass ? 'glass' : 'sheet';
   const glassRadius: RadiusName = glassRadiusFor(size);
+  const { paddingTop, handleStyle } = solidMetrics(compactTop, theme);
   const content = (
     <>
-      {showHandle ? (
-        <View style={styles.handle}>
-          <GrabHandle variant={handleVariant} label={handleLabel} onPress={onHandlePress} />
-        </View>
-      ) : null}
+      {renderHandle({ showHandle, compactTop, handleLabel, onHandlePress }, glass, handleStyle)}
       {short ? <ScrollView keyboardShouldPersistTaps="handled">{children}</ScrollView> : children}
     </>
   );
@@ -78,7 +92,7 @@ export function Sheet({
           borderTopLeftRadius: radius,
           borderTopRightRadius: radius,
           backgroundColor: theme.color.page,
-          paddingTop: theme.padding.sheetTop,
+          paddingTop,
           paddingHorizontal: theme.size.sideMargin,
           paddingBottom: bottom,
         },

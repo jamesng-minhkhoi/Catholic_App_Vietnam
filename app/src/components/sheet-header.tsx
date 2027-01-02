@@ -1,6 +1,7 @@
 import { AppText } from '@/primitives/app-text';
 import { Button } from '@/primitives/button';
 import { Icon } from '@/primitives/icon';
+import { Press } from '@/primitives/press';
 import { RaisedSurface } from '@/primitives/parts/raised-surface';
 import { useTappable } from '@/primitives/parts/use-tappable';
 import { Stack } from '@/primitives/stack';
@@ -12,24 +13,30 @@ export type SheetHeaderVariant = 'tall' | 'glass';
 export type SheetHeaderProps = {
   title: string;
   capDisplayTitle?: boolean;
+  leadIcon?: 'close' | 'chevron-left';
   closeLabel: string;
   onClose?: () => void;
   commitLabel?: string;
   onCommit?: () => void;
   commitDisabled?: boolean;
   commitBusy?: boolean;
+  rightActionLabel?: string;
+  onRightAction?: () => void;
   variant?: SheetHeaderVariant;
 };
 
 export function SheetHeader({
   title,
   capDisplayTitle,
+  leadIcon = 'close',
   closeLabel,
   onClose,
   commitLabel,
   onCommit,
   commitDisabled,
   commitBusy,
+  rightActionLabel,
+  onRightAction,
   variant = 'tall',
 }: SheetHeaderProps) {
   const theme = useTheme();
@@ -46,7 +53,7 @@ export function SheetHeader({
         pressableStyle={{ alignItems: 'center', justifyContent: 'center' }}
         pressableProps={closeTap.pressableProps}
       >
-        <Icon name="close" size="icon" tone="text" />
+        <Icon name={leadIcon} size="icon" tone="text" />
       </RaisedSurface>
       <Stack fill>
         <TextScaleContext.Provider value={capDisplayTitle ? displayHeadingScale : {}}><AppText type={variant === 'glass' ? 'body' : 'section'} tone="text">{title}</AppText></TextScaleContext.Provider>
@@ -60,6 +67,11 @@ export function SheetHeader({
           busy={commitBusy}
           fullWidth={false}
         />
+      ) : null}
+      {!commitLabel && rightActionLabel ? (
+        <Press label={rightActionLabel} role="button" onPress={onRightAction}>
+          <AppText type="label" tone="text" underline>{rightActionLabel}</AppText>
+        </Press>
       ) : null}
     </Stack>
   );

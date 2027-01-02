@@ -17,7 +17,7 @@ import { useTheme } from '@/theme/use-theme';
 export type RowVariant = 'link' | 'value' | 'choice' | 'language' | 'switch';
 
 export type RowProps = {
-  tall?: boolean; variant?: RowVariant; label: string; detail?: string; value?: string;
+  tall?: boolean; variant?: RowVariant; choiceMark?: 'radio' | 'check'; label: string; detail?: string; value?: string;
   icon?: IconName; iconTone?: ColorName; flag?: string; chosen?: boolean;
   switchValue?: boolean; onSwitchChange?: (value: boolean) => void;
   loading?: boolean; disabled?: boolean; unavailableReason?: string;
@@ -62,10 +62,13 @@ function languageFlag(variant: RowVariant, flag?: string) {
   return <FlagGlyph flag={flag} />;
 }
 function accessoryFor(props: RowProps, value: React.ReactNode, chevron: boolean) {
-  const { variant = 'link', loading, chosen, flag } = props;
+  const { variant = 'link', choiceMark = 'radio', loading, chosen, flag } = props;
   if (loading) return <Spinner active />;
   if (variant === 'switch') return switchAccessory(props);
-  if (variant === 'choice') return <RadioMark checked={Boolean(chosen)} />;
+  if (variant === 'choice') {
+    if (choiceMark === 'check') return chosen ? <Icon name="check" size="iconSmall" tone="text" /> : null;
+    return <RadioMark checked={Boolean(chosen)} />;
+  }
   return (
     <Stack direction="row" align="center" gap="rowAccessory">
       {languageFlag(variant, flag)}

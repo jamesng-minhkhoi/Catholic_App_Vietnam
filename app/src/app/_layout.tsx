@@ -17,6 +17,12 @@ const glassSheets = ['text-settings', 'source/[id]', 'verse-actions'];
 const solidSheets = ['pick-date'];
 const tallSheets = ['note/[id]', 'church/[id]/report', 'church/[id]/journal/edit', 'churches/place'];
 const fullScreens = ['hours/[date]/[office]'];
+
+const FILTER_SHEET_SMALL_DETENT = 0.69;
+function isFilterListPage(params: unknown): boolean {
+  if (!params || typeof params !== 'object' || !('page' in params)) return false;
+  return params.page === 'place' || params.page === 'diocese';
+}
 // Every page is named here: a page left out stays open to readers who have not seen the welcome page.
 const pushed = ['bible/[book]/index', 'bible/[book]/[chapter]', 'church/[id]/index', 'church/[id]/journal/gallery', 'churches/map', 'day/[date]', 'dev-parts', 'feasts',
   'feedback', 'hours/index', 'prayers/index', 'prayers/[id]', 'readings/[date]', 'saved', 'settings/index', 'settings/[choice]',
@@ -50,6 +56,11 @@ function Pages() {
       {tallSheets.map((name) => (
         <Stack.Screen key={name} name={name} options={{ ...sheet, sheetAllowedDetents: [1] }} />
       ))}
+      <Stack.Screen name="churches/filter" options={({ route }) => ({
+        ...sheet,
+        sheetAllowedDetents: isFilterListPage(route.params) ? [1] : [FILTER_SHEET_SMALL_DETENT, 1],
+        sheetInitialDetentIndex: 0,
+      })} />
       {fullScreens.map((name) => (
         <Stack.Screen key={name} name={name} options={{ presentation: 'fullScreenModal' }} />
       ))}

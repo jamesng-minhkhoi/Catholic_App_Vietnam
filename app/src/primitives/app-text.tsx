@@ -20,6 +20,7 @@ export type AppTextProps = {
   type?: TypeName;
   tone?: ColorName;
   align?: 'left' | 'center' | 'right' | 'auto';
+  underline?: boolean;
   fitNumber?: boolean;
   lines?: number;
   role?: AccessibilityRole;
@@ -33,13 +34,14 @@ function messageFor(live: boolean | undefined, label: string | undefined, childr
 }
 
 function stylesFor(props: AppTextProps, large: boolean, theme: Theme) {
-  const { type = 'body', textStep, tone = 'text', align, fitNumber } = props;
+  const { type = 'body', textStep, tone = 'text', align, underline, fitNumber } = props;
   return {
     ...(type === 'reading' ? readingStyle(theme, textStep) : theme.type[type]),
     ...(large && (fitNumber || type === 'textSizeLargeGlyph') ? { lineHeight: undefined } : {}),
     top: type === 'number' && !large ? (theme.type.number.lineHeight - theme.type.number.fontSize) / 2 : undefined,
     color: theme.color[tone],
     textAlign: align,
+    ...(underline ? { textDecorationLine: 'underline' as const, textDecorationColor: theme.color.iconMuted } : {}),
   };
 }
 
