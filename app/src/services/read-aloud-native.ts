@@ -7,6 +7,8 @@ let speech: SpeechAPI | undefined;
 type Safety = {
   offlineVoiceIdentifiers(): Promise<string[]>;
   openVoiceSettings(): Promise<boolean>;
+  speakOffline(text: string, voice: string, rate: number): Promise<boolean>;
+  stopOfflineSpeech(): Promise<void>;
   startMonitoring(): Promise<boolean>;
   stopMonitoring(): Promise<void>;
   addListener(event: 'onInterrupted', listener: (data: { reason?: string }) => void): { remove(): void };
@@ -48,14 +50,50 @@ export async function stopSpeechSafety() {
   try { await bridge()?.stopMonitoring(); } catch { /* Already stopped. */ }
 }
 
+// Cap native utterances without splitting a Unicode surrogate pair. Keep progress
+// at the original verse/paragraph until all of its chunks have actually finished.
+export function speechChunks(text: string) {
+  const result: string[] = [];
+  let remaining = text.trim();
+  while (remaining.length > 1800) {
+    const space = remaining.lastIndexOf(' ', 1800);
+    let cut = space > 900 ? space : 1800;
+    const code = remaining.charCodeAt(cut);
+    if (code >= 0xdc00 && code <= 0xdfff) cut--;
+    result.push(remaining.slice(0, cut).trim());
+    remaining = remaining.slice(cut).trimStart();
+  }
+  if (remaining) result.push(remaining);
+  return result;
+}
+let speechGeneration = 0;
+async function speakVerifiedNative(text: string, voice: string, rate: number, onDone: () => void, onError: () => void) {
+  const safety = bridge();
+  const token = ++speechGeneration;
+  try {
+    if (!safety) { onError(); return; }
+    for (const chunk of speechChunks(text)) {
+      if (token !== speechGeneration) return;
+      if (!await safety.speakOffline(chunk, voice, rate)) {
+        // Native interruption events can arrive on a separate JS queue.
+        // Allow the matching interruption to invalidate the request before reporting a failure.
+        setTimeout(() => { if (token === speechGeneration) onError(); }, 50);
+        return;
+      }
+    }
+    if (token === speechGeneration) onDone();
+  } catch { if (token === speechGeneration) onError(); }
+}
 export function speakLocal(text: string, voice: string, rate: number, onDone: () => void, onError: () => void) {
-  // A paragraph/verse is one utterance. No recorded, cached, or remote audio.
-  if (!speech || !text.trim() || text.length > speech.maxSpeechInputLength) { onError(); return; }
-  speech.speak(text, { voice, language: 'vi-VN', rate, onDone, onError, onStopped: onError });
+  if (!text.trim()) { onError(); return; }
+  // The native bridge validates voice and completion on the same engine.
+  // ExpoSpeech is used only to enumerate voice metadata; never fall back to a default voice.
+  void speakVerifiedNative(text, voice, rate, onDone, onError);
 }
 
 export async function stopLocalSpeech() {
-  try { await speech?.stop(); } catch { /* Native engine unavailable. */ }
+  ++speechGeneration;
+  try { await bridge()?.stopOfflineSpeech(); } catch { /* Engine unavailable. */ }
   await stopSpeechSafety();
 }
 

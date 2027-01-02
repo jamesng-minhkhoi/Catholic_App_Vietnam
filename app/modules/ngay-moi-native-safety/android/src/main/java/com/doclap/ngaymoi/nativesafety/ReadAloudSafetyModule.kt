@@ -9,14 +9,17 @@ import android.media.AudioAttributes
 import android.media.AudioFocusRequest
 import android.media.AudioManager
 import android.os.Build
+import android.os.Bundle
 import android.os.Handler
 import android.os.Looper
 import android.speech.tts.TextToSpeech
+import android.speech.tts.UtteranceProgressListener
 import android.speech.tts.Voice
 import expo.modules.kotlin.Promise
 import expo.modules.kotlin.functions.Queues
 import expo.modules.kotlin.modules.Module
 import expo.modules.kotlin.modules.ModuleDefinition
+import java.util.UUID
 
 class ReadAloudSafetyModule : Module() {
   private val handler = Handler(Looper.getMainLooper())
@@ -27,6 +30,7 @@ class ReadAloudSafetyModule : Module() {
   private var monitoring = false
   private var alive = true
   private val voiceQueries = mutableSetOf<VoiceQuery>()
+  private var activeOfflineSpeech: OfflineSpeech? = null
 
   private val focusListener = AudioManager.OnAudioFocusChangeListener { change ->
     if (change < 0) handler.post { interrupt("audio-focus") }
@@ -53,6 +57,11 @@ class ReadAloudSafetyModule : Module() {
         }
       }
     }.runOnQueue(Queues.MAIN)
+
+    AsyncFunction("speakOffline") { text: String, voiceId: String, rate: Double, promise: Promise ->
+      speakOffline(text, voiceId, rate, promise)
+    }.runOnQueue(Queues.MAIN)
+    AsyncFunction("stopOfflineSpeech") { -> stopOfflineSpeech() }.runOnQueue(Queues.MAIN)
 
     AsyncFunction("openVoiceSettings") { -> openVoiceSettings() }.runOnQueue(Queues.MAIN)
     AsyncFunction("startMonitoring") { -> startMonitoring() }.runOnQueue(Queues.MAIN)
@@ -100,6 +109,115 @@ class ReadAloudSafetyModule : Module() {
       runCatching { engine?.shutdown() }
       engine = null
       runCatching { promise.resolve(identifiers) }
+    }
+  }
+
+  private fun speakOffline(text: String, voiceId: String, rate: Double, promise: Promise) {
+    // Fail before handing any content to the engine unless active monitoring,
+    // an exact requested identifier, and bounded text/rate are provided.
+    val context = appContext.reactContext?.applicationContext
+    if (!alive || !monitoring || context == null || text.isBlank() ||
+      text.length > minOf(2000, TextToSpeech.getMaxSpeechInputLength()) ||
+      voiceId.isBlank() || voiceId.length > 512 || !rate.isFinite() || rate !in 0.5..2.0
+    ) {
+      promise.resolve(false)
+      return
+    }
+    stopOfflineSpeech()
+    OfflineSpeech(context, text, voiceId, rate.toFloat(), promise).also { speech ->
+      activeOfflineSpeech = speech
+      speech.start()
+    }
+  }
+
+  private fun stopOfflineSpeech() {
+    activeOfflineSpeech?.finish(false)
+  }
+
+  // A dedicated TTS instance both validates the selected voice and synthesizes
+  // this exact bounded utterance. A metadata probe on a different instance is
+  // not sufficient: engines/voices can change between selection and speaking.
+  // All actions and completion handling are serialized on the main handler.
+  private inner class OfflineSpeech(
+    private val context: Context,
+    private var text: String?,
+    private val voiceId: String,
+    private val rate: Float,
+    private val promise: Promise
+  ) {
+    private val utteranceId = UUID.randomUUID().toString()
+    private var engine: TextToSpeech? = null
+    private var finished = false
+    private val initTimeout = Runnable { finish(false) }
+    private val playbackTimeout = Runnable { finish(false) }
+
+    fun start() {
+      handler.postDelayed(initTimeout, 6000L)
+      try {
+        engine = TextToSpeech(context) { status ->
+          handler.post {
+            if (status == TextToSpeech.SUCCESS) speakWithExactVoice()
+            else finish(false)
+          }
+        }
+      } catch (_: Exception) {
+        finish(false)
+      }
+    }
+
+    private fun speakWithExactVoice() {
+      if (finished || activeOfflineSpeech !== this) return
+      handler.removeCallbacks(initTimeout)
+      val started = runCatching {
+        val tts = engine ?: return@runCatching false
+        val content = text ?: return@runCatching false
+        if (!alive || !monitoring) return@runCatching false
+        val selected = tts.voices.orEmpty().singleOrNull { it.name == voiceId && localInstalledVoice(it) }
+          ?: return@runCatching false
+        if (tts.setVoice(selected) != TextToSpeech.SUCCESS) return@runCatching false
+        if (tts.setSpeechRate(rate) != TextToSpeech.SUCCESS) return@runCatching false
+        if (tts.setOnUtteranceProgressListener(progressListener) != TextToSpeech.SUCCESS) return@runCatching false
+        // Check the effective voice again on this same engine immediately
+        // before speak(). Never accept an engine default or fallback voice.
+        val effective = tts.voice ?: return@runCatching false
+        if (effective.name != voiceId || !localInstalledVoice(effective)) return@runCatching false
+        if (!alive || !monitoring || activeOfflineSpeech !== this) return@runCatching false
+        handler.postDelayed(playbackTimeout, 300000L)
+        val result = tts.speak(content, TextToSpeech.QUEUE_FLUSH, Bundle(), utteranceId)
+        text = null
+        result == TextToSpeech.SUCCESS
+      }.getOrDefault(false)
+      if (!started) finish(false)
+    }
+
+    private val progressListener = object : UtteranceProgressListener() {
+      override fun onStart(id: String?) = Unit
+      override fun onDone(id: String?) = complete(id, true)
+      @Suppress("DEPRECATION")
+      override fun onError(id: String?) = complete(id, false)
+      override fun onError(id: String?, errorCode: Int) = complete(id, false)
+      override fun onStop(id: String?, interrupted: Boolean) = complete(id, false)
+    }
+
+    private fun complete(id: String?, success: Boolean) {
+      if (id != utteranceId) return
+      handler.post {
+        if (!finished && activeOfflineSpeech === this) finish(success && alive && monitoring)
+      }
+    }
+
+    fun finish(success: Boolean) {
+      if (finished) return
+      finished = true
+      if (activeOfflineSpeech === this) activeOfflineSpeech = null
+      handler.removeCallbacks(initTimeout)
+      handler.removeCallbacks(playbackTimeout)
+      text = null
+      val current = engine
+      engine = null
+      if (!success) runCatching { current?.stop() }
+      runCatching { current?.shutdown() }
+      runCatching { promise.resolve(success) }
     }
   }
 
@@ -170,14 +288,15 @@ class ReadAloudSafetyModule : Module() {
 
   private fun interrupt(reason: String) {
     if (!monitoring) return
-    // JS stops the expo-speech session. Release the focus/receiver and never
-    // automatically resume, even if focus is regained or a headset returns.
+    // Cancel native Android synthesis before releasing focus and notifying JS.
+    // Never automatically resume, even if focus is regained or a headset returns.
     releaseMonitoring()
     runCatching { sendEvent("onInterrupted", mapOf("reason" to reason)) }
   }
 
   private fun releaseMonitoring() {
     monitoring = false
+    stopOfflineSpeech()
     val manager = focusManager
     if (receiverRegistered) runCatching { activeContext?.unregisterReceiver(noisyReceiver) }
     receiverRegistered = false
