@@ -27,3 +27,25 @@ test('list-only configuration explicitly clears a stale enabled flag and fails c
     else process.env.APP_BETA = previousBeta;
   }
 });
+
+test('foreground location hardware is optional, without changing other features or permissions', () => {
+  const { makeLocationOptional } = require('../plugins/with-optional-location.cjs');
+  const manifest = {
+    'uses-feature': [
+      { $: { 'android:name': 'android.hardware.wifi', 'android:required': 'true' } },
+      { $: { 'android:name': 'android.hardware.location', 'android:required': 'true' } },
+    ],
+    'uses-permission': [{ $: { 'android:name': 'android.permission.ACCESS_COARSE_LOCATION' } }],
+  };
+  const result = makeLocationOptional(manifest);
+  const features = result['uses-feature'];
+  for (const name of ['android.hardware.location', 'android.hardware.location.gps', 'android.hardware.location.network']) {
+    assert.deepEqual(features.filter(feature => feature.$['android:name'] === name), [
+      { $: { 'android:name': name, 'android:required': 'false' } },
+    ]);
+  }
+  assert.deepEqual(features[0], { $: { 'android:name': 'android.hardware.wifi', 'android:required': 'true' } });
+  assert.deepEqual(result['uses-permission'], [{ $: { 'android:name': 'android.permission.ACCESS_COARSE_LOCATION' } }]);
+  assert.deepEqual(makeLocationOptional(result)['uses-feature'], features);
+  assert.ok(require('../app.json').expo.plugins.includes('./plugins/with-optional-location.cjs'));
+});
